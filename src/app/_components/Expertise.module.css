@@ -1,0 +1,83 @@
+/*
+ * Scroll-stacked folder cards. The deck is pinned while the page scrolls; JS
+ * writes the scroll progress to --p (0 → n-1), each card's tab slot (--tab-x,
+ * --tab-w) and its outline (--folder): a card body that rises into its own
+ * tab, so the tab is the top of the folder and travels with it.
+ */
+
+.deck {
+  /* Fallbacks until the first measurement lands. */
+  --fold-depth: 60px;
+  --tab-w: 240px;
+  /* Hide the cards still waiting below the deck: clip exactly at its bottom edge. */
+  clip-path: inset(-40px -40px 0 -40px);
+}
+
+.deckCard {
+  /* 1 while the card still waits below, 0 once it has slid into place. It settles at 80% of its
+     scroll step, so every card rests for a moment before the next one starts. */
+  --enter: clamp(0, calc((var(--i) - 0.2 - var(--p, 0)) / 0.8), 1);
+  /* How far the next card has covered this one. */
+  --depth: clamp(0, calc((var(--p, 0) - var(--i)) / 0.8), 1);
+  transform: translateY(calc(var(--enter) * 110%));
+  /* A thin edge where a card slides over the one below. */
+  filter: drop-shadow(0 -2px 4px rgba(3, 18, 18, 0.22));
+  will-change: transform;
+}
+
+.tab {
+  left: var(--tab-x, 0px);
+  width: var(--tab-w);
+  height: var(--fold-depth);
+}
+
+/* Dark green, as in the hero, holding #134e4a through the tab before it deepens. */
+.folder {
+  clip-path: var(--folder);
+  background:
+    radial-gradient(55% 60% at 78% 42%, rgba(47, 143, 134, 0.5) 0%, rgba(47, 143, 134, 0) 70%),
+    linear-gradient(180deg, #134e4a 0%, #134e4a 12%, #0d1f1f 100%);
+}
+
+.dim {
+  background: #050d0d;
+  opacity: calc(var(--depth) * 0.4);
+}
+
+/* Orbit: three rings turn at different speeds; each pill counter-turns to stay upright. */
+.orbit {
+  animation: orbit-spin var(--orbit-speed) linear infinite;
+  animation-direction: var(--orbit-dir, normal);
+}
+
+.orbitItem {
+  animation: orbit-spin var(--orbit-speed) linear infinite;
+  animation-direction: var(--orbit-counter, reverse);
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .orbitItem {
+    animation: none;
+  }
+}
+
+/* A card's content area starts at the tab line, leaving the tab row free for clicks. */
+.content {
+  top: var(--fold-depth);
+}
+
+/* The front card is never dimmed; once a tab picks a card, every other revealed card sits behind it. */
+[data-front="true"] .dim {
+  opacity: 0;
+}
+
+[data-behind="true"] .dim {
+  opacity: 0.4;
+}

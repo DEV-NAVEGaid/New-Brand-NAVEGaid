@@ -1,0 +1,340 @@
+import type { AuditLocale } from "./copy";
+
+export type LandingIcon =
+  | "link" | "gauge" | "search" | "braces" | "terminal" | "languages" | "badge" | "smartphone"
+  | "globe" | "scan" | "list" | "store" | "panels" | "blocks" | "layout" | "message";
+
+export interface LandingCopy {
+  heroTitle: [string, string];
+  heroSubtitle: string;
+  domainLabel: string;
+  domainPlaceholder: string;
+  run: string;
+  starting: string;
+  heroNotes: string[];
+  heroShotAlt: string;
+  resume: string;
+  resumeDismiss: string;
+  risk: {
+    index: string; label: string; title: string; description: string; metric: string; context: string;
+    items: { number: string; title: string; description: string; badge: string }[];
+  };
+  how: {
+    index: string; label: string; title: string; badge: string;
+    steps: { title: string; description: string; meta: string; icon: LandingIcon }[];
+  };
+  access: {
+    badge: string; title: string; description: string;
+    columns: [string, string, string];
+    rows: { feature: string; free: string; freeIncluded: boolean; unlocked: string }[];
+  };
+  catalogue: {
+    index: string; label: string; title: string; badge: string; method: string;
+    categories: { code: string; title: string; description: string; coverage: string; icon: LandingIcon }[];
+  };
+  ai: {
+    label: string; title: [string, string]; description: string; badge: string; review: string;
+    observations: { title: string; source: string; icon: LandingIcon }[];
+  };
+  audiences: {
+    index: string; label: string; title: string; description: string;
+    cards: { audience: string; title: string; description: string; benefits: string[]; icon: LandingIcon }[];
+  };
+  monitoring: {
+    eyebrow: string; title: string; description: string; cta: string;
+    events: { time: string; title: string; description: string; state: string }[];
+  };
+  unlock: {
+    badge: string; title: string; description: string; emailLabel: string; placeholder: string; cta: string;
+    needsAudit: string;
+  };
+  faq: {
+    index: string; label: string; title: string; supportBefore: string; supportLink: string;
+    items: { question: string; answer: string }[];
+  };
+  scanning: {
+    title: string; description: string; leave: string;
+    steps: string[];
+  };
+}
+
+export const landingCopy: Record<AuditLocale, LandingCopy> = {
+  en: {
+    heroTitle: ["Broken stores don't make money.", "Find out what's broken"],
+    heroSubtitle: "One domain in. A repeatable, evidence-backed Shopify QA audit out covering links, SEO, JavaScript, performance, structured data and more.",
+    domainLabel: "Your store address",
+    domainPlaceholder: "yourstore.com",
+    run: "Run free audit",
+    starting: "Starting…",
+    heroNotes: ["No email required", "Public storefront only", "Read-only scan"],
+    heroShotAlt: "The SQA store health workspace: health score 54, 23 broken links, 41 missing meta descriptions and 7 console errors for a sample store.",
+    resume: "Open your last audit of {host}",
+    resumeDismiss: "Forget it",
+    risk: {
+      index: "01",
+      label: "The risk",
+      title: "Small storefront failures compound quietly.",
+      description: "A campaign lands on a 404. Product pages ship without search snippets. A theme update throws errors only after handoff. SQA turns that invisible QA debt into a prioritized queue.",
+      metric: "71 verified findings",
+      context: "From one sample storefront · No admin access",
+      items: [
+        { number: "01.1", title: "Broken paths leak paid traffic", description: "Navigation, collection and product links are checked at scale—not sampled by hand.", badge: "23 found" },
+        { number: "01.2", title: "SEO omissions hide in the catalogue", description: "Missing descriptions and structured data become a count you can own, not a vague checklist.", badge: "41 found" },
+        { number: "01.3", title: "Storefront scripts fail in production", description: "Console errors are captured across real page loads with evidence developers can reproduce.", badge: "7 errors" },
+        { number: "01.4", title: "Handoffs go stale the moment they ship", description: "Run the same deterministic suite before launch, after theme changes and on a schedule.", badge: "Repeatable" },
+      ],
+    },
+    how: {
+      index: "02",
+      label: "How it works",
+      title: "One domain. Three steps. No setup theatre.",
+      badge: "No app install",
+      steps: [
+        { title: "Enter the storefront domain", description: "SQA scans the public, live experience a shopper can reach. No Shopify admin permissions and no theme mutation.", meta: "Input · yourstore.com", icon: "globe" },
+        { title: "Watch repeatable checks run", description: "The crawler maps pages and executes deterministic checks across links, metadata, scripts, locale routes and more.", meta: "Free sample · up to 40 pages", icon: "scan" },
+        { title: "Prioritize with evidence", description: "Start with the free score and counts. Unlock exact URLs, remediation steps, AI review and a shareable PDF by email.", meta: "Output · findings / evidence / PDF", icon: "list" },
+      ],
+    },
+    access: {
+      badge: "Transparent by design",
+      title: "See whether there is a problem before giving us your email.",
+      description: "The health score and category counts are free. Unlock only when the evidence is worth acting on.",
+      columns: ["What you get", "Free · no email", "Unlock by email"],
+      rows: [
+        { feature: "Store health score", free: "54 / 100", freeIncluded: true, unlocked: "Included" },
+        { feature: "Finding counts by category", free: "Visible", freeIncluded: true, unlocked: "Included" },
+        { feature: "Exact affected URLs", free: "Count only", freeIncluded: true, unlocked: "Full location list" },
+        { feature: "Fix instructions and evidence", free: "Summary only", freeIncluded: true, unlocked: "Step-by-step guidance" },
+        { feature: "AI-assisted review + PDF", free: "Not included", freeIncluded: false, unlocked: "Review queue and report" },
+      ],
+    },
+    catalogue: {
+      index: "03",
+      label: "The check catalogue",
+      title: "Facts first. Eight surfaces, one consistent methodology.",
+      badge: "Deterministic",
+      method: "The same input produces the same test logic, with coverage and evidence attached.",
+      categories: [
+        { code: "CHK-01", title: "Links & assets", description: "HTTP status, redirect chains, missing images and inaccessible assets.", coverage: "1,842 links · 1,126 images", icon: "link" },
+        { code: "CHK-02", title: "Performance", description: "Response timing, payload weight and page-level performance signals.", coverage: "316 pages · repeatable thresholds", icon: "gauge" },
+        { code: "CHK-03", title: "SEO", description: "Titles, meta descriptions, canonical tags and indexability.", coverage: "238 products · 42 collections", icon: "search" },
+        { code: "CHK-04", title: "Structured data", description: "Product schema presence, validity and required commerce fields.", coverage: "JSON-LD parsed on every template", icon: "braces" },
+        { code: "CHK-05", title: "Storefront JavaScript", description: "Console errors captured during instrumented storefront page loads.", coverage: "12 page types · evidence attached", icon: "terminal" },
+        { code: "CHK-06", title: "Multilingual", description: "Hreflang reciprocity, locale routes and translated metadata gaps.", coverage: "632 locale URLs", icon: "languages" },
+        { code: "CHK-07", title: "Trust & conversion", description: "Policy links, contact routes and essential checkout trust signals.", coverage: "Deterministic presence checks only", icon: "badge" },
+        { code: "CHK-08", title: "Mobile", description: "Viewport configuration and machine-verifiable mobile readiness signals.", coverage: "No claim of reliable visual bug detection", icon: "smartphone" },
+      ],
+    },
+    ai: {
+      label: "AI-assisted · Provisional",
+      title: ["Possible issues", "review these"],
+      description: "These observations are not confirmed findings. They are suggestions for a human reviewer, kept apart from verified results.",
+      badge: "Human review required",
+      review: "Review",
+      observations: [
+        { title: "Possible mobile overlap near add-to-cart", source: "Products / trail-lantern · Model observation", icon: "smartphone" },
+        { title: "Possible hierarchy inconsistency on collection pages", source: "3 collection templates · Model observation", icon: "layout" },
+        { title: "Returns copy may be difficult to find before checkout", source: "Trust review · Model observation", icon: "message" },
+      ],
+    },
+    audiences: {
+      index: "04",
+      label: "Who it is for",
+      title: "A common QA language across commerce teams.",
+      description: "Specific enough for developers. Clear enough for the person accountable for revenue.",
+      cards: [
+        { audience: "Merchants", title: "Know what needs attention before the next campaign.", description: "Replace launch-day guesswork with a prioritized, readable health report.", benefits: ["Check after theme or catalogue changes", "Share fixes with a freelancer", "Track store health over time"], icon: "store" },
+        { audience: "Agencies", title: "Standardize pre-handover QA without another spreadsheet.", description: "Give every project the same test suite, evidence format and client-ready report.", benefits: ["Repeatable acceptance checks", "Exact URLs for tickets", "PDF for client handover"], icon: "panels" },
+        { audience: "Shopify app teams", title: "Catch storefront side effects before merchants do.", description: "Scan reference stores before release and monitor the live footprint after rollout.", benefits: ["Regression signals by release", "Console evidence for debugging", "Multi-store professional plan"], icon: "blocks" },
+      ],
+    },
+    monitoring: {
+      eyebrow: "Continuous confidence",
+      title: "Before handover. After launch. Before the next change.",
+      description: "Use one-off audits for release gates, then re-scan from the Shopify app to catch regressions as catalogues, apps and themes evolve.",
+      cta: "Explore monitoring",
+      events: [
+        { time: "T−48H", title: "Pre-handover baseline", description: "Capture issues before client review", state: "Complete" },
+        { time: "T−2H", title: "Pre-launch verification", description: "Confirm fixes and new critical findings", state: "Ready" },
+        { time: "T+24H", title: "Post-launch scan", description: "Check production routes and scripts", state: "Scheduled" },
+        { time: "Weekly", title: "Ongoing monitoring", description: "Compare health and alert on regressions", state: "Active" },
+      ],
+    },
+    unlock: {
+      badge: "Unlock the evidence",
+      title: "Get exact URLs, fix instructions and the PDF report.",
+      description: "Your score and counts stay free. Use an email only when you want the actionable report.",
+      emailLabel: "Work email",
+      placeholder: "you@company.com",
+      cta: "Email my report",
+      needsAudit: "Run a free audit first. Once your score is ready, unlock the full report with your email.",
+    },
+    faq: {
+      index: "05",
+      label: "FAQ",
+      title: "Details worth checking before you scan.",
+      supportBefore: "Need the methodology or a procurement answer?",
+      supportLink: "Talk to our team",
+      items: [
+        { question: "Does SQA change anything in my Shopify store?", answer: "No. SQA is read-only. It scans public storefront pages and never mutates your theme, catalogue, navigation or settings." },
+        { question: "Do I need to install a Shopify app?", answer: "No. The free audit needs only a public storefront domain and runs externally. The Shopify app adds full-catalogue scans, history and re-scans." },
+        { question: "What is free without email?", answer: "Your health score and finding counts by category. Exact URLs, evidence, fix guidance, the AI review and the PDF are available when you unlock the report." },
+        { question: "How many free audits can I run?", answer: "Up to 3 every 15 minutes and 10 a day. Each store gets a fresh scan up to 3 times a day; checking it again within 24 hours opens the saved result instantly. If you hit a limit, we show exactly when you can run the next one." },
+        { question: "Are AI observations confirmed bugs?", answer: "No. They are clearly labelled suggestions for human review and are kept separate from verified, deterministic findings. They never change your score." },
+        { question: "Can SQA reliably detect visual bugs?", answer: "No tool can promise that. SQA only states verifiable facts as findings; visual concerns are offered as possible issues for a person to check." },
+        { question: "Can agencies use reports for handover?", answer: "Yes. Reports support release gates, client sign-off and a shared record of what was checked, including what could not be checked." },
+      ],
+    },
+    scanning: {
+      title: "Scanning your store…",
+      description: "SQA is checking your store in the background. This usually takes 2–3 minutes.",
+      leave: "You can leave this page. The audit keeps running, and this page or its bookmark reopens it on this device.",
+      steps: [
+        "Waiting for a scanner…",
+        "Reading robots.txt, sitemap and up to 40 pages…",
+        "Checking links & images · mobile browser test running…",
+        "Finishing the mobile browser test…",
+        "Scoring and preparing your report…",
+      ],
+    },
+  },
+  de: {
+    heroTitle: ["Defekte Shops verdienen kein Geld.", "Finde heraus, was kaputt ist"],
+    heroSubtitle: "Eine Domain rein. Ein wiederholbares, belegtes Shopify-QA-Audit raus – für Links, SEO, JavaScript, Performance, strukturierte Daten und mehr.",
+    domainLabel: "Deine Shop-Adresse",
+    domainPlaceholder: "deinshop.de",
+    run: "Gratis-Audit starten",
+    starting: "Wird gestartet…",
+    heroNotes: ["Keine E-Mail nötig", "Nur öffentlicher Shop", "Nur Lesezugriff"],
+    heroShotAlt: "Der SQA-Arbeitsbereich zum Shop-Zustand: Health-Score 54, 23 defekte Links, 41 fehlende Meta-Beschreibungen und 7 Konsolenfehler in einem Beispielshop.",
+    resume: "Dein letztes Audit von {host} öffnen",
+    resumeDismiss: "Vergessen",
+    risk: {
+      index: "01",
+      label: "Das Risiko",
+      title: "Kleine Shop-Fehler summieren sich still.",
+      description: "Eine Kampagne landet auf einer 404. Produktseiten gehen ohne Such-Snippets live. Ein Theme-Update wirft erst nach der Übergabe Fehler. SQA macht diese unsichtbare QA-Schuld zu einer priorisierten Liste.",
+      metric: "71 geprüfte Befunde",
+      context: "Aus einem Beispielshop · Ohne Admin-Zugriff",
+      items: [
+        { number: "01.1", title: "Defekte Pfade verbrennen bezahlten Traffic", description: "Navigations-, Kollektions- und Produktlinks werden vollständig geprüft – nicht von Hand stichprobenartig.", badge: "23 gefunden" },
+        { number: "01.2", title: "SEO-Lücken verstecken sich im Katalog", description: "Fehlende Beschreibungen und strukturierte Daten werden zu einer konkreten Zahl statt einer vagen Checkliste.", badge: "41 gefunden" },
+        { number: "01.3", title: "Shop-Skripte scheitern im Live-Betrieb", description: "Konsolenfehler werden bei echten Seitenaufrufen erfasst – mit Belegen, die Entwickler nachvollziehen können.", badge: "7 Fehler" },
+        { number: "01.4", title: "Übergaben veralten, sobald sie live sind", description: "Dieselbe deterministische Prüfung vor dem Launch, nach Theme-Änderungen und regelmäßig.", badge: "Wiederholbar" },
+      ],
+    },
+    how: {
+      index: "02",
+      label: "So funktioniert's",
+      title: "Eine Domain. Drei Schritte. Kein Einrichtungstheater.",
+      badge: "Keine App-Installation",
+      steps: [
+        { title: "Shop-Domain eingeben", description: "SQA prüft den öffentlichen Live-Shop, den Kunden erreichen. Keine Shopify-Admin-Rechte und keine Änderungen am Theme.", meta: "Eingabe · deinshop.de", icon: "globe" },
+        { title: "Wiederholbare Prüfungen laufen sehen", description: "Der Crawler erfasst die Seiten und führt deterministische Prüfungen für Links, Metadaten, Skripte, Sprachrouten und mehr aus.", meta: "Gratis-Stichprobe · bis zu 40 Seiten", icon: "scan" },
+        { title: "Mit Belegen priorisieren", description: "Starte mit Score und Zahlen gratis. Genaue URLs, Lösungsschritte, KI-Prüfung und ein teilbares PDF schaltest du per E-Mail frei.", meta: "Ergebnis · Befunde / Belege / PDF", icon: "list" },
+      ],
+    },
+    access: {
+      badge: "Transparent gebaut",
+      title: "Sieh, ob es ein Problem gibt, bevor du uns deine E-Mail gibst.",
+      description: "Health-Score und Zahlen pro Kategorie sind kostenlos. Schalte erst frei, wenn sich das Handeln lohnt.",
+      columns: ["Was du bekommst", "Gratis · ohne E-Mail", "Per E-Mail freischalten"],
+      rows: [
+        { feature: "Health-Score des Shops", free: "54 / 100", freeIncluded: true, unlocked: "Enthalten" },
+        { feature: "Befunde pro Kategorie", free: "Sichtbar", freeIncluded: true, unlocked: "Enthalten" },
+        { feature: "Genaue betroffene URLs", free: "Nur Anzahl", freeIncluded: true, unlocked: "Vollständige Liste" },
+        { feature: "Anleitungen und Belege", free: "Nur Übersicht", freeIncluded: true, unlocked: "Schritt für Schritt" },
+        { feature: "KI-Prüfung + PDF", free: "Nicht enthalten", freeIncluded: false, unlocked: "Prüfliste und Bericht" },
+      ],
+    },
+    catalogue: {
+      index: "03",
+      label: "Der Prüfkatalog",
+      title: "Fakten zuerst. Acht Bereiche, eine einheitliche Methodik.",
+      badge: "Deterministisch",
+      method: "Dieselbe Eingabe ergibt dieselbe Prüflogik – mit Abdeckung und Belegen.",
+      categories: [
+        { code: "CHK-01", title: "Links & Assets", description: "HTTP-Status, Weiterleitungsketten, fehlende Bilder und unerreichbare Assets.", coverage: "1.842 Links · 1.126 Bilder", icon: "link" },
+        { code: "CHK-02", title: "Performance", description: "Antwortzeiten, Seitengewicht und Performance-Signale pro Seite.", coverage: "316 Seiten · wiederholbare Schwellen", icon: "gauge" },
+        { code: "CHK-03", title: "SEO", description: "Titel, Meta-Beschreibungen, Canonical-Tags und Indexierbarkeit.", coverage: "238 Produkte · 42 Kollektionen", icon: "search" },
+        { code: "CHK-04", title: "Strukturierte Daten", description: "Vorhandensein, Gültigkeit und Pflichtfelder des Product-Schemas.", coverage: "JSON-LD auf jedem Template ausgewertet", icon: "braces" },
+        { code: "CHK-05", title: "Shop-JavaScript", description: "Konsolenfehler bei instrumentierten Seitenaufrufen.", coverage: "12 Seitentypen · mit Belegen", icon: "terminal" },
+        { code: "CHK-06", title: "Mehrsprachigkeit", description: "Hreflang-Gegenseitigkeit, Sprachrouten und Lücken bei übersetzten Metadaten.", coverage: "632 Sprach-URLs", icon: "languages" },
+        { code: "CHK-07", title: "Vertrauen & Conversion", description: "Richtlinien-Links, Kontaktwege und wichtige Vertrauenssignale vor dem Checkout.", coverage: "Nur deterministische Präsenzprüfungen", icon: "badge" },
+        { code: "CHK-08", title: "Mobil", description: "Viewport-Konfiguration und maschinell prüfbare Mobil-Signale.", coverage: "Kein Versprechen zuverlässiger visueller Fehlererkennung", icon: "smartphone" },
+      ],
+    },
+    ai: {
+      label: "KI-gestützt · Vorläufig",
+      title: ["Mögliche Probleme", "bitte prüfen"],
+      description: "Diese Hinweise sind keine bestätigten Befunde. Es sind Vorschläge für eine menschliche Prüfung, getrennt von geprüften Ergebnissen.",
+      badge: "Menschliche Prüfung nötig",
+      review: "Prüfen",
+      observations: [
+        { title: "Mögliche Überlappung am Warenkorb-Button auf Mobilgeräten", source: "Produkte / trail-lantern · Modellhinweis", icon: "smartphone" },
+        { title: "Mögliche uneinheitliche Hierarchie auf Kollektionsseiten", source: "3 Kollektions-Templates · Modellhinweis", icon: "layout" },
+        { title: "Rückgabe-Infos vor dem Checkout eventuell schwer zu finden", source: "Vertrauensprüfung · Modellhinweis", icon: "message" },
+      ],
+    },
+    audiences: {
+      index: "04",
+      label: "Für wen",
+      title: "Eine gemeinsame QA-Sprache für Commerce-Teams.",
+      description: "Konkret genug für Entwickler. Klar genug für die Person, die den Umsatz verantwortet.",
+      cards: [
+        { audience: "Händler", title: "Wissen, was vor der nächsten Kampagne zu tun ist.", description: "Ersetze Rätselraten am Launch-Tag durch einen priorisierten, lesbaren Bericht.", benefits: ["Nach Theme- oder Katalogänderungen prüfen", "Lösungen mit Freelancern teilen", "Shop-Zustand über die Zeit verfolgen"], icon: "store" },
+        { audience: "Agenturen", title: "QA vor der Übergabe standardisieren – ohne weitere Tabelle.", description: "Jedes Projekt bekommt dieselben Prüfungen, dasselbe Belegformat und einen kundenfertigen Bericht.", benefits: ["Wiederholbare Abnahmeprüfungen", "Genaue URLs für Tickets", "PDF für die Kundenübergabe"], icon: "panels" },
+        { audience: "Shopify-App-Teams", title: "Nebenwirkungen im Shop erkennen, bevor Händler es tun.", description: "Referenzshops vor dem Release prüfen und den Live-Fußabdruck danach beobachten.", benefits: ["Regressionssignale pro Release", "Konsolenbelege zum Debuggen", "Professional-Plan für mehrere Shops"], icon: "blocks" },
+      ],
+    },
+    monitoring: {
+      eyebrow: "Dauerhafte Sicherheit",
+      title: "Vor der Übergabe. Nach dem Launch. Vor der nächsten Änderung.",
+      description: "Nutze einzelne Audits als Release-Gate und scanne dann mit der Shopify-App erneut, um Regressionen bei Katalog-, App- und Theme-Änderungen zu erkennen.",
+      cta: "Monitoring entdecken",
+      events: [
+        { time: "T−48 Std.", title: "Basis vor der Übergabe", description: "Probleme vor der Kundenprüfung erfassen", state: "Erledigt" },
+        { time: "T−2 Std.", title: "Prüfung vor dem Launch", description: "Korrekturen und neue kritische Befunde bestätigen", state: "Bereit" },
+        { time: "T+24 Std.", title: "Scan nach dem Launch", description: "Live-Routen und Skripte prüfen", state: "Geplant" },
+        { time: "Wöchentlich", title: "Laufendes Monitoring", description: "Zustand vergleichen und bei Regressionen warnen", state: "Aktiv" },
+      ],
+    },
+    unlock: {
+      badge: "Belege freischalten",
+      title: "Genaue URLs, Anleitungen und den PDF-Bericht erhalten.",
+      description: "Score und Zahlen bleiben gratis. Gib deine E-Mail nur an, wenn du den umsetzbaren Bericht willst.",
+      emailLabel: "Geschäftliche E-Mail",
+      placeholder: "du@firma.de",
+      cta: "Bericht per E-Mail",
+      needsAudit: "Starte zuerst ein Gratis-Audit. Sobald dein Score fertig ist, schaltest du den vollständigen Bericht per E-Mail frei.",
+    },
+    faq: {
+      index: "05",
+      label: "FAQ",
+      title: "Details, die du vor dem Scan prüfen solltest.",
+      supportBefore: "Brauchst du die Methodik oder Antworten für den Einkauf?",
+      supportLink: "Sprich mit unserem Team",
+      items: [
+        { question: "Ändert SQA etwas in meinem Shopify-Shop?", answer: "Nein. SQA hat nur Lesezugriff. Es prüft öffentliche Shopseiten und verändert nie Theme, Katalog, Navigation oder Einstellungen." },
+        { question: "Muss ich eine Shopify-App installieren?", answer: "Nein. Das Gratis-Audit braucht nur eine öffentliche Shop-Domain und läuft extern. Die Shopify-App ergänzt Scans des ganzen Katalogs, Verlauf und erneute Scans." },
+        { question: "Was ist ohne E-Mail gratis?", answer: "Dein Health-Score und die Befunde pro Kategorie. Genaue URLs, Belege, Anleitungen, die KI-Prüfung und das PDF gibt es nach dem Freischalten." },
+        { question: "Wie viele Gratis-Audits kann ich starten?", answer: "Bis zu 3 pro 15 Minuten und 10 pro Tag. Jeder Shop wird bis zu 3-mal täglich neu gescannt; eine erneute Prüfung innerhalb von 24 Stunden öffnet sofort das gespeicherte Ergebnis. Erreichst du ein Limit, zeigen wir dir genau, wann das nächste Audit möglich ist." },
+        { question: "Sind KI-Hinweise bestätigte Fehler?", answer: "Nein. Es sind klar gekennzeichnete Vorschläge für eine menschliche Prüfung, getrennt von geprüften, deterministischen Befunden. Sie verändern deinen Score nie." },
+        { question: "Erkennt SQA visuelle Fehler zuverlässig?", answer: "Das kann kein Tool versprechen. SQA nennt nur prüfbare Fakten als Befunde; visuelle Auffälligkeiten erscheinen als mögliche Probleme zur menschlichen Prüfung." },
+        { question: "Können Agenturen Berichte für Übergaben nutzen?", answer: "Ja. Berichte unterstützen Release-Gates, Kundenabnahmen und einen gemeinsamen Nachweis, was geprüft wurde – und was nicht geprüft werden konnte." },
+      ],
+    },
+    scanning: {
+      title: "Dein Shop wird geprüft…",
+      description: "SQA prüft deinen Shop im Hintergrund. Das dauert meist 2–3 Minuten.",
+      leave: "Du kannst die Seite verlassen. Das Audit läuft weiter; diese Seite oder ihr Lesezeichen öffnet es auf diesem Gerät wieder.",
+      steps: [
+        "Warte auf einen Scanner…",
+        "robots.txt, Sitemap und bis zu 40 Seiten werden gelesen…",
+        "Links & Bilder werden geprüft · mobiler Browsertest läuft…",
+        "Mobiler Browsertest wird abgeschlossen…",
+        "Score und Bericht werden erstellt…",
+      ],
+    },
+  },
+};
