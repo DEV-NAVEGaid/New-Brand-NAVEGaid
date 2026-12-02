@@ -1,0 +1,48 @@
+{
+  "functions": {
+    "src/app/api/cron/process-email-queue/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/cron/cleanup-product-optimizer/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/product-optimizer/jobs/[id]/tick/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/store-audit/jobs/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/store-audit/jobs/[id]/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/cron/resume-store-audit/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/store-audit/jobs/[id]/observations/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/sqa/continue/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/sqa/shopify/scans/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/sqa/shopify/scans/[id]/route.ts": {
+      "maxDuration": 300
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/process-email-queue",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/cleanup-product-optimizer",
+      "schedule": "30 0 * * *"
+    },
+    {
+      "path": "/api/cron/resume-store-audit",
+      "schedule": "0 1 * * *"
+    }
+  ]
+}

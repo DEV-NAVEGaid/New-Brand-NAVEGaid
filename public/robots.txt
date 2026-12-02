@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.navegaid.com/sitemap.xml
+Sitemap: https://www.navegaid.com/sitemap-images.xml

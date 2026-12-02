@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="NAVEbot">
+  <defs>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B3846"/>
+      <stop offset="0.55" stop-color="#141C25"/>
+      <stop offset="1" stop-color="#080C11"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="0.42" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#223142"/>
+      <stop offset="0.6" stop-color="#101820"/>
+      <stop offset="1" stop-color="#070B10"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="eye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFDBFE"/>
+      <stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .eye { transform-box: fill-box; transform-origin: center; animation: blink 6s ease-in-out infinite; }
+      .eye-r { animation-delay: 0.04s; }
+      @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.1); } }
+      @media (prefers-reduced-motion: reduce) { .eye { animation: none; } }
+    </style>
+  </defs>
+
+  <!-- Bezel with a soft top highlight -->
+  <circle cx="60" cy="60" r="58" fill="url(#bezel)"/>
+  <circle cx="60" cy="60" r="57.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+
+  <!-- Recessed track and the glowing ring -->
+  <circle cx="60" cy="60" r="47.5" fill="#05080C"/>
+  <circle cx="60" cy="60" r="43" fill="none" stroke="#3B82F6" stroke-width="4.5" filter="url(#glow)"/>
+  <circle cx="60" cy="60" r="43" fill="none" stroke="#DBEAFE" stroke-opacity="0.6" stroke-width="0.9"/>
+
+  <!-- Face plate -->
+  <circle cx="60" cy="60" r="38.5" fill="url(#plate)"/>
+  <path d="M27.5 54a32.5 32.5 0 0 1 65 0a40 22 0 0 0-65 0z" fill="url(#sheen)"/>
+
+  <!-- Eyes -->
+  <g filter="url(#glow)">
+    <rect class="eye" x="42.5" y="47.5" width="9" height="25" rx="4.5" fill="url(#eye)"/>
+    <rect class="eye eye-r" x="68.5" y="47.5" width="9" height="25" rx="4.5" fill="url(#eye)"/>
+  </g>
+</svg>

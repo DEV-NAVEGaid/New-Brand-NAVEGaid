@@ -1,0 +1,158 @@
+import { ProjectItem } from "@/app/_components/PortfolioShowcase";
+import { WorkItem } from "@/app/_components/WorkGallery";
+
+// Portfolio Showcase Projects - Using real website screenshots
+export const portfolioProjects: ProjectItem[] = [
+  {
+    id: "1",
+    image:
+      "/website-screenshots/premlist-ecommerce-website-design.webp",
+    title: "Premlist",
+    category: "Real Estate Platform",
+    url: "https://www.premlist.com/",
+  },
+  {
+    id: "2",
+    image: "/website-screenshots/aboutalexa-website-design.webp",
+    title: "Aboutalexa",
+    category: "E-commerce Platform",
+    url: "https://aboutalexa.de",
+  },
+  {
+    id: "3",
+    image:
+      "/website-screenshots/mister-zeitarbeit-website-design.webp",
+    title: "MR Zeitarbeit",
+    category: "Recruitment Agency",
+    url: "https://misterzeitarbeit.de/",
+  },
+  {
+    id: "4",
+    image:
+      "/website-screenshots/galeri-labs-ecommerce-website-design.webp",
+    title: "Galeri Labs",
+    category: "Tech Studio",
+    url: "https://galeri.world/",
+  },
+  {
+    id: "6",
+    image:
+      "/website-screenshots/house-of-geve-shopify-store-design.webp",
+    title: "House of G.EVE",
+    category: "Fashion Brand",
+    url: "https://houseofgeve.com/",
+  },
+  {
+    id: "7",
+    image: "/website-screenshots/atelier-of-faith-mobile-store-design.webp",
+    title: "Atelier of Faith",
+    category: "Creative Studio",
+    url: "https://www.atelieroffaith.com/",
+  },
+  {
+    id: "8",
+    image: "/website-screenshots/morgenfreude-mobile-ecommerce-design.webp",
+    title: "MORGENFREUDE",
+    category: "Lifestyle Brand",
+    url: "https://morgenfreude.com/",
+  },
+  {
+    id: "9",
+    image: "/website-screenshots/sol-eyewear-mobile-store-design.webp",
+    title: "SOL",
+    category: "E-commerce Store",
+    url: "https://mysolstyle.com/",
+  },
+  {
+    id: "10",
+    image: "/website-screenshots/hair-deux-mobile-ecommerce-design.webp",
+    title: "Hair Deux",
+    category: "Beauty Salon",
+    url: "https://usehairdeux.com/",
+  },
+  {
+    id: "11",
+    image: "/website-screenshots/lieferbiene-mobile-ecommerce-design.webp",
+    title: "Lieferbiene",
+    category: "Delivery Service",
+    url: "https://lieferbiene.com/",
+  },
+];
+
+// Work Gallery Projects - Using desktop screenshots
+export const workGalleryProjects: WorkItem[] = [
+  {
+    id: "1",
+    image: "/desktop-web-screenshots-resized/aboutalexa-desktop-website-design.webp",
+    title: "Aboutalexa",
+    category: "E-commerce Platform",
+    url: "https://aboutalexa.de",
+  },
+  {
+    id: "2",
+    image:
+      "/desktop-web-screenshots-resized/house-of-geve-desktop-shopify-design.webp",
+    title: "House of G.EVE",
+    category: "Fashion Brand",
+    url: "https://houseofgeve.com/",
+  },
+  {
+    id: "4",
+    image:
+      "/desktop-web-screenshots-resized/galeri-labs-desktop-website-design-alt.webp",
+    title: "Galeri Labs",
+    category: "Tech Studio",
+    url: "https://galeri.world/",
+  },
+  {
+    id: "5",
+    image:
+      "/desktop-web-screenshots-resized/mister-zeitarbeit-desktop-website-design-alt.webp",
+    title: "MR Zeitarbeit",
+    category: "Recruitment Agency",
+    url: "https://misterzeitarbeit.de/",
+  },
+  {
+    id: "6",
+    image:
+      "/desktop-web-screenshots-resized/premlist-desktop-ecommerce-design.webp",
+    title: "Premlist",
+    category: "Real Estate Platform",
+    url: "https://www.premlist.com/",
+  },
+  {
+    id: "7",
+    image: "/desktop-web-screenshots-resized/atelier-of-faith-desktop-store-design.webp",
+    title: "Atelier of Faith",
+    category: "Creative Studio",
+    url: "https://www.atelieroffaith.com/",
+  },
+  {
+    id: "8",
+    image: "/desktop-web-screenshots-resized/morgenfreude-desktop-ecommerce-design.webp",
+    title: "MORGENFREUDE",
+    category: "Lifestyle Brand",
+    url: "https://morgenfreude.com/",
+  },
+  {
+    id: "9",
+    image: "/desktop-web-screenshots-resized/sol-eyewear-desktop-shopify-design.webp",
+    title: "SOL",
+    category: "E-commerce Store",
+    url: "https://mysolstyle.com/",
+  },
+  {
+    id: "10",
+    image: "/desktop-web-screenshots-resized/hair-deux-desktop-ecommerce-design.webp",
+    title: "Hair Deux",
+    category: "Beauty Salon",
+    url: "https://usehairdeux.com/",
+  },
+  {
+    id: "11",
+    image: "/desktop-web-screenshots-resized/lieferbiene-desktop-ecommerce-design.webp",
+    title: "Lieferbiene",
+    category: "Delivery Service",
+    url: "https://lieferbiene.com/",
+  },
+];

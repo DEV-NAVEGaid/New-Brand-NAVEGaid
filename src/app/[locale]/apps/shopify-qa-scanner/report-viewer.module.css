@@ -1,0 +1,3 @@
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-bottom: 24px; }
+.toolbar button { border: 0; cursor: pointer; font-family: inherit; }
+.frame { width: 100%; height: 80vh; min-height: 500px; border: 1px solid #d7ddd8; border-radius: 8px; background: #faf9f6; }

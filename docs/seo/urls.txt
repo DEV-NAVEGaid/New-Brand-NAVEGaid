@@ -1,0 +1,70 @@
+# URL inventory for audit — generated from sitemap routes, blog slugs, and app routes.
+# One URL per line. Lines starting with # are ignored.
+# --- static routes (en) ---
+https://www.navegaid.com/en
+https://www.navegaid.com/en/testimonials
+https://www.navegaid.com/en/about
+https://www.navegaid.com/en/contact
+https://www.navegaid.com/en/blog
+https://www.navegaid.com/en/pricing
+https://www.navegaid.com/en/seo-package
+https://www.navegaid.com/en/booking
+https://www.navegaid.com/en/privacy
+https://www.navegaid.com/en/terms
+https://www.navegaid.com/en/legal
+https://www.navegaid.com/en/metaflow/privacy-policy
+https://www.navegaid.com/en/apps
+https://www.navegaid.com/en/apps/shopify-qa-scanner
+# --- static routes (de) ---
+https://www.navegaid.com/de
+https://www.navegaid.com/de/testimonials
+https://www.navegaid.com/de/about
+https://www.navegaid.com/de/contact
+https://www.navegaid.com/de/blog
+https://www.navegaid.com/de/pricing
+https://www.navegaid.com/de/seo-package
+https://www.navegaid.com/de/booking
+https://www.navegaid.com/de/privacy
+https://www.navegaid.com/de/terms
+https://www.navegaid.com/de/legal
+https://www.navegaid.com/de/metaflow/privacy-policy
+https://www.navegaid.com/de/apps
+https://www.navegaid.com/de/apps/shopify-qa-scanner
+# --- blog posts (en) ---
+https://www.navegaid.com/en/blog/shopify-plus-partner-small-business-sales
+https://www.navegaid.com/en/blog/best-platform-online-store-development
+https://www.navegaid.com/en/blog/ecommerce-conversion-optimization
+https://www.navegaid.com/en/blog/ecommerce-website-not-generating-sales
+https://www.navegaid.com/en/blog/generative-engine-optimization-geo-ecommerce-ai-search
+https://www.navegaid.com/en/blog/is-shopify-worth-it-small-business-usa-2026
+https://www.navegaid.com/en/blog/shopify-website-cost-usa-2026
+# --- blog posts (de) ---
+https://www.navegaid.com/de/blog/shopify-plus-partner-small-business-sales
+https://www.navegaid.com/de/blog/best-platform-online-store-development
+https://www.navegaid.com/de/blog/ecommerce-conversion-optimization
+https://www.navegaid.com/de/blog/ecommerce-website-not-generating-sales
+https://www.navegaid.com/de/blog/generative-engine-optimization-geo-ecommerce-ai-search
+https://www.navegaid.com/de/blog/is-shopify-worth-it-small-business-usa-2026
+https://www.navegaid.com/de/blog/shopify-website-cost-usa-2026
+# --- campaign / product pages (NOT in sitemap.xml — verify coverage) ---
+https://www.navegaid.com/plugins/metaflow
+https://www.navegaid.com/plugins/productspin-ai
+https://www.navegaid.com/en/apps/product-optimizer
+https://www.navegaid.com/de/apps/product-optimizer
+https://www.navegaid.com/en/productspin-ai/privacy-policy
+https://www.navegaid.com/de/productspin-ai/privacy-policy
+https://www.navegaid.com/en/adbridge/privacy-policy
+https://www.navegaid.com/de/adbridge/privacy-policy
+# --- legacy / unprefixed URLs Google is still serving (observed in Search Console 2026-09-18) ---
+# These are crawled because they carry search visibility, not because they should
+# exist: every one of them redirects to its locale-prefixed counterpart.
+https://www.navegaid.com/
+https://www.navegaid.com/about
+https://www.navegaid.com/contact
+https://www.navegaid.com/legal
+https://www.navegaid.com/booking
+https://www.navegaid.com/privacy
+https://www.navegaid.com/blog/best-platform-online-store-development
+https://www.navegaid.com/blog/shopify-website-cost-usa-2026
+https://www.navegaid.com/adbridge/privacy-policy
+https://www.navegaid.com/en/prodspin/privacy-policy

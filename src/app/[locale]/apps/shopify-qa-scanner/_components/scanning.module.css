@@ -1,0 +1,121 @@
+/* "Scanning your store…" — Figma: Audit webpage. */
+.page {
+  display: grid;
+  justify-items: center;
+  min-height: 80vh;
+  padding: clamp(120px, 14vw, 150px) 16px 96px;
+  background: #fff;
+  color: #0f1a2a;
+  font-family: var(--font-geist), "Geist", sans-serif;
+}
+
+.title {
+  margin: 0;
+  font: 300 clamp(34px, 4.2vw, 52px) / 1.1 var(--font-outfit), Outfit, sans-serif;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.description {
+  margin: 10px 0 0;
+  color: #52605b;
+  font-size: clamp(15px, 1.4vw, 18px);
+  text-align: center;
+}
+
+.host {
+  color: #0f1a2a;
+  font-weight: 600;
+}
+
+.steps {
+  display: grid;
+  gap: 11px;
+  width: min(100%, 590px);
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #34423d;
+  font-size: 15px;
+  transition: background-color 300ms ease, opacity 300ms ease;
+}
+
+.step svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+.done svg {
+  color: #087a58;
+}
+
+.current {
+  background: #c6e3d9;
+  color: #0f1a2a;
+}
+
+.current svg {
+  color: #2463a8;
+}
+
+.pending {
+  color: #5f6b66;
+}
+
+.pending svg {
+  color: #b8c2bd;
+  opacity: var(--fade, 1);
+}
+
+.pages {
+  margin-left: auto;
+  color: #2a5c4b;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.leave {
+  max-width: 460px;
+  margin: 14px 0 0;
+  color: #66736d;
+  font-size: 13px;
+  text-align: center;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+
+  .step {
+    transition: none;
+  }
+}
