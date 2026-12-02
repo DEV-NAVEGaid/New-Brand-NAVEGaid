@@ -1,0 +1,498 @@
+/* Public report page: workspace on the app background, plus the email gate and monitoring card. */
+.reportPage {
+  min-height: 100vh;
+  padding: clamp(112px, 12vw, 136px) 16px 64px;
+  background: #f4f6f5;
+}
+
+.reportInner {
+  display: grid;
+  gap: 16px;
+  max-width: 1312px;
+  margin: 0 auto;
+}
+
+.cached,
+.sent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eaeeec;
+  color: #68766f;
+  font: 400 12px / 1.4 var(--font-geist), sans-serif;
+}
+
+.sent {
+  background: #e8f5ef;
+  color: #075b45;
+}
+
+/* A full sentence, so a card corner instead of the pill. */
+.platformNote {
+  justify-self: start;
+  max-width: 72ch;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #ead9a8;
+  border-radius: 10px;
+  background: #fbf5e2;
+  color: #5c4a12;
+  font: 400 13px / 1.5 var(--font-geist), sans-serif;
+}
+
+.sent svg {
+  width: 14px;
+  height: 14px;
+}
+
+.monitor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px 16px;
+  padding: 20px;
+  border: 1px solid #d8e0dc;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(19, 44, 36, 0.06);
+  font-family: var(--font-geist), sans-serif;
+}
+
+.monitor > svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: #087a58;
+}
+
+.monitor h2 {
+  margin: 0;
+  color: #17231f;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.monitor p {
+  max-width: 76ch;
+  margin: 4px 0 0;
+  color: #68766f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.monitorActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  grid-column: 2;
+}
+
+@media (min-width: 900px) {
+  .monitor {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .monitorActions {
+    grid-column: 3;
+  }
+}
+
+.monitorLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: #087a58;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.monitorButton {
+  min-height: 38px;
+  padding: 9px 15px;
+  border: 1px solid #c7d1cc;
+  border-radius: 10px;
+  background: #fff;
+  color: #17231f;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.monitorButton:hover {
+  border-color: #68766f;
+}
+
+/* agency call-to-action: the one dark band after the score card, so it reads as the next move */
+.book,
+.bookInline {
+  display: grid;
+  gap: 14px 24px;
+  font-family: var(--font-geist), sans-serif;
+}
+
+.book {
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: #12251e;
+  color: #fff;
+}
+
+.bookInline {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #e3e9e6;
+}
+
+.book h2,
+.bookInline h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.book p,
+.bookInline p {
+  max-width: 62ch;
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.book p {
+  color: #b7c6c0;
+}
+
+.bookInline p {
+  color: #68766f;
+}
+
+.bookLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  justify-self: start;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #087a58;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.book .bookLink {
+  background: #fff;
+  color: #12251e;
+}
+
+.bookLink:hover {
+  background: #075b45;
+}
+
+.book .bookLink:hover {
+  background: #e4eee9;
+}
+
+.bookLink:focus-visible {
+  outline: 2px solid #3fb68b;
+  outline-offset: 2px;
+}
+
+.bookLink svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 900px) {
+  .book,
+  .bookInline {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+/* email gate — mirrors the landing's "Unlock the evidence" band */
+.gate {
+  display: grid;
+  gap: 12px;
+  width: min(100% - 32px, 560px);
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid #c6dbfd;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(15, 26, 42, 0.16);
+  color: #16211d;
+  font-family: var(--font-geist), "Geist", sans-serif;
+}
+
+.gate h2 {
+  margin: 0;
+  font: 300 clamp(24px, 2.6vw, 30px) / 1.1 var(--font-outfit), Outfit, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.gate > p {
+  margin: 0;
+  color: #2563eb;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.gateBadge {
+  justify-self: start;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: #e3edff;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gateList {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.gateList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gateList svg {
+  width: 15px;
+  height: 15px;
+  color: #14845f;
+}
+
+.gateField {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid #2563eb;
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.gateField > svg {
+  width: 17px;
+  height: 17px;
+  color: #666662;
+  flex: none;
+}
+
+.gateField input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.gateField button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
+  font: 600 14px / 1 inherit;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gateField button:hover {
+  background: #1d4ed8;
+}
+
+.gateField button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.gateField button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The pill shows focus; beat the workspace-wide `*:focus-visible` outline. */
+.gateField input:focus-visible {
+  outline: none;
+}
+.gateField:focus-within {
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+}
+
+@media (max-width: 480px) {
+  .gateField {
+    flex-wrap: wrap;
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .gateField button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #34423d;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.consent input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #2563eb;
+  flex: none;
+}
+
+.consent em {
+  color: #2563eb;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.consent .optional {
+  color: #666662;
+}
+
+.gateNudge {
+  font-weight: 600;
+}
+
+.gateError {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.gateError svg {
+  width: 15px;
+  height: 15px;
+}
+
+.privacy {
+  color: #666662;
+  font-size: 11px;
+}
+
+.privacy a {
+  color: inherit;
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.errorPage {
+  /* The site body is dark; this page sets its own surface so text stays readable. */
+  background: #fff;
+  color: #16211d;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 80vh;
+  padding: 140px 16px 80px;
+  text-align: center;
+  font-family: var(--font-geist), sans-serif;
+}
+
+.errorPage h1 {
+  margin: 0;
+  font: 300 clamp(30px, 3.6vw, 44px) / 1.1 var(--font-outfit), Outfit, sans-serif;
+}
+
+.errorPage p {
+  max-width: 480px;
+  margin: 0;
+  color: #52605b;
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
+  font: 600 15px / 1 var(--font-geist), sans-serif;
+  cursor: pointer;
+}
+
+.retry svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media print {
+  .reportPage {
+    padding: 0;
+    background: #fff;
+  }
+
+  .cached,
+  .sent,
+  .monitor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

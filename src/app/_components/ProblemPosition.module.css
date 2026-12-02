@@ -1,0 +1,65 @@
+/* Marching dashes on the diagram wires: chaotic (fast) for the problem, calm for our position. */
+.wire {
+  stroke-dasharray: 4 4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chaos {
+    animation: dash 2.4s linear infinite;
+  }
+  .calm {
+    animation: dash 3.6s linear infinite;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots {
+    display: none;
+  }
+}
+
+/* Heading words slide up out of a clipped line, one line after another. */
+.word {
+  display: inline-block;
+  vertical-align: top;
+  overflow: clip;
+  margin-block: -0.15em;
+  padding-block: 0.15em;
+}
+.word > span {
+  display: inline-block;
+  translate: 0 115%;
+  transition: translate 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--line, 0) * 80ms);
+}
+.revealed .word > span {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word > span {
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+/* Diagram node placed by its own point (--x/--y on phones, --xm/--ym from md up) and moved
+   toward a target point (--tx/--ty, --txm/--tym) as the scroll timeline drives --k from 0 to 1. */
+.node {
+  position: absolute;
+  left: calc(var(--x) + (var(--tx, var(--x)) - var(--x)) * var(--k, 0));
+  top: calc(var(--y) + (var(--ty, var(--y)) - var(--y)) * var(--k, 0));
+  translate: -50% -50%;
+}
+@media (min-width: 768px) {
+  .node {
+    left: calc(var(--xm) + (var(--txm, var(--xm)) - var(--xm)) * var(--k, 0));
+    top: calc(var(--ym) + (var(--tym, var(--ym)) - var(--ym)) * var(--k, 0));
+  }
+}

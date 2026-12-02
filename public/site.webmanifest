@@ -1,0 +1,21 @@
+{
+  "name": "NAVEGaid - Shopify Plus Partner & E-commerce Development Agency",
+  "short_name": "NAVEGaid",
+  "description": "Expert Shopify Plus development agency specializing in e-commerce solutions, custom themes, and scalable online stores.",
+  "start_url": "/en",
+  "display": "standalone",
+  "background_color": "#0D1F1F",
+  "theme_color": "#0D1F1F",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
