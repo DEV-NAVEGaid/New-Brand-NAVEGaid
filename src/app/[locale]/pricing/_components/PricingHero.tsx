@@ -3,7 +3,8 @@ import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils/cn";
 import { enter } from "@/lib/utils/enter";
 import { CALCULATOR_CONFIG, WIX_TIERS, type PlatformId } from "@/lib/data/pricing-wizard";
-import { ArrowBox, Eyebrow, btnGhostDark, btnPaper } from "./ui";
+import PixelRocket from "@/components/backgrounds/PixelRocket";
+import { ArrowBox, Eyebrow, btnGhost, btnInk } from "./ui";
 import { PLATFORM_THEME, PlatformLogo } from "./platformTheme";
 import { HeroPlanButton } from "./HeroPlanButton";
 
@@ -25,12 +26,12 @@ export default async function PricingHero() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#0D1F1F] text-[#FAFAFA]">
+    <section className="relative overflow-hidden bg-white text-[#171719]">
       {/* Faint vertical grid lines */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden px-page-9 lg:block">
         <div className="mx-auto grid h-full max-w-[1440px] grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
-            <span key={i} className="border-l border-white/[0.06] last:border-r" />
+            <span key={i} className="border-l border-black/[0.05] last:border-r" />
           ))}
         </div>
       </div>
@@ -45,29 +46,36 @@ export default async function PricingHero() {
 
       <div className="relative px-page-9 pt-32 pb-16 sm:pt-36 lg:pt-44 lg:pb-24">
         <div className="mx-auto max-w-[1440px]">
-          <div className="enter-up" style={enter(0)}>
-            <Eyebrow dark>{t("eyebrow")}</Eyebrow>
-          </div>
-
-          <div className="mt-3 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-            <h1
-              className="enter-up font-outfit font-light text-[40px] leading-[1] tracking-[-0.035em] sm:text-[56px] lg:col-span-8 lg:text-[76px] xl:text-[84px] text-balance"
-              style={enter(90)}
-            >
-              {t("title")}
-            </h1>
-            <div className="enter-up lg:col-span-4 lg:pb-3" style={enter(180)}>
-              <p className="section-desc font-geist text-[#8C8E99]">{t("subtitle")}</p>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-7">
+              <div className="enter-up" style={enter(0)}>
+                <Eyebrow>{t("eyebrow")}</Eyebrow>
+              </div>
+              <h1
+                className="enter-up mt-3 font-outfit font-light text-[40px] leading-[1] tracking-[-0.035em] sm:text-[56px] lg:text-[60px] xl:text-[68px] text-balance"
+                style={enter(90)}
+              >
+                {t("title")}
+              </h1>
+              <p className="enter-up section-desc mt-6 max-w-[38rem] font-geist text-black/55" style={enter(180)}>
+                {t("subtitle")}
+              </p>
               {/* data-no-cascade: CascadeLinks would otherwise rewrite these before the hero hydrates. */}
-              <div className="mt-8 flex flex-wrap gap-3" data-no-cascade>
-                <a href="#platform" className={btnPaper}>
+              <div className="enter-up mt-8 flex flex-wrap gap-3" style={enter(220)} data-no-cascade>
+                <a href="#platform" className={btnInk}>
                   {t("ctaPrimary")}
-                  <ArrowBox />
+                  <ArrowBox dark />
                 </a>
-                <Link href="/booking?source=pricing-hero" className={btnGhostDark}>
+                <Link href="/booking?source=pricing-hero" className={btnGhost}>
                   {t("ctaSecondary")}
                 </Link>
               </div>
+            </div>
+
+            {/* Pixel-art rocket, the same dithered style as the SEO page's megaphone. Wide screens
+                only: stacked under the copy it would only push the plan cards down. */}
+            <div className="enter-up hidden lg:col-span-5 lg:block" style={enter(240)}>
+              <PixelRocket className="relative aspect-square w-full" />
             </div>
           </div>
 
@@ -84,7 +92,7 @@ export default async function PricingHero() {
               const isQuote = price[id] === null;
 
               const card = (
-                <div className="flex h-full flex-col rounded-[18px] bg-white p-6 text-[#171719] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_32px_-12px_rgba(0,0,0,0.35)] xl:p-7">
+                <div className="flex h-full flex-col rounded-[18px] bg-white p-6 text-[#171719] ring-1 ring-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_32px_-12px_rgba(0,0,0,0.25)] xl:p-7">
                   <div className="flex items-center gap-3">
                     <PlatformLogo id={id} size="sm" />
                     <p className="font-outfit text-[19px] font-normal tracking-[-0.01em] text-[#3b3d45]">

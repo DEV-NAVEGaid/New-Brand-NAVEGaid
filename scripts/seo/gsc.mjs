@@ -23,6 +23,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { JWT } from "google-auth-library";
 
 import { writeCsv } from "./lib/csv.mjs";
+import { DECAY_HEADER, decayRows } from "./lib/decay.mjs";
 import { loadEnv, requireEnv } from "./lib/env.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -31,6 +32,8 @@ const URLS_FILE = join(ROOT, "docs", "seo", "urls.txt");
 const QUERIES_FILE = join(ROOT, "docs", "seo", "gsc-queries.csv");
 const PAGES_FILE = join(ROOT, "docs", "seo", "gsc-pages.csv");
 const INSPECTION_FILE = join(ROOT, "docs", "seo", "gsc-inspection.csv");
+const DECAY_FILE = join(ROOT, "docs", "seo", "decay.csv");
+const DECAY_DAYS = 28;
 
 const API = "https://searchconsole.googleapis.com";
 const SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly"];
@@ -189,6 +192,20 @@ async function main() {
   await writeCsv(PAGES_FILE, PAGES_HEADER, pageRows.map((row) => pageRow(row, window)));
   console.log(`Search Analytics: ${queryRows.length} query rows, ${pageRows.length} page rows`);
 
+  // Content decay: latest 28 days against the 28 days before, per page.
+  const recent = windowFor(DECAY_DAYS);
+  const earlierEnd = new Date(`${recent.startDate}T00:00:00Z`);
+  earlierEnd.setUTCDate(earlierEnd.getUTCDate() - 1);
+  const earlierStart = new Date(earlierEnd);
+  earlierStart.setUTCDate(earlierStart.getUTCDate() - (DECAY_DAYS - 1));
+  const pagesIn = (w) => searchAnalytics({ ...base, ...w, dimensions: ["page"], type: "web" });
+  const decay = decayRows(
+    await pagesIn(recent),
+    await pagesIn({ startDate: isoDate(earlierStart), endDate: isoDate(earlierEnd) }),
+  );
+  await writeCsv(DECAY_FILE, DECAY_HEADER, decay);
+  console.log(`Decay: ${decay.filter((row) => row[8]).length} of ${decay.length} pages flagged`);
+
   const urls = readUrls(await readFile(URLS_FILE, "utf8"));
   const inspectionRows = new Array(urls.length);
 
@@ -232,6 +249,7 @@ async function main() {
   await writeCsv(INSPECTION_FILE, INSPECTION_HEADER, inspectionRows);
   console.log(`\nWrote ${QUERIES_FILE}`);
   console.log(`Wrote ${PAGES_FILE}`);
+  console.log(`Wrote ${DECAY_FILE}`);
   console.log(`Wrote ${INSPECTION_FILE} (${inspectionRows.length} rows)`);
 
   const failed = inspectionRows.filter((row) => row[1] === "ERROR").length;
@@ -245,8 +263,6 @@ async function main() {
     if (failed === inspectionRows.length) process.exitCode = 1;
   }
 }
-
-export { windowFor, queryRow, pageRow, inspectionRow, QUERIES_HEADER, PAGES_HEADER, INSPECTION_HEADER };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {

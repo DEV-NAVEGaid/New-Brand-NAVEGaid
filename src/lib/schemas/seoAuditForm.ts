@@ -66,5 +66,3 @@ export const seoAuditFormSchema = z.object({
   /** Which pricing card opened the modal — context for the sales follow-up. */
   plan: optionalText(40),
 });
-
-export type SeoAuditFormData = z.infer<typeof seoAuditFormSchema>;

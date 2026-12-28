@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
+import { routeMessages } from "@/components/providers/RouteMessages";
 
 export async function generateMetadata({
   params,
@@ -26,7 +27,7 @@ export async function generateMetadata({
       title: `${t("title")} - NAVEGaid`,
       description: t("description"),
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/booking`,
@@ -39,10 +40,5 @@ export async function generateMetadata({
   };
 }
 
-export default function BookingLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return children;
-}
+// This route reads a route-only message namespace: see src/i18n/client-messages.ts.
+export default routeMessages("booking");

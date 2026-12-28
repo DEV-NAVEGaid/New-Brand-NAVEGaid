@@ -1,4 +1,10 @@
-@import 'tailwindcss';
+/* Only src/ holds class names; the automatic scan also read docs/, emails/ and scripts/. */
+@import 'tailwindcss' source('../../');
+/* Emails, scanners and generated sites bring their own CSS: nothing in them styles our pages. */
+@source not '../audit';
+@source not '../email-templates';
+@source not '../outreach';
+@source not '../../**/*.test.*';
 
 @import 'tw-animate-css';
 
@@ -917,6 +923,17 @@ textarea {
 }
 .enter-up {
   animation: enter-up 700ms cubic-bezier(0.23, 1, 0.32, 1) var(--d, 0ms) both;
+}
+/* Page titles rise without the fade: Chrome skips text that starts transparent when it looks
+   for the largest element, and then rates the load by whatever small label paints later. */
+@keyframes enter-rise {
+  from {
+    transform: translate(var(--enter-x, 0), var(--enter-y, 16px));
+  }
+}
+h1.enter-up,
+h1 .enter-up {
+  animation-name: enter-rise;
 }
 @media (prefers-reduced-motion: reduce) {
   .enter-up {

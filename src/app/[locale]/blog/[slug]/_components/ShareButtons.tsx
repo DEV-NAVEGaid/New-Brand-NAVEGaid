@@ -169,7 +169,7 @@ export default function ShareButtons({ slug, markdown }: ShareButtonsProps) {
         </MenuLink>
         <a role="menuitem" href={`mailto:?subject=${enc(title)}&body=${enc(`${title}\n\n${url}`)}`} className={itemClass}>
           <Mail className={icon} aria-hidden />
-          Email
+          {t("email")}
         </a>
       </ToolMenu>
 

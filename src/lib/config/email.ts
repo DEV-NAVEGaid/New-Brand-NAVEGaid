@@ -55,5 +55,4 @@ export const EMAIL_SUBJECTS = {
     user: "Thanks for reaching out to NAVEGaid!",
     admin: "New Contact Form Submission - NAVEGaid",
   },
-  newsletter: "Welcome to NAVEGaid Newsletter",
 } as const;

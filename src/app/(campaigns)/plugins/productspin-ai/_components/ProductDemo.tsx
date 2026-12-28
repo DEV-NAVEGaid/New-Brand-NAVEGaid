@@ -92,7 +92,7 @@ export function ProductDemo() {
                 className="block mt-1.5 text-left text-[10px] text-gray-400 font-geist"
                 style={{ fontWeight: 600 }}
               >
-                Static Product Photo
+                Static product photo
               </span>
             </div>
           </div>
@@ -130,7 +130,7 @@ export function ProductDemo() {
             </svg>
           </div>
 
-          {/* Interactive 360° Spin caption, anchored bottom-left of the After card */}
+          {/* Interactive 360° spin caption, anchored bottom-left of the After card */}
           <div
             className="absolute z-20 flex items-center gap-1.5"
             style={{ bottom: -22 }}
@@ -140,7 +140,7 @@ export function ProductDemo() {
               className="text-teal-300 font-geist text-xs"
               style={{ fontWeight: 600 }}
             >
-              Interactive 360° Spin
+              Interactive 360° spin
             </span>
           </div>
         </div>
@@ -223,7 +223,7 @@ export function ProductDemo() {
                 className="block mt-2 text-left text-xs sm:text-sm text-gray-400 font-geist"
                 style={{ fontWeight: 600 }}
               >
-                Static Product Photo
+                Static product photo
               </span>
             </div>
           </div>
@@ -266,7 +266,7 @@ export function ProductDemo() {
           className="block mt-3 text-left text-xs sm:text-sm text-teal-300 font-geist"
           style={{ fontWeight: 600 }}
         >
-          Interactive 360° Spin
+          Interactive 360° spin
         </span>
       </div>
     </div>

@@ -11,7 +11,7 @@ type Device = "desktop" | "mobile";
 const DESKTOP_WIDTH = 1440;
 /** The demo store's own content often paints a moment after its load event; keep the thumbnail up until then. */
 const REVEAL_DELAY_MS = 700;
-/** The thumbnail wipe; matches the preview-wipe animation in tailwind.config.ts. */
+/** The thumbnail wipe; matches the preview-wipe animation. */
 const WIPE_MS = 1100;
 const WIPE_EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 

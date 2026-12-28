@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocale } from "next-intl";
-import { ArrowLeft, Copy, ExternalLink, History, ImageUp, Loader2, RotateCcw, Trash2 } from "lucide-react";
+import { ArrowLeft, Copy, ExternalLink, FileArchive, History, ImageUp, Loader2, RotateCcw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -28,6 +28,7 @@ import {
   type ThemeVersion,
 } from "@/lib/schemas/shopifyTheme";
 import { localDate } from "@/lib/themes/rules";
+import { THEME_DOWNLOAD_MAX_PARTS, THEME_DOWNLOAD_PART_BYTES } from "@/lib/themes/downloads";
 import ThemeCard from "@/app/[locale]/our-shopify-themes/_components/ThemeCard";
 import FeatureGroupsEditor from "./FeatureGroupsEditor";
 import GalleryEditor from "./GalleryEditor";
@@ -85,6 +86,7 @@ const emptyForm = (category = ""): FormState => ({
   price: "79",
   buyUrl: "",
   previewUrl: "",
+  download: null,
   tags: [],
   keywords: [],
   features: [...DEFAULT_FEATURES],
@@ -111,6 +113,7 @@ function formFrom(input: ShopifyThemeInput): FormState {
     price: String(input.price),
     buyUrl: input.buyUrl,
     previewUrl: input.previewUrl,
+    download: input.download,
     tags: input.tags,
     keywords: input.keywords,
     features: input.features,
@@ -358,6 +361,9 @@ export default function ThemeEditor({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
+  const [zipBusy, setZipBusy] = useState(false);
+  const [zipNote, setZipNote] = useState("");
+  const zipInput = useRef<HTMLInputElement>(null);
 
   const [restorable, setRestorable] = useState<{ form: FormState; savedAt: string } | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -451,6 +457,42 @@ export default function ThemeEditor({
 
   const uploadImage = async (field: "homeImage" | "productImage" | "mobileImage", file: File) => {
     update(field, await uploadScreenshot(file));
+  };
+
+  /**
+   * Sends the ZIP in 3 MB parts (Vercel rejects bigger request bodies) and stores the id
+   * with the part count. The parts only become a download once the theme is saved.
+   */
+  const uploadZip = async (file: File | undefined) => {
+    if (!file) return;
+    if (file.size > THEME_DOWNLOAD_MAX_PARTS * THEME_DOWNLOAD_PART_BYTES) {
+      setZipNote("That ZIP is too large.");
+      return;
+    }
+    const id = crypto.randomUUID();
+    const parts = Math.max(1, Math.ceil(file.size / THEME_DOWNLOAD_PART_BYTES));
+    setZipBusy(true);
+    setZipNote("");
+    try {
+      for (let part = 0; part < parts; part += 1) {
+        if (parts > 1) setZipNote(`Uploading ${part + 1} of ${parts}…`);
+        const body = new FormData();
+        body.append("file", file.slice(part * THEME_DOWNLOAD_PART_BYTES, (part + 1) * THEME_DOWNLOAD_PART_BYTES));
+        body.append("id", id);
+        body.append("part", String(part));
+        body.append("parts", String(parts));
+        await request("/api/admin/themes/download", { method: "POST", body });
+      }
+      update("download", { id, parts });
+      setZipNote("");
+    } catch (err) {
+      // Parts that did arrive are useless without the rest.
+      request("/api/admin/themes/download", { method: "DELETE", body: { ids: [id] } }).catch(() => {});
+      setZipNote(err instanceof Error ? err.message : "Upload failed");
+    } finally {
+      setZipBusy(false);
+      if (zipInput.current) zipInput.current.value = "";
+    }
   };
 
   /** Deletes this session's uploads that the saved theme doesn't use (the server double-checks). */
@@ -710,6 +752,37 @@ export default function ThemeEditor({
             <Input id="theme-buy" type="url" value={form.buyUrl} onChange={(e) => update("buyUrl", e.target.value.trim())} placeholder="https://www.etsy.com/listing/…" />
           </Field>
         </div>
+        <Field id="theme-download" label="Download file" hint="(ZIP users download from the theme page)">
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              ref={zipInput}
+              id="theme-download"
+              type="file"
+              accept=".zip,application/zip"
+              className="sr-only"
+              onChange={(e) => uploadZip(e.target.files?.[0])}
+            />
+            <Button type="button" variant="outline" size="sm" disabled={zipBusy} onClick={() => zipInput.current?.click()}>
+              {zipBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileArchive className="h-4 w-4" />}
+              {zipBusy ? "Uploading" : form.download ? "Replace ZIP" : "Upload ZIP"}
+            </Button>
+            {form.download && !zipBusy && (
+              <Button type="button" variant="ghost" size="sm" onClick={() => update("download", null)}>
+                <Trash2 className="h-4 w-4" /> Remove
+              </Button>
+            )}
+            {form.download && !zipNote && (
+              <span className="text-xs text-ops-muted">
+                ZIP ready.{" "}
+                <a href={`/api/theme-download/${form.download.id}`} className="underline underline-offset-2 hover:text-ops-ink">
+                  Download
+                </a>
+              </span>
+            )}
+            {zipNote && <span className="text-xs text-ops-muted">{zipNote}</span>}
+          </div>
+          <p className="text-xs text-ops-muted">Hides the Free Download button while empty. Visitors get the ZIP by email (a link valid for 7 days).</p>
+        </Field>
         <Field id="theme-preview" label="Live preview link" hint="(optional)" error={err("previewUrl")}>
           <Input id="theme-preview" type="url" value={form.previewUrl} onChange={(e) => update("previewUrl", e.target.value.trim())} placeholder="https://demo-store.myshopify.com" />
         </Field>

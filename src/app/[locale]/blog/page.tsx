@@ -1,6 +1,5 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
 import BlogGrid from "./_components/BlogGrid";
 import { getPostsForLocale } from "@/lib/data/blog";
@@ -32,7 +31,7 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/blog`,
@@ -102,9 +101,7 @@ export default async function BlogPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Suspense>
-        <BlogGrid />
-      </Suspense>
+      <BlogGrid />
       <CTA />
     </main>
   );

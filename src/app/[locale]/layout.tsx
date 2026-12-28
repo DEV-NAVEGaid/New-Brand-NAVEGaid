@@ -3,6 +3,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { sharedClientMessages } from "@/i18n/client-messages";
+import RootDocument, { rootMetadata } from "../_components/RootDocument";
 import LayoutShell from "./_components/LayoutShell";
 
 export function generateStaticParams() {
@@ -17,6 +19,7 @@ export async function generateMetadata({
   const { locale } = await params;
 
   return {
+    ...rootMetadata,
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -42,13 +45,15 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  // Providing all messages to the client
-  // side is the easiest way to get started
-  const messages = await getMessages();
+  // The browser gets the shared namespaces only; the blog and the policy pages add their own
+  // (two thirds of the file) through RouteMessages in their layouts.
+  const messages = sharedClientMessages(await getMessages());
 
   return (
-    <NextIntlClientProvider messages={messages}>
-      <LayoutShell>{children}</LayoutShell>
-    </NextIntlClientProvider>
+    <RootDocument locale={locale}>
+      <NextIntlClientProvider messages={messages}>
+        <LayoutShell>{children}</LayoutShell>
+      </NextIntlClientProvider>
+    </RootDocument>
   );
 }

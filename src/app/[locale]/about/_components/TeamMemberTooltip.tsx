@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Mail } from "lucide-react";
 import { Github, Linkedin, Twitter } from "@/components/shared/BrandIcons";
@@ -36,6 +37,7 @@ export default function TeamMemberTooltip({
   position,
   containerBounds,
 }: TeamMemberTooltipProps) {
+  const tA = useTranslations("A11y");
   const tooltipRef = useRef<HTMLDivElement>(null);
   const desktopTooltipRef = useRef<HTMLDivElement>(null);
 
@@ -219,7 +221,7 @@ export default function TeamMemberTooltip({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-bgDark transition-colors"
-                aria-label={`${member.name}'s LinkedIn`}
+                aria-label={tA("linkedin", { name: member.name })}
               >
                 <Linkedin className="w-5 h-5" />
               </a>
@@ -230,7 +232,7 @@ export default function TeamMemberTooltip({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-bgDark transition-colors"
-                aria-label={`${member.name}'s Twitter`}
+                aria-label={tA("twitter", { name: member.name })}
               >
                 <Twitter className="w-5 h-5" />
               </a>
@@ -241,7 +243,7 @@ export default function TeamMemberTooltip({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-bgDark transition-colors"
-                aria-label={`${member.name}'s GitHub`}
+                aria-label={tA("github", { name: member.name })}
               >
                 <Github className="w-5 h-5" />
               </a>
@@ -250,7 +252,7 @@ export default function TeamMemberTooltip({
               <a
                 href={`mailto:${member.socials.email}`}
                 className="text-gray-400 hover:text-bgDark transition-colors"
-                aria-label={`Email ${member.name}`}
+                aria-label={tA("emailMember", { name: member.name })}
               >
                 <Mail className="w-5 h-5" />
               </a>
@@ -265,7 +267,7 @@ export default function TeamMemberTooltip({
         <div
           className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
           onClick={onClose}
-          aria-label="Close member profile"
+          aria-label={tA("closeMemberProfile")}
         />
 
         {/* Bottom Sheet */}
@@ -325,7 +327,7 @@ export default function TeamMemberTooltip({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-accentBlue active:text-accentBlue transition-colors p-2 rounded-full hover:bg-gray-100 active:bg-gray-100"
-                aria-label={`${member.name}'s LinkedIn`}
+                aria-label={tA("linkedin", { name: member.name })}
               >
                 <Linkedin className="w-6 h-6 sm:w-7 sm:h-7" />
               </a>
@@ -336,7 +338,7 @@ export default function TeamMemberTooltip({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-accentBlue active:text-accentBlue transition-colors p-2 rounded-full hover:bg-gray-100 active:bg-gray-100"
-                aria-label={`${member.name}'s Twitter`}
+                aria-label={tA("twitter", { name: member.name })}
               >
                 <Twitter className="w-6 h-6 sm:w-7 sm:h-7" />
               </a>
@@ -347,7 +349,7 @@ export default function TeamMemberTooltip({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-accentBlue active:text-accentBlue transition-colors p-2 rounded-full hover:bg-gray-100 active:bg-gray-100"
-                aria-label={`${member.name}'s GitHub`}
+                aria-label={tA("github", { name: member.name })}
               >
                 <Github className="w-6 h-6 sm:w-7 sm:h-7" />
               </a>
@@ -356,7 +358,7 @@ export default function TeamMemberTooltip({
               <a
                 href={`mailto:${member.socials.email}`}
                 className="text-gray-400 hover:text-accentBlue active:text-accentBlue transition-colors p-2 rounded-full hover:bg-gray-100 active:bg-gray-100"
-                aria-label={`Email ${member.name}`}
+                aria-label={tA("emailMember", { name: member.name })}
               >
                 <Mail className="w-6 h-6 sm:w-7 sm:h-7" />
               </a>

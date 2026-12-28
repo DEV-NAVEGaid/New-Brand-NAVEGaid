@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Link, usePathname } from "@/i18n/routing";
+import { usePathname } from "@/i18n/routing";
+import { IntentLink as Link } from "@/components/ui/IntentLink";
 import {
   Mail, ArrowUpRight, ChevronDown, Code2, TrendingUp, Sparkles, ScanSearch, Palette,
   Users, MessageSquareQuote, FileText, LayoutGrid, BookOpen, Plus, ArrowRightLeft, Bot,
@@ -15,7 +16,7 @@ import { useTranslations } from "next-intl";
 
 type NavKey =
   | "homepage" | "testimonials" | "aboutUs" | "contactUs" | "services" | "appsFreeTools"
-  | "developmentCustomization" | "growthSeo" | "storeMigration" | "aiOps"
+  | "developmentCustomization" | "growthSeo" | "storeMigration" | "aiOps" | "hireDevelopers" | "aiReadiness"
   | "productOptimizer" | "qaScanner"
   | "blog" | "resources" | "company" | "allApps" | "ourThemes" | "ourWork" | "caseStudies" | "projects";
 // `preview` is the image the desktop dropdown shows on the right while this link is hovered
@@ -38,10 +39,22 @@ const navigationItems: NavItem[] = [
     labelKey: "services",
     children: [
       {
+        labelKey: "aiOps",
+        href: "/booking?source=nav-services&type=ai-ops",
+        icon: Bot,
+        preview: "/Pictures/navegaid-ecommerce-experts-team-640w.webp",
+      },
+      {
         labelKey: "developmentCustomization",
         href: "/pricing",
         icon: Code2,
         preview: "/desktop-web-screenshots-resized/house-of-geve-desktop-shopify-design-640w.webp",
+      },
+      {
+        labelKey: "hireDevelopers",
+        href: "/services/hire-shopify-developers",
+        icon: Users,
+        preview: "/article/shopify-website-cost-usa-2026-640w.webp",
       },
       {
         labelKey: "growthSeo",
@@ -51,15 +64,15 @@ const navigationItems: NavItem[] = [
       },
       {
         labelKey: "storeMigration",
-        href: "/booking?source=nav-services&type=migration",
+        href: "/services/shopify-migration",
         icon: ArrowRightLeft,
         preview: "/article/woocommerce-to-shopify-migration-seo-640w.webp",
       },
       {
-        labelKey: "aiOps",
-        href: "/booking?source=nav-services&type=ai-ops",
-        icon: Bot,
-        preview: "/Pictures/navegaid-ecommerce-experts-team-640w.webp",
+        labelKey: "aiReadiness",
+        href: "/services/ai-readiness-check",
+        icon: ScanSearch,
+        preview: "/apps/sqa/workspace-front-640w.webp",
       },
     ],
     featured: {
@@ -592,6 +605,7 @@ function backgroundLuminanceAt(x: number, y: number, header: HTMLElement): numbe
 
 export default function Header() {
   const t = useTranslations("Navigation");
+  const tA = useTranslations("A11y");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   // Mobile menu, after daylit.com: a sheet that drops from the bar with one accordion row
   // per group; at most one group is expanded at a time.
@@ -870,7 +884,7 @@ export default function Header() {
                 type="button"
                 onClick={toggleMobileMenu}
                 className="-mr-1 p-2.5 [-webkit-tap-highlight-color:transparent]"
-                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-label={isMobileMenuOpen ? tA("closeMenu") : tA("openMenu")}
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-nav"
               >
@@ -906,7 +920,7 @@ export default function Header() {
         id="mobile-nav"
         role="dialog"
         aria-modal="true"
-        aria-label="Main menu"
+        aria-label={tA("mainMenu")}
         inert={!isMobileMenuOpen}
         className={`xl:hidden fixed inset-x-0 top-16 z-9998 flex max-h-[calc(100dvh-4rem)] flex-col border-b border-black/10 bg-[#fbfaf7] shadow-[0_24px_48px_-24px_rgba(13,31,31,0.35)] transition-[opacity,translate,visibility] duration-300 ease-out-strong ${
           isMobileMenuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
@@ -914,7 +928,7 @@ export default function Header() {
       >
         {/* One accordion row per group; expanding one collapses the others. */}
         <nav
-          aria-label="Main"
+          aria-label={tA("mainNav")}
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 scrollbar-none [&::-webkit-scrollbar]:hidden"
         >
           <ul>

@@ -4,22 +4,22 @@ import { useRef } from "react";
 import { FileEdit, Store, Database } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 
 const steps = [
   {
     icon: FileEdit,
-    title: "Create Your Form",
+    title: "Create your form",
     description: "Build forms using text inputs, dropdowns, checkboxes, and file uploads.",
   },
   {
     icon: Store,
-    title: "Add to Your Store",
+    title: "Add it to your store",
     description: "Embed forms on product pages, contact pages, or anywhere in your Shopify theme.",
   },
   {
     icon: Database,
-    title: "Collect Structured Data",
+    title: "Collect structured data",
     description: "All submissions are automatically saved to Shopify metafields.",
   },
 ];
@@ -60,7 +60,7 @@ export default function MetaflowHowItWorks() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            Get started in 3 simple steps
+            Get started in 3 steps
           </h2>
         </div>
 

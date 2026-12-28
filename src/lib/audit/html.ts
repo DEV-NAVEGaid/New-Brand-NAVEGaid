@@ -215,7 +215,9 @@ export function parsePageHtml(snapshot: PageSnapshot): ParsedPage {
       contactLinks.push(href);
       return;
     }
-    if (href.length === 0 || href.startsWith("#") || /^(mailto:|tel:|javascript:|data:)/i.test(href)) return;
+    // Cloudflare rewrites every mailto: to this path and undoes it by script; requested directly it answers 404.
+    if (href.includes("/cdn-cgi/l/email-protection")) return;
+    if (href.length === 0 || href.startsWith("#") || /^(mailto:|tel:|javascript:|data:|void\()/i.test(href)) return;
     const resolved = resolveSafe(base, href);
     try { if (!["http:", "https:"].includes(new URL(resolved).protocol)) return; } catch { return; }
     let isExternal = false;

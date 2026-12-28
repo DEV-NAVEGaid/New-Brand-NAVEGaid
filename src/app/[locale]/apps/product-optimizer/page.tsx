@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { optimizerCopy } from "./copy";
 import { ProductOptimizer } from "./_components/ProductOptimizer";
+import { faqPageJsonLd } from "@/components/shared/FAQSection";
+import { appsBreadcrumb } from "../breadcrumb";
+
+/** One description for the meta tag and the app schema. */
+const describe = (de: boolean) =>
+  de
+    ? "Kostenloses Tool für Shopify-Produktexporte: Lieferantentexte verbessern, fehlende SEO-Titel und Meta-Beschreibungen ergänzen, unsaubere Varianten markieren. Erste 100 Produkte gratis."
+    : "Free tool for Shopify product exports: rewrite supplier copy, fill in missing SEO titles and meta descriptions, and flag messy variants. First 100 products free.";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const de = locale === "de";
-  const title = de ? "Kostenloser Shopify-CSV-Optimierer & SEO-Bereiniger" : "Free Shopify Product CSV Optimizer & SEO Cleaner";
-  const description = de ? "Kostenloses Tool für Shopify-Exporte: Lieferantentexte und fehlende SEO-Titel verbessern, unsaubere Varianten erkennen. Erste 100 Produkte gratis." : "Free tool for Shopify product exports: rewrite supplier copy and missing SEO titles and meta descriptions, and flag messy variants. First 100 products free.";
+  const title = de ? "Kostenloser Shopify-CSV-Optimierer & SEO-Bereiniger" : "Free Shopify product CSV optimizer & SEO cleaner";
+  const description = describe(de);
   return {
     title,
     description,
@@ -18,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title,
       description,
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/apps/product-optimizer`,
@@ -34,5 +42,29 @@ export default async function ProductOptimizerPage({
 }) {
   const { locale: rawLocale } = await params;
   const locale = rawLocale === "de" ? "de" : "en";
-  return <ProductOptimizer locale={locale} copy={optimizerCopy[locale]} />;
+  const copy = optimizerCopy[locale];
+  // No `offers`: only the first 100 products are free.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      appsBreadcrumb(locale, { name: "Product Optimizer", path: "product-optimizer" }),
+      faqPageJsonLd(copy.faq.items),
+      {
+        "@type": "SoftwareApplication",
+        name: "NAVEGaid Product Optimizer",
+        description: describe(locale === "de"),
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: `https://www.navegaid.com/${locale}/apps/product-optimizer`,
+        publisher: { "@id": "https://www.navegaid.com/#organization" },
+        inLanguage: locale,
+      },
+    ],
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <ProductOptimizer locale={locale} copy={copy} />
+    </>
+  );
 }

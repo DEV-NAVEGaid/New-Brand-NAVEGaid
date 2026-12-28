@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import type { BlogPost } from "@/lib/data/blog";
 import { AuthorAvatar } from "../../_components/AuthorAvatar";
 import ShareButtons from "./ShareButtons";
@@ -15,6 +15,8 @@ interface BlogPostHeroProps {
 export default function BlogPostHero({ post }: BlogPostHeroProps) {
   const t = useTranslations("BlogPage");
   const tPost = useTranslations("BlogPost");
+  const locale = useLocale();
+  const authorRole = locale === "de" ? (post.author.roleDe ?? post.author.role) : post.author.role;
   const format = useFormatter();
   // Describes the cover image itself; falls back to the title for posts without one.
   const coverAlt = t.has(`posts.${post.slug}.coverAlt`) ? t(`posts.${post.slug}.coverAlt`) : t(`posts.${post.slug}.title`);
@@ -75,8 +77,8 @@ export default function BlogPostHero({ post }: BlogPostHeroProps) {
               <span className="block font-geist text-sm font-medium text-bgDark underline-offset-4 group-hover:underline">
                 {post.author.name}
               </span>
-              {post.author.role && (
-                <span className="block font-geist text-xs text-textGray">{post.author.role}</span>
+              {authorRole && (
+                <span className="block font-geist text-xs text-textGray">{authorRole}</span>
               )}
             </span>
           </Link>

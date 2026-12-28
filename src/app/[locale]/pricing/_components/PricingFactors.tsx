@@ -57,7 +57,7 @@ export default async function PricingFactors() {
   const [lead, ...rest] = ITEM_KEYS;
 
   return (
-    <section className="bg-[#F4F5F4] py-20 text-[#111214] md:py-28">
+    <section className="bg-white py-20 text-[#111214] md:py-28">
       <div className="px-page-9">
         <div className="mx-auto max-w-[1280px]">
           {/* Header */}
@@ -105,7 +105,7 @@ export default async function PricingFactors() {
                     />
                   </a>
                   <Link
-                    href="/booking?source=pricing-factors"
+                    href="/booking?source=pricing-factors&type=cta"
                     className="font-geist text-sm underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
                   >
                     {t("callCta")}

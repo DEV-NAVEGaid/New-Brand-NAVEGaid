@@ -43,15 +43,15 @@ const COPY = {
     book: "Book a free call",
   },
   de: {
-    subject: (host: string) => `Dein Shop-Audit für ${host}`,
-    intro: (host: string) => `Dein ausführliches Audit für <b>${host}</b> ist fertig: jeder Befund mit genauer URL und Anleitung zur Behebung.`,
+    subject: (host: string) => `Ihr Shop-Audit für ${host}`,
+    intro: (host: string) => `Ihr ausführliches Audit für <b>${host}</b> ist fertig: jeder Befund mit genauer URL und Anleitung zur Behebung.`,
     score: "Health-Score",
     incomplete: "Audit unvollständig – im Bericht steht, was wir nicht prüfen konnten",
     partial: "Health-Score (Teil-Score: einige Prüfungen konnten nicht laufen)",
     counts: (c: number, m: number) => `${c} kritische · ${m} wichtige Befunde`,
     button: "Ausführlichen Bericht öffnen",
     expiry: (date: string) => `Der Link läuft am ${date} ab. Jeder mit dem Link kann den Bericht sehen.`,
-    help: "Sollen wir das für dich beheben?",
+    help: "Sollen wir das für Sie beheben?",
     book: "Kostenloses Gespräch buchen",
   },
 } as const;
@@ -106,19 +106,24 @@ export async function sendAuditReport(args: {
  * Team alert for a new unlock, so the lead is seen while the store owner is
  * still reading the report. Reply-To is the lead only when they opted in to
  * marketing: a delivery-only unlock must not be contacted for sales (plan §8).
+ * With `quote`, the visitor pressed "Request a quote by email" on the report:
+ * they asked to be contacted, so Reply-To is them either way.
  */
 export async function notifySalesOfUnlock(args: {
   readonly email: string;
   readonly id: string;
   readonly record: StoreAuditJobRecord;
   readonly marketingConsent: boolean;
+  readonly quote?: boolean;
 }): Promise<boolean> {
-  const { record, marketingConsent } = args;
+  const { record, marketingConsent, quote } = args;
   const host = new URL(record.origin).host;
   const digest = record.digest;
   const score = digest?.score !== null && digest?.score !== undefined ? `${digest.score}/100${digest.eligible ? "" : " (partial)"}` : "no score (incomplete)";
   const scan = scanLabel(args.id, toDate(record.finishedAt ?? record.createdAt).getTime());
-  const followUp = marketingConsent
+  const followUp = quote
+    ? "Asked for a quote to fix the issues in their report (the report says from €30). Reply to this email with the quote within 48 hours."
+    : marketingConsent
     ? "Opted in to marketing: you may follow up. Reply to this email to reach them."
     : "Delivery only: do not contact them for sales. They can book from the report and its email.";
   const rows: [string, string][] = [
@@ -136,19 +141,21 @@ export async function notifySalesOfUnlock(args: {
   const message: Brevo.SendTransacEmailRequest = {};
   message.sender = EMAIL_CONFIG.sender;
   message.to = [{ email: process.env.SALES_NOTIFICATION_EMAIL ?? EMAIL_CONFIG.replyTo }];
-  message.replyTo = { email: marketingConsent ? args.email : EMAIL_CONFIG.replyTo };
-  message.subject = `New SQA lead: ${host} · ${score}${marketingConsent ? " · opted in" : ""}`;
+  message.replyTo = { email: marketingConsent || quote ? args.email : EMAIL_CONFIG.replyTo };
+  message.subject = quote
+    ? `SQA quote request: ${host} · ${score}`
+    : `New SQA lead: ${host} · ${score}${marketingConsent ? " · opted in" : ""}`;
   message.htmlContent = [
     `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#0d1f1f">`,
-    `<p>A store owner just unlocked their detailed SQA report.</p>`,
+    `<p>${quote ? "A store owner asked for a quote to fix the issues in their SQA report." : "A store owner just unlocked their detailed SQA report."}</p>`,
     `<table style="border-collapse:collapse">`,
     ...rows.map(([label, value]) => `<tr><td style="padding:4px 16px 4px 0;color:#6b7280;vertical-align:top">${label}</td><td style="padding:4px 0">${escape(value)}</td></tr>`),
     `</table>`,
     `<p><a href="${escape(`${SITE}/en/admin`)}">Open the admin console</a> (Store Audit tab) for the full report.</p>`,
     `</div>`,
   ].join("");
-  message.textContent = [`New SQA lead: ${host}`, ...rows.map(([label, value]) => `${label}: ${value}`), `${SITE}/en/admin`].join("\n");
-  message.tags = ["store-audit", "sales-alert"];
+  message.textContent = [message.subject, ...rows.map(([label, value]) => `${label}: ${value}`), `${SITE}/en/admin`].join("\n");
+  message.tags = ["store-audit", quote ? "quote-request" : "sales-alert"];
 
   try {
     await getTransactionalEmailsAPI().sendTransacEmail(message);

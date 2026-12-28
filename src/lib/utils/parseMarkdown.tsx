@@ -1,10 +1,17 @@
 import React from "react";
 import Image from "next/image";
 
+// German spellings first, so "Häufige Gründe" becomes "haeufige-gruende" rather than
+// "h-ufige-gr-nde"; NFKD then drops any other accents (é → e).
+const TRANSLITERATE: Record<string, string> = { ä: "ae", ö: "oe", ü: "ue", ß: "ss" };
+
 export function slugify(text: string): string {
   return (
     text
       .toLowerCase()
+      .replace(/[äöüß]/g, (ch) => TRANSLITERATE[ch])
+      .normalize("NFKD")
+      .replace(/[̀-ͯ]/g, "")
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "") || "heading"
   );
@@ -77,7 +84,14 @@ export function parseInline(text: string): React.ReactNode[] {
   return nodes;
 }
 
-export function parseMarkdownContent(content: string): React.ReactNode[] {
+/**
+ * `scanner` fills a standalone `[[sqa-scanner]]` block, so a post can place the
+ * QA Scanner form where it fits the text. The parser stays free of i18n.
+ */
+export function parseMarkdownContent(
+  content: string,
+  { scanner = null }: { scanner?: React.ReactNode } = {}
+): React.ReactNode[] {
   const blocks = content.split("\n\n").filter(Boolean);
   const slugCount: Record<string, number> = {};
 
@@ -95,6 +109,8 @@ export function parseMarkdownContent(content: string): React.ReactNode[] {
   }
 
   return blocks.map((block, index) => {
+    if (block === "[[sqa-scanner]]") return scanner;
+
     // ## Heading 2
     if (block.startsWith("## ")) {
       const text = block.slice(3);

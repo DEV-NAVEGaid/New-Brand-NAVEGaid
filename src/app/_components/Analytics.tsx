@@ -3,6 +3,8 @@
 import Script from "next/script";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { onFirstInteraction } from "@/lib/utils/firstInteraction";
+import { noteArrival } from "@/lib/utils/leadOrigin";
 
 // Plugin feedback links carry the merchant's shop domain in the query string,
 // and GTM and Contentsquare send the full page URL, so that page loads neither.
@@ -41,25 +43,51 @@ function useAnalyticsConsent(): boolean {
   return granted;
 }
 
+// GTM blocks the main thread for about half a second on a phone, so it waits for the visitor's
+// first interaction, or this long for someone who only reads the first screen.
+const GTM_WAIT_MS = 8000;
+
+// Campaign visits get it at once: their tags read these parameters from the landing URL, and
+// a quick click to another page would lose them.
+const CAMPAIGN_PARAM = /[?&](utm_\w+|gclid|gbraid|wbraid|dclid|gad_source|fbclid|msclkid|ttclid|li_fat_id)=/;
+
+function useGtmReady(): boolean {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (CAMPAIGN_PARAM.test(location.search)) return setReady(true);
+    const load = () => setReady(true);
+    const stop = onFirstInteraction(load);
+    const timer = setTimeout(load, GTM_WAIT_MS);
+    return () => {
+      stop();
+      clearTimeout(timer);
+    };
+  }, []);
+
+  return ready;
+}
+
 export default function Analytics() {
   const pathname = usePathname();
   const analyticsConsent = useAnalyticsConsent();
+  const gtmReady = useGtmReady();
+  useEffect(noteArrival, []);
   if (NO_ANALYTICS.test(pathname)) return null;
 
   return (
     <>
-      {/* Google Tag Manager — loads after hydration so it doesn't
-          block first paint or hurt LCP. Equivalent to GTM's official
-          snippet; dataLayer is available immediately to consumers
-          because next/script runs the inline code synchronously on
-          its scheduled tick. */}
-      <Script id="gtm-init" strategy="afterInteractive">
+      {/* Google Tag Manager's official snippet. Events pushed to dataLayer before it loads
+          are kept and sent then. */}
+      {gtmReady && (
+        <Script id="gtm-init" strategy="afterInteractive">
         {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PWF4XPXS');`}
-      </Script>
+        </Script>
+      )}
       {/* Contentsquare (formerly Hotjar) — only after the visitor accepts
           Analytics cookies, and never before hydration (first paint, LCP). */}
       {analyticsConsent && (

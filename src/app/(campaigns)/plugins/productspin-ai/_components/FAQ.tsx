@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 import { useAccordion } from "@/lib/hooks/useAccordion";
 
 const faqs = [
@@ -16,17 +16,17 @@ const faqs = [
   {
     question: "How do AI product spins work?",
     answer:
-      "Simply upload one product image. ProductSpin AI generates multiple angles and combines them into an interactive 360° product viewer that customers can rotate directly on your Shopify store.",
+      "Upload one product image. ProductSpin AI generates multiple angles and combines them into an interactive 360° product viewer that customers can rotate directly on your Shopify store.",
   },
   {
     question: "Do I need photography skills?",
     answer:
-      "No. ProductSpin AI is designed for anyone. Simply upload a product image and our AI creates professional-quality images and 360° spins in minutes.",
+      "No. Upload a product image and ProductSpin AI creates professional-quality images and 360° spins in minutes.",
   },
   {
     question: "Does ProductSpin AI work with all Shopify themes?",
     answer:
-      "Yes. ProductSpin AI integrates with virtually all modern Shopify themes without requiring any coding.",
+      "It works with Online Store 2.0 themes. You turn it on as an app embed in your theme, with no coding needed.",
   },
   {
     question: "Will ProductSpin AI slow down my Shopify store?",
@@ -139,7 +139,7 @@ export default function ProdspinFAQ() {
           <h2
             className="section-title text-titleInk"
           >
-            Frequently Asked Questions
+            Frequently asked questions
           </h2>
         </div>
 

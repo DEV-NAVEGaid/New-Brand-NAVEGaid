@@ -30,10 +30,11 @@ const VENDORS = [
   { key: "automation", d: [670, 690], m: [730, 864] },
 ] as const satisfies readonly (Spot & { key: string })[];
 
+// AI agents first (AI-first positioning): the automate pillar takes the top/left slot.
 const PILLARS: (Spot & { key: "build" | "grow" | "automate"; icon: LucideIcon; color: string })[] = [
-  { key: "build", d: [790, 110], m: [150, 832], icon: ShoppingBag, color: "#5162e8" },
-  { key: "grow", d: [790, 400], m: [500, 896], icon: Search, color: "#e8553f" },
-  { key: "automate", d: [790, 690], m: [850, 832], icon: Bot, color: "#2f9e6e" },
+  { key: "automate", d: [790, 110], m: [150, 832], icon: Bot, color: "#2f9e6e" },
+  { key: "build", d: [790, 400], m: [500, 896], icon: ShoppingBag, color: "#5162e8" },
+  { key: "grow", d: [790, 690], m: [850, 832], icon: Search, color: "#e8553f" },
 ];
 
 /* A dot that runs along a wire once per cycle, visible only between `a` and `b` (0..1 of the cycle). */
@@ -370,7 +371,7 @@ export default function ProblemPosition() {
             >
               <div
                 data-pp="hub-box"
-                className="rounded-xs bg-[#111111] px-3 py-2 font-outfit font-medium whitespace-nowrap text-white md:px-5 md:py-3"
+                className="rounded-xs bg-bgDark px-3 py-2 font-outfit font-medium whitespace-nowrap text-white md:px-5 md:py-3"
               >
                 NAVEGaid
               </div>
@@ -382,7 +383,7 @@ export default function ProblemPosition() {
               className={`${styles.node} z-[4] overflow-hidden rounded-xs bg-[#efefef] px-3 py-2 font-outfit text-white md:px-5 md:py-3`}
               style={{ ...place(YOU, ME), fontSize: "clamp(15px, 1.5vw, 22px)" }}
             >
-              <span data-pp="you-dark" className="absolute inset-0 bg-[#111111]" aria-hidden />
+              <span data-pp="you-dark" className="absolute inset-0 bg-bgDark" aria-hidden />
               <span className="relative">{t("problem.you")}</span>
             </div>
           </div>

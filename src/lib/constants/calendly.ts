@@ -8,12 +8,6 @@ export const CALENDLY_URLS = {
 } as const;
 
 /**
- * Legacy constant for backward compatibility
- * @deprecated Use getCalendlyUrl(locale, platform) instead
- */
-export const CALENDLY_BASE_URL = CALENDLY_URLS.HENRY;
-
-/**
  * Get Calendly URL based on locale and platform
  *
  *
@@ -52,35 +46,6 @@ export function trackCalendlyClick(
 
 // Source identifiers for tracking
 export const CALENDLY_SOURCES = {
-  // Navigation
-  HEADER_CTA: "header-cta",
-
-  // Homepage
-  HOMEPAGE_CTA: "homepage-cta",
-  HERO_SERVICES: "hero-services",
-
-  // About page
-  ABOUT_HERO: "about-hero",
-  ABOUT_STATS: "about-stats",
-
-  // Pricing page
-  PRICING_MONTHLY: "pricing-monthly",
-  PRICING_YEARLY: "pricing-yearly",
-  PRICING_ALL_SERVICES: "pricing-all-services",
-  PRICING_PARTNER: "pricing-partner",
-
-  // Other pages
-  TESTIMONIALS_CTA: "testimonials-cta",
-  SUPPORT_CHANNELS: "support-channels",
-
-  // Contact form
-  CONTACT_FORM: "contact-form",
-
   // Platform selection
   PLATFORM_CARD: "platform-card",
 } as const;
-
-// Helper function to generate thank-you redirect URL
-export function getThankYouUrl(source: string): string {
-  return `/booking?source=${source}&type=cta`;
-}

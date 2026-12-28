@@ -30,10 +30,10 @@ import { formatDate, formatStatus } from "./types";
  * Shared plumbing
  * ------------------------------------------------------------------ */
 
-type Load<T> = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; data: T };
+export type Load<T> = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; data: T };
 
 /** Loads `url`; refetches when it or `refreshToken` (the console's refresh button) changes. */
-function useAdminData<T>(url: string, onLogout: () => void, refreshToken: number) {
+export function useAdminData<T>(url: string, onLogout: () => void, refreshToken: number) {
   const [load, setLoad] = useState<Load<T>>({ state: "loading" });
 
   const fetchData = useCallback(
@@ -62,7 +62,7 @@ function useAdminData<T>(url: string, onLogout: () => void, refreshToken: number
   return { load, refresh: () => void fetchData() };
 }
 
-function Section({ title, description, actions, children }: { title: string; description?: string; actions?: ReactNode; children: ReactNode }) {
+export function Section({ title, description, actions, children }: { title: string; description?: string; actions?: ReactNode; children: ReactNode }) {
   return (
     <section className="space-y-4">
       <header className="flex flex-wrap items-end justify-between gap-3">
@@ -77,15 +77,15 @@ function Section({ title, description, actions, children }: { title: string; des
   );
 }
 
-function TableCard({ children }: { children: ReactNode }) {
+export function TableCard({ children }: { children: ReactNode }) {
   return <div className="overflow-hidden rounded-xl border border-ops-line bg-white">{children}</div>;
 }
 
-function Empty({ children }: { children: ReactNode }) {
+export function Empty({ children }: { children: ReactNode }) {
   return <p className="px-5 py-12 text-center text-sm text-ops-muted">{children}</p>;
 }
 
-function LoadingBlock() {
+export function LoadingBlock() {
   return (
     <div className="space-y-6" aria-busy="true">
       <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
@@ -98,7 +98,7 @@ function LoadingBlock() {
   );
 }
 
-function ErrorBlock({ message, onRetry }: { message: string; onRetry: () => void }) {
+export function ErrorBlock({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <div role="alert" className="flex items-center justify-between gap-4 rounded-xl border border-[#FECDCA] bg-[#FEF3F2] px-4 py-3 text-sm text-[#B42318]">
       <span>

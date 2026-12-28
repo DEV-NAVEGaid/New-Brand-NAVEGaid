@@ -100,7 +100,7 @@ export function AppShell({ profile, billing, scans, view, onNavigate, onOpenScan
         <main className={styles.content}>
           {children}
           <footer className={styles.appFooter}>
-            <span>SQA is read-only and never mutates your store.</span>
+            <span>SQA is read-only and never changes your store.</span>
             <nav aria-label="SQA resources">
               <a href="https://www.navegaid.com/en/contact" target="_blank" rel="noopener noreferrer">Support</a>·
               <a href="https://www.navegaid.com/en/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>·

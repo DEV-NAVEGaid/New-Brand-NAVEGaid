@@ -16,8 +16,9 @@ export default function BookingHero() {
   // conversion here never fired: GA4 loads through GTM only, so window.gtag doesn't exist.
 
   // Each source with its own copy has a key in BookingPage.hero; any other source gets "default".
-  // The chatbot variant of the pricing form only differs for attribution.
-  const copyKey = source === "pricing-leadform-chatbot" ? "pricing-leadform" : source;
+  // The chatbot variant of the pricing form and the bottom form on each page (cta-<page>) only differ for attribution.
+  const copyKey =
+    source === "pricing-leadform-chatbot" ? "pricing-leadform" : source.startsWith("cta-") ? "homepage-cta" : source;
   const translationKey = t.has(`${copyKey}.title`) ? copyKey : "default";
 
   const handleScrollToCalendar = () => {

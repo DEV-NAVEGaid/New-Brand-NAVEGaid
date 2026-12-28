@@ -8,7 +8,7 @@ import { validateServerEnv, getEnvErrorMessage } from "@/lib/utils/validateEnv";
 import { headers } from "next/headers";
 import crypto from "crypto";
 import { createLogger } from "@/lib/monitoring/logger";
-import { addBreadcrumb, startTransaction } from "@/lib/monitoring/sentry";
+import { addBreadcrumb } from "@/lib/monitoring/sentry";
 import {
   ValidationError,
   RateLimitError,
@@ -38,6 +38,7 @@ import {
   sanitizeMessage,
   sanitizeTextField,
 } from "@/lib/utils/sanitize";
+import { originField } from "@/lib/utils/leadOrigin";
 
 async function getClientIp(): Promise<string> {
   const headersList = await headers();
@@ -91,8 +92,9 @@ export async function submitPricingLead(
   },
   honeypot?: string,
   recaptchaToken?: string,
+  /** leadOrigin() from the browser. */
+  origin?: unknown,
 ) {
-  const transaction = startTransaction("submitPricingLead", "http.server");
   const timer = Date.now();
   const submissionId = crypto.randomBytes(16).toString("hex");
   const emailHash = hashEmail(data.email);
@@ -188,34 +190,41 @@ export async function submitPricingLead(
     const userAgent = headersList.get("user-agent") || "unknown";
 
     // Rate limiting
-    let db;
+    let db: ReturnType<typeof initFirebaseAdmin> | null = null;
     const now = new Date();
 
     try {
       db = initFirebaseAdmin();
     } catch (firebaseError) {
-      logger.error("Firebase initialization failed", firebaseError);
-      throw new ServiceError(
-        "Database temporarily unavailable",
-        "Firebase",
-        true,
-      );
+      logger.warn("Firebase initialization failed — degrading to Brevo-only", {
+        error: firebaseError,
+      });
     }
 
-    const tenMinutesAgo = new Date(now.getTime() - 10 * 60 * 1000);
-    const recentEmailSubmissions = await db
-      .collection("pricing_submissions")
-      .where("email", "==", cleanEmail)
-      .where("timestamp", ">=", tenMinutesAgo)
-      .limit(1)
-      .get();
+    if (db) {
+      try {
+        const tenMinutesAgo = new Date(now.getTime() - 10 * 60 * 1000);
+        const recentEmailSubmissions = await db
+          .collection("pricing_submissions")
+          .where("email", "==", cleanEmail)
+          .where("timestamp", ">=", tenMinutesAgo)
+          .limit(1)
+          .get();
 
-    if (!recentEmailSubmissions.empty) {
-      logger.warn("Duplicate email detected");
-      throw new DuplicateSubmissionError(600);
+        if (!recentEmailSubmissions.empty) {
+          logger.warn("Duplicate email detected");
+          throw new DuplicateSubmissionError(600);
+        }
+      } catch (dupError) {
+        if (dupError instanceof DuplicateSubmissionError) throw dupError;
+        logger.warn("Firestore duplicate check failed — degrading to Brevo-only", {
+          error: dupError,
+        });
+        db = null;
+      }
     }
 
-    // IP rate limit (max 5 per hour), atomic across instances
+    // IP rate limit (max 5 per hour), fails open to memory when Firestore is unavailable
     if (!(await consume(`form:pricing_lead:${ipHash}`, 5, 3600))) {
       logger.warn("IP rate limit exceeded");
       throw new RateLimitError(
@@ -226,74 +235,69 @@ export async function submitPricingLead(
 
     // Save to Firestore and queue emails. Without a reCAPTCHA token the
     // address is unverified: the admin is notified, the submitter never is.
-    let docRef;
-    let adminQueueId: string;
+    let docRef: { id: string; update: (data: Record<string, unknown>) => Promise<unknown> } | undefined;
+    let adminQueueId: string | undefined;
     let userQueueId: string | undefined;
 
-    try {
-      const submissionData = {
-        name: cleanName,
-        email: cleanEmail,
-        company: cleanCompany,
-        projectDescription: cleanDescription,
-        platform: cleanPlatform,
-        estimatedPrice,
-        wizardSummary: cleanSummary,
-        ...(aiEstimate && { aiEstimate }),
-        ...(cleanTranscript && { chatTranscript: cleanTranscript }),
-        timestamp: now,
-        ipHash,
-        userAgent,
-        status: "queued" as const,
-        source: "pricing_wizard" as const,
-        submissionId,
-        ...(recaptchaVerified ? {} : { recaptcha: recaptchaToken ? ("failed" as const) : ("missing" as const) }),
-      };
-
-      [docRef, adminQueueId, userQueueId] = await Promise.all([
-        db.collection("pricing_submissions").add(submissionData),
-        queueEmail(process.env.BREVO_SENDER_EMAIL || "dev@navegaid.com", {
-          source: "pricing_lead_admin",
+    if (db) {
+      try {
+        const submissionData = {
+          name: cleanName,
+          email: cleanEmail,
+          company: cleanCompany,
+          projectDescription: cleanDescription,
+          platform: cleanPlatform,
+          estimatedPrice,
+          wizardSummary: cleanSummary,
+          ...(aiEstimate && { aiEstimate }),
+          ...(cleanTranscript && { chatTranscript: cleanTranscript }),
+          timestamp: now,
           ipHash,
           userAgent,
-        }),
-        recaptchaVerified
-          ? queueEmail(cleanEmail, {
-              source: "pricing_lead_user",
-              ipHash,
-              userAgent,
-              personalization: {
-                formType: "contact",
-                recipientName: cleanName,
-                additionalContext: {
-                  projectType: cleanPlatform,
-                  messagePreview: `Estimated: $${estimatedPrice}`,
-                },
-              },
-            })
-          : undefined,
-      ]);
+          status: "queued" as const,
+          source: "pricing_wizard" as const,
+          submissionId,
+          ...originField(origin),
+          ...(recaptchaVerified ? {} : { recaptcha: recaptchaToken ? ("failed" as const) : ("missing" as const) }),
+        };
 
-      logger.success("Saved to Firebase and queued emails", {
-        docId: docRef.id,
-        adminQueueId,
-        userQueueId,
-      });
-    } catch (error) {
-      if (
-        error &&
-        typeof error === "object" &&
-        "message" in error &&
-        (error as Error).message.includes("queue")
-      ) {
-        logger.error("Failed to queue email", error);
-        throw new ServiceError(
-          "Failed to queue email for delivery",
-          "Email queue",
-          true,
-        );
+        [docRef, adminQueueId, userQueueId] = await Promise.all([
+          db.collection("pricing_submissions").add(submissionData),
+          queueEmail(process.env.BREVO_SENDER_EMAIL || "dev@navegaid.com", {
+            source: "pricing_lead_admin",
+            ipHash,
+            userAgent,
+          }),
+          recaptchaVerified
+            ? queueEmail(cleanEmail, {
+                source: "pricing_lead_user",
+                ipHash,
+                userAgent,
+                personalization: {
+                  formType: "contact",
+                  recipientName: cleanName,
+                  additionalContext: {
+                    projectType: cleanPlatform,
+                    messagePreview: `Estimated: $${estimatedPrice}`,
+                  },
+                },
+              })
+            : undefined,
+        ]);
+
+        logger.success("Saved to Firebase and queued emails", {
+          docId: docRef.id,
+          adminQueueId,
+          userQueueId,
+        });
+      } catch (error) {
+        logger.warn("Firestore save/queue failed — degrading to Brevo-only", {
+          error,
+        });
+        docRef = undefined;
+        adminQueueId = undefined;
+        userQueueId = undefined;
       }
-      throw error;
     }
 
     // Attempt immediate send
@@ -423,22 +427,29 @@ export async function submitPricingLead(
       immediateSuccess = true;
 
       // Update Firebase with success
-      try {
-        await docRef.update({
-          status: "sent",
-          brevoAdminMessageId: adminMessageId,
-          brevoUserMessageId: userMessageId,
-          brevoContactId,
-          adminQueueId,
-          userQueueId,
-        });
-        await markQueuedEmailsSent([adminQueueId, userQueueId]);
-      } catch (updateError) {
-        logger.warn("Failed to update Firebase doc (non-critical)", {
-          error: updateError,
-        });
+      if (docRef) {
+        try {
+          await docRef.update({
+            status: "sent",
+            brevoAdminMessageId: adminMessageId,
+            brevoUserMessageId: userMessageId,
+            brevoContactId,
+            adminQueueId,
+            userQueueId,
+          });
+          if (adminQueueId || userQueueId) await markQueuedEmailsSent([adminQueueId, userQueueId]);
+        } catch (updateError) {
+          logger.warn("Failed to update Firebase doc (non-critical)", {
+            error: updateError,
+          });
+        }
       }
     } catch (emailError) {
+      if (!adminQueueId) {
+        throw emailError instanceof ServiceError
+          ? emailError
+          : new ServiceError("Could not deliver your request right now. Please try again.", "Brevo", true);
+      }
       logger.warn("Immediate email send failed, will be processed by queue", {
         error: emailError,
       });
@@ -446,25 +457,26 @@ export async function submitPricingLead(
         error: String(emailError),
       });
 
-      try {
-        await docRef.update({
-          status: "queued_for_retry",
-          immediateError:
-            emailError instanceof Error
-              ? emailError.message
-              : String(emailError),
-          adminQueueId,
-          userQueueId,
-        });
-      } catch (updateError) {
-        logger.warn("Failed to update Firebase with queue status", {
-          error: updateError,
-        });
+      if (docRef) {
+        try {
+          await docRef.update({
+            status: "queued_for_retry",
+            immediateError:
+              emailError instanceof Error
+                ? emailError.message
+                : String(emailError),
+            adminQueueId,
+            userQueueId,
+          });
+        } catch (updateError) {
+          logger.warn("Failed to update Firebase with queue status", {
+            error: updateError,
+          });
+        }
       }
     }
 
     const duration = Date.now() - timer;
-    if (transaction) transaction.finish();
 
     logger.success("Pricing lead submission completed", {
       duration,
@@ -492,8 +504,6 @@ export async function submitPricingLead(
       isRetryable: submissionError.isRetryable,
       duration,
     });
-
-    if (transaction) transaction.finish();
 
     return {
       success: false,

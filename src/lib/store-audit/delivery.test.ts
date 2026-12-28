@@ -37,6 +37,15 @@ describe("sales alert for a new unlock", () => {
     expect(message.htmlContent).toContain("do not contact them for sales");
   });
 
+  it("lets the team reply to a quote request even without a marketing opt-in", async () => {
+    await notifySalesOfUnlock({ email: "owner@shop.example", id, record, marketingConsent: false, quote: true });
+    const [message] = sent.messages;
+    expect(message.replyTo).toEqual({ email: "owner@shop.example" });
+    expect(message.subject).toBe("SQA quote request: shop.example · 71/100");
+    expect(message.htmlContent).toContain("asked for a quote");
+    expect(message.tags).toContain("quote-request");
+  });
+
   it("escapes the visitor-typed email in the HTML", async () => {
     await notifySalesOfUnlock({ email: "a<b>@shop.example", id, record, marketingConsent: false });
     expect(sent.messages[0].htmlContent).not.toContain("a<b>");

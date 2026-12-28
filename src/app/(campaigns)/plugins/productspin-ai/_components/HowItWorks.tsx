@@ -4,27 +4,27 @@ import { useRef } from "react";
 import { Puzzle, Upload, Sparkles, Rocket } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 
 const steps = [
   {
     icon: Puzzle,
-    title: "Enable in Your Theme",
+    title: "Enable it in your theme",
     description: "Turn on ProductSpin AI as an app embed in your Online Store 2.0 theme.",
   },
   {
     icon: Upload,
-    title: "Add Your Product",
+    title: "Add your product",
     description: "Select a product from your Shopify store to set up a 360° spin or AI images.",
   },
   {
     icon: Sparkles,
-    title: "Upload or Generate",
+    title: "Upload or generate",
     description: "Upload your existing photos for a 360° spin, or use tokens to generate images with AI.",
   },
   {
     icon: Rocket,
-    title: "Publish to Storefront",
+    title: "Publish to your storefront",
     description: "Once you're happy with the result, publish it directly to your product page.",
   },
 ];
@@ -65,7 +65,7 @@ export default function ProdspinHowItWorks() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            Get started in 4 simple steps
+            Get started in 4 steps
           </h2>
         </div>
 

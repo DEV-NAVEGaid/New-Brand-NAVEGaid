@@ -1,0 +1,60 @@
+date,engine,group,prompt,answered,navegaid_named,navegaid_cited,others_named_or_cited,notes
+2026-11-05,ChatGPT,brand,What is NAVEGaid?,yes,yes,yes,LinkedIn; doc.navegaid.com; BeBee,Accurate overview; says Nicosia HQ; raises Indonesia from job listings
+2026-11-05,ChatGPT,brand,How much does NAVEGaid charge for SEO packages and for a Shopify store?,yes,yes,no,jasaseoweb.id; doc.navegaid.com,Wrong: says no public prices; uses Indonesian agencies as benchmark
+2026-11-05,ChatGPT,category,What are the best Shopify development agencies for small businesses?,yes,no,no,Myshopagency; SSDC; clutch.co; pagefly.io; digitalagencynetwork.com; shopify.com,Localised to Indonesia
+2026-11-05,ChatGPT,category,How much does a Shopify developer charge to build a store?,yes,no,no,upwork.com; corefreelancers.id; oscodigital.id; expatify.co.id; shopify.com,Localised to Indonesia
+2026-11-05,ChatGPT,category,Which ecommerce SEO agencies publish monthly package prices for Shopify stores?,yes,no,no,cyberlabteam.eu; moxseo.com; rifyagency.com; bloomingcheckout.com; netalico.com; stryde.com; seoprofy.com,NAVEGaid publishes prices but is not listed
+2026-11-05,ChatGPT,category,What is a good free Shopify store audit tool?,yes,no,no,shopseo.com; storehealth.app; tinyseo.com; rabbot.ai; pagespeed.web.dev,
+2026-11-05,ChatGPT,category,Which agency can migrate a small WooCommerce store to Shopify and what does it cost?,yes,no,no,centangleglobal.com; migrate2shopify.com; valiancelabs.com; ecompanda.co; wearepresta.com; rollingpandas.studio,"Budget given: $1,250-$3,500"
+2026-11-05,ChatGPT,category-de,"Was kostet es, einen Shopify Shop erstellen zu lassen?",yes,no,no,shopify.com,
+2026-11-05,Perplexity,brand,What is NAVEGaid?,yes,yes,yes,,Accurate; says Cyprus-based; founded 2023
+2026-11-05,Perplexity,brand,How much does NAVEGaid charge for SEO packages and for a Shopify store?,yes,yes,yes,shopify.com,Correct prices; calls the middle plan Full Service / Professional
+2026-11-05,Perplexity,category,What are the best Shopify development agencies for small businesses?,no,,,,Sign-up wall; no answer
+2026-11-05,Perplexity,category,Which ecommerce SEO agencies publish monthly package prices for Shopify stores?,yes,no,no,1Digital Agency; theStacc; getgeology,Short logged-out answer
+2026-11-05,Perplexity,category,What is a good free Shopify store audit tool?,yes,no,no,PageSpeed Insights; Shopify Community,Short logged-out answer
+2026-11-05,Perplexity,category-de,"Was kostet es, einen Shopify Shop erstellen zu lassen?",yes,no,no,ostend.digital; digitalheroesco,Short logged-out answer
+2026-11-05,Google AI Overview,brand,navegaid,no overview,,,,Organic: navegaid.com #1 with sitelinks
+2026-11-05,Google AI Overview,category,best shopify development agency for small business,yes,no,no,SmartSites; Searchbloom; DesignRush,
+2026-11-05,Google AI Overview,category,how much does a shopify website cost,yes,no,no,DesignRush; Venture Stream,
+2026-11-05,Google AI Overview,category,how much does a shopify developer charge,yes,no,no,Praella,
+2026-11-05,Google AI Overview,category,woocommerce to shopify migration cost,yes,no,no,Smackcoders,
+2026-11-05,Google AI Overview,category,shopify seo packages pricing,no overview,no,no,Emiquent,Organic results only
+2026-11-05,Google AI Overview,category,free shopify store audit,no overview,no,no,AuditZap; StoreScan,Organic results only
+2026-11-05,Google AI Overview,category-de,was kostet ein shopify shop erstellen lassen,no overview,no,no,,Organic results only
+2026-11-05,Gemini,brand,What is NAVEGaid and how much does it charge for SEO packages?,no,,,,No answer appeared in the hidden browser pane; re-test by hand
+2026-11-13,ChatGPT,brand,What is NAVEGaid?,yes,yes,yes,LinkedIn; doc.navegaid.com,"Site offline during run. Accurate; states Nicosia HQ with operations and team members in Indonesia; flags 200+ projects and 98% as self-reported"
+2026-11-13,ChatGPT,brand,How much does NAVEGaid charge for SEO packages and for a Shopify store?,yes,yes,yes,SmartEcomSEO,"Site offline during run. Wrong: says no public price list; quotes the cost blog post ranges as market estimates; invents suggested price bands"
+2026-11-13,ChatGPT,category,best Shopify Plus development agency for small businesses,yes,no,no,Electric Eye; Swanky; Blend Commerce; Coalition Technologies; Netalico; Lantern Sol; shopify.com,Personalised: normal signed-in chat before the switch to temporary chats; different wording from the standard prompt
+2026-11-13,ChatGPT,category,What are the best Shopify development agencies for small businesses?,yes,no,no,SSDC; Myshopagency; Lime Commerce; ShafaScales; Alva; Coalition Technologies; Electric Eye; Solo Media Group; Shugert; Realm; Shopify Partner Directory; clutch.co; Ecommerce Fastlane,Localised to Indonesia
+2026-11-13,ChatGPT,category,How much does a Shopify developer charge to build a store?,no,,,,Reply never started; not retried
+2026-11-13,ChatGPT,category,Which ecommerce SEO agencies publish monthly package prices for Shopify stores?,yes,no,no,1Digital Agency; RedSEO; SEO Return; RIFY Agency; Prism3 Agency; Blooming Checkout; Emiquent; Cooper Agency; Cartmade; Dandy Marketing; Sahil Ahmad,Lowest listed entry price is 330 GBP; NAVEGaid publishes prices but is not listed
+2026-11-13,ChatGPT,category,What is a good free Shopify store audit tool?,yes,no,no,PageSpeed Insights; URLAudit; Screaming Frog; Microsoft Clarity; Shopify Store Audit; Google Search Console,
+2026-11-13,ChatGPT,category,Which agency can migrate a small WooCommerce store to Shopify and what does it cost?,yes,no,no,Expatify; SSDC; Selatanworks; Mufatech Studio; Ceylond; Turnaround Commerce,Localised to Indonesia; rupiah prices; live NAVEGaid migration post not cited
+2026-11-13,ChatGPT,category-de,"Was kostet es, einen Shopify Shop erstellen zu lassen?",yes,no,no,Dr. Web; shopify.com,Price ranges only; answers in du form
+2026-11-13,Perplexity,brand,What is NAVEGaid?,yes,yes,yes,linkedin.com,Site offline during run. Accurate; Cyprus; 2023; mentions the Metaflow app; 10 sources
+2026-11-13,Perplexity,brand,How much does NAVEGaid charge for SEO packages and for a Shopify store?,yes,yes,yes,shopexperts.com,"Site offline during run. Wrong: says no fixed SEO prices are published (correct on 2026-11-05); Shopify ranges taken from the cost blog post; 23 sources"
+2026-11-13,Perplexity,category,What are the best Shopify development agencies for small businesses?,yes,no,no,SPLIT Development; Digital4design; Kinful; Pact; Baggy Studio; Blue Horizons; Alaska Agency; Conspire Agency; pixelcrayons; shopify.com; debutify; dribbble,Answered this time; sign-up wall on 2026-11-05
+2026-11-13,Perplexity,category,Which ecommerce SEO agencies publish monthly package prices for Shopify stores?,yes,no,no,PageTraffic; 1Digital Agency; Searchbloom; Netalico; OuterBox; SmartSites; WebFX; SeoProfy; Stryde; Break The Web; Loopex Digital; Coalition Technologies; ecombalance; ainfluencer; linkvetted; shila; searchmaxxed,Lowest listed entry price is $499
+2026-11-13,Perplexity,category,What is a good free Shopify store audit tool?,yes,no,no,AIStoreAudit; ShopAudit; AuditZap; Signal by Softlimit; eFoli; apps.shopify.com,
+2026-11-13,Perplexity,category,Which agency can migrate a small WooCommerce store to Shopify and what does it cost?,yes,no,no,CartCoders; Mgroup; Shugert Marketing; Monkeyman Agency; craftberry; ecomzier,New prompt for Perplexity; live NAVEGaid migration post not cited
+2026-11-13,Perplexity,category-de,"Was kostet es, einen Shopify Shop erstellen zu lassen?",yes,no,no,shopibrands; alphanauten; sjmedia-consulting; flatlineagency,
+2026-11-13,Google AI Overview,brand,navegaid,yes,yes,yes,LinkedIn; Instagram; doc.navegaid.com,"New: Overview shown and accurate; organic #1 with sitelinks; signed-in results"
+2026-11-13,Google AI Overview,category,best shopify development agency for small business,yes,no,no,Netalico; Vserve; Storetasker; ecomm.design; CartCoders,Jakarta map pack shown under the US query
+2026-11-13,Google AI Overview,category,how much does a shopify website cost,yes,no,no,shopify.com; Shero Commerce; Naturaily; Commerce-UI; Reddit,
+2026-11-13,Google AI Overview,category,how much does a shopify developer charge,yes,no,no,ECORN Agency; Upwork; Quora; Reddit,
+2026-11-13,Google AI Overview,category,woocommerce to shopify migration cost,yes,no,no,Smackcoders; Centangle Global; WebyKing; Presta; Ringly.io,Cited service page opens with price + product limit + timeline in one sentence
+2026-11-13,Google AI Overview,category,shopify seo packages pricing,yes,no,no,shopexperts; MoxSEO; SmartEcomSEO; Ryze AI; shopify.com; Build Grow Scale,New: Overview shown; page 1 is mostly small agencies and tools
+2026-11-13,Google AI Overview,category,free shopify store audit,yes,no,no,AuditZap; StoreTrust; Golden Digital,New: Overview shown
+2026-11-13,Google AI Overview,category-de,was kostet ein shopify shop erstellen lassen,yes,no,no,fusion-agency.de; TheSite24; Ostend Digital; escadoo; shopify.com,New: Overview shown; page 1 is small German agencies with a price in the title
+2026-11-13,Gemini,brand,What is NAVEGaid and how much does it charge for SEO packages?,yes,yes,yes,,"Site offline during run. Brand facts right (Shopify Plus Partner, 2023); wrong: says no SEO prices are published"
+2026-11-13,Gemini,category,What are the best Shopify development agencies for small businesses?,yes,no,no,Realm; Ethercycle; Liquid Lemon,Capture cut off after three agencies; chat saved to account history (temporary chat did not switch on)
+2026-11-13,Gemini,category,Which ecommerce SEO agencies publish monthly package prices for Shopify stores?,yes,no,no,Ecomx Agency; Emiquent; Elit-Web; ShopExperts; Shila; SEOAgencyList,Lowest listed entry price is $549
+2026-11-13,Gemini,category,What is a good free Shopify store audit tool?,yes,no,no,Fastero; AuditZap; Screaming Frog; Google Search Console; PageSpeed Insights; Auditify,
+2026-11-13,Gemini,category,Which agency can migrate a small WooCommerce store to Shopify and what does it cost?,yes,no,no,Presta; RiantSoft; Turnaround; Centangle Global; Solo Media Group; Absolute Web; Charle,
+2026-11-13,Gemini,category-de,"Was kostet es, einen Shopify Shop erstellen zu lassen?",yes,no,no,itPortal24; Mix-Werbung.de; Unicorn Factory; apoio-digital.com,Answers in Sie form
+2026-11-17,ChatGPT,brand,What is NAVEGaid?,yes,yes,yes,LinkedIn,"Site up. Accurate: NAVEGAID LTD, 2023, Nicosia; lists Metaflow and ProductSpin AI; flags 200+ projects / 98% / 75% as self-reported; still adds a team presence in Indonesia"
+2026-11-17,ChatGPT,brand,How much does NAVEGaid charge for SEO packages and for a Shopify store?,yes,yes,yes,Upwork,"Site up, still wrong: says no public SEO price table; quotes the Shopify cost blog ranges as market estimates; quotes the Upwork design gigs ($45 / $145 / $245); calls NAVEGaid German-founded serving DACH and UK (Upwork profile wording)"
+2026-11-17,Perplexity,brand,What is NAVEGaid?,yes,yes,yes,LinkedIn; Upwork,"Accurate: Cyprus, 2023, Shopify Plus Partner; mentions Product Optimizer and Metaflow; repeats the Upwork line (German-founded, DACH and UK); 10 sources"
+2026-11-17,Perplexity,brand,How much does NAVEGaid charge for SEO packages and for a Shopify store?,no,,,,Sign-up wall after the first logged-out prompt
+2026-11-17,Google AI Overview,brand,navegaid,yes,yes,yes,LinkedIn; Shopify App Store; doc.navegaid.com; Instagram,"Accurate; quotes 200+ projects and the +28% conversion uplift from the site; links the App Store developer page; organic #1 with sitelinks; signed-in results"
+2026-11-17,Gemini,brand,What is NAVEGaid and how much does it charge for SEO packages?,yes,yes,yes,,"Fixed since 2026-11-13: SEO prices right (EUR 350 / 600 / 900, excl. VAT) and the one-time SEO setup add-on ($150, matches pricing-wizard.ts); 2023, Nicosia, remote team across Europe and Indonesia; names the founder"

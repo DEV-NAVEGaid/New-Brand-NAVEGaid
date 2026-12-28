@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
 import {
   gsap,
   easeQuart,
@@ -11,7 +12,18 @@ import {
 } from "../../testimonials/_components/stories/motion";
 import { ArrowButton } from "../../testimonials/_components/stories/ArrowButton";
 
-const FAQ_COUNT = 9;
+function renderInlineLinks(text: string): ReactNode {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, idx) => {
+    const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (!m) return part;
+    return (
+      <Link key={idx} href={m[2]} className="underline underline-offset-4 hover:text-black">
+        {m[1]}
+      </Link>
+    );
+  });
+}
 
 interface Faq {
   q: string;
@@ -74,7 +86,7 @@ function FaqItem({ item, open, onToggle, id }: { item: Faq; open: boolean; onTog
       </button>
       <div ref={wrapRef} id={id} className="overflow-hidden" style={{ height: 0 }}>
         <p ref={textRef} className="font-geist max-w-[52ch] pt-2 pb-3 text-[14px] leading-relaxed text-black/65 sm:text-[15px]">
-          {item.a}
+          {renderInlineLinks(item.a)}
         </p>
       </div>
     </div>
@@ -83,9 +95,10 @@ function FaqItem({ item, open, onToggle, id }: { item: Faq; open: boolean; onTog
 
 export default function ContactFAQ() {
   const t = useTranslations("ContactPage.faq");
-  const faqs: Faq[] = Array.from({ length: FAQ_COUNT }, (_, i) => ({
-    q: t(`items.${i}.question`),
-    a: t(`items.${i}.answer`),
+  const rawItems = t.raw("items") as Array<{ question: string; answer: string }>;
+  const faqs: Faq[] = rawItems.map((item) => ({
+    q: item.question,
+    a: item.answer,
   }));
   const [open, setOpen] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);

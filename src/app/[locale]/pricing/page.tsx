@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
 import PricingHero from "./_components/PricingHero";
 import { PricingWizard } from "./_components/PricingWizard";
@@ -10,6 +10,7 @@ import {
   WIX_TIERS,
 } from "@/lib/data/pricing-wizard";
 import { RelatedGuides } from "@/components/shared/RelatedGuides";
+import { faqPageJsonLd } from "@/components/shared/FAQSection";
 
 export async function generateMetadata({
   params,
@@ -22,13 +23,28 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
-    keywords: [
-      "Shopify development pricing",
-      "e-commerce website cost",
-      "web development pricing",
-      "WordPress website pricing",
-      "Wix development cost",
-    ],
+    // Keyword map 2026-11-19 (docs/seo/reports/keyword-recheck-2026-11-19.md): Semrush KD
+    // under 15 and a page 1 held by small sites. One list per market.
+    keywords:
+      locale === "de"
+        ? [
+            "webdesign preise",
+            "homepage erstellen lassen kosten",
+            "was kostet eine webseite",
+            "was kostet eine website erstellen lassen",
+            "shopify shop erstellen lassen kosten",
+            "onlineshop erstellen lassen kosten",
+            "website kosten rechner",
+            "webdesign pakete",
+          ]
+        : [
+            "website packages for small business",
+            "web design calculator",
+            "website design estimate",
+            "web design packages pricing",
+            "custom website cost",
+            "website building cost calculator",
+          ],
     openGraph: {
       url: `/${locale}/pricing`,
       locale: locale === "de" ? "de_DE" : "en_US",
@@ -36,7 +52,7 @@ export async function generateMetadata({
       title: `${t("title")} - NAVEGaid`,
       description: t("description"),
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/pricing`,
@@ -96,14 +112,7 @@ export default async function PricingPage({
           ],
         },
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: faq.answer },
-        })),
-      },
+      faqPageJsonLd(faqs),
     ],
   };
 

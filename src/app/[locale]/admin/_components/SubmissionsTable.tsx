@@ -42,13 +42,15 @@ import PremiumCursorPanel from "./PremiumCursorPanel";
 import ThemesPanel from "./ThemesPanel";
 import CategoriesPanel from "./CategoriesPanel";
 import { OptimizerPanel, PluginFeedbackPanel, StoreAuditPanel } from "./AppsPanels";
+import { OutreachPanel } from "./OutreachPanel";
+import { AiReadinessPanel } from "./AiReadinessPanel";
 import { Skeleton } from "./Skeleton";
 
 interface SubmissionsTableProps {
   onLogout: () => void;
 }
 
-const VALID_TABS: AdminTab[] = ["dashboard", "hero", "contact", "pricing", "themes", "theme-categories", "theme-cursor", "licenses", "optimizer", "audits", "feedback"];
+const VALID_TABS: AdminTab[] = ["dashboard", "hero", "contact", "pricing", "themes", "theme-categories", "theme-cursor", "licenses", "optimizer", "audits", "feedback", "outreach", "ai-readiness"];
 
 function tabToCollectionType(tab: AdminTab): "hero" | "contact" | "pricing" {
   if (tab === "contact") return "contact";
@@ -153,7 +155,7 @@ export default function SubmissionsTable({ onLogout }: SubmissionsTableProps) {
   const searchTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const fetchSubmissions = useCallback(async () => {
-    if (activeTab === "dashboard" || activeTab === "themes" || activeTab === "theme-categories" || activeTab === "theme-cursor" || activeTab === "licenses" || activeTab === "optimizer" || activeTab === "audits" || activeTab === "feedback") return;
+    if (activeTab === "dashboard" || activeTab === "themes" || activeTab === "theme-categories" || activeTab === "theme-cursor" || activeTab === "licenses" || activeTab === "optimizer" || activeTab === "audits" || activeTab === "feedback" || activeTab === "outreach" || activeTab === "ai-readiness") return;
     const fetchId = ++fetchIdRef.current;
     setIsLoading(true);
     setError("");
@@ -337,17 +339,17 @@ export default function SubmissionsTable({ onLogout }: SubmissionsTableProps) {
 
   const resetPage = useCallback(() => setPage(1), []);
 
-  // Set by the theme editor while it holds unsaved changes.
-  const themeDirtyRef = useRef(false);
-  const handleThemeDirtyChange = useCallback((dirty: boolean) => {
-    themeDirtyRef.current = dirty;
+  // Set by the theme editor or the outreach email form while it holds unsaved changes.
+  const dirtyRef = useRef(false);
+  const handleDirtyChange = useCallback((dirty: boolean) => {
+    dirtyRef.current = dirty;
   }, []);
 
   // Drop the previous tab's rows so its data never flashes under the new title.
   const changeTab = (tab: AdminTab) => {
-    if (tab !== activeTab && themeDirtyRef.current) {
+    if (tab !== activeTab && dirtyRef.current) {
       if (!window.confirm("You have unsaved changes. Leave and discard them?")) return;
-      themeDirtyRef.current = false;
+      dirtyRef.current = false;
     }
     if (tab !== activeTab) {
       setSubmissions([]);
@@ -799,6 +801,24 @@ export default function SubmissionsTable({ onLogout }: SubmissionsTableProps) {
           {activeTab === "feedback" && (
             <PluginFeedbackPanel onLogout={onLogout} refreshToken={refreshToken} />
           )}
+          {activeTab === "outreach" && (
+            <OutreachPanel
+              csrfToken={csrfToken}
+              onLogout={onLogout}
+              onToast={(message) => setToast({ message, type: "success" })}
+              onDirtyChange={handleDirtyChange}
+              refreshToken={refreshToken}
+            />
+          )}
+          {activeTab === "ai-readiness" && (
+            <AiReadinessPanel
+              csrfToken={csrfToken}
+              onLogout={onLogout}
+              onToast={(message) => setToast({ message, type: "success" })}
+              onDirtyChange={handleDirtyChange}
+              refreshToken={refreshToken}
+            />
+          )}
 
           {activeTab === "themes" && (
             <ThemesPanel
@@ -808,7 +828,7 @@ export default function SubmissionsTable({ onLogout }: SubmissionsTableProps) {
               onManageCategories={() => changeTab("theme-categories")}
               categoryFilter={themeCategoryFilter}
               onCategoryFilterChange={setThemeCategoryFilter}
-              onDirtyChange={handleThemeDirtyChange}
+              onDirtyChange={handleDirtyChange}
             />
           )}
 

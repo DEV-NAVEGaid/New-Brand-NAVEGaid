@@ -7,6 +7,7 @@ import { useRouter } from "@/i18n/routing";
 import { submitRequest } from "@/lib/actions/submitRequest";
 import { useRecaptcha } from "@/components/providers/RecaptchaProvider";
 import { cn } from "@/lib/utils/cn";
+import { leadOrigin } from "@/lib/utils/leadOrigin";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -36,7 +37,7 @@ export default function HeroEmailForm({ className }: { className?: string }) {
     setError(null);
     try {
       const token = await executeRecaptcha("hero_form");
-      const result = await submitRequest(value, honeypot, token ?? undefined, locale);
+      const result = await submitRequest(value, honeypot, token ?? undefined, locale, leadOrigin());
       if (result.success) {
         router.push("/booking?source=hero-form&type=form");
         return;
@@ -89,11 +90,14 @@ export default function HeroEmailForm({ className }: { className?: string }) {
           type="submit"
           disabled={submitting}
           data-no-cascade
-          className="grid h-12 shrink-0 place-items-center rounded-xs bg-[#18171b] px-4 font-geist text-base font-medium text-white transition-colors duration-200 hover:bg-black disabled:opacity-70 sm:h-14 sm:px-6 sm:text-lg"
+          className="grid h-12 shrink-0 place-items-center rounded-xs bg-bgDark px-4 font-geist text-base font-medium text-white transition-colors duration-200 hover:bg-[#081414] disabled:opacity-70 sm:h-14 sm:px-6 sm:text-lg"
         >
           {submitting ? <Loader2 className="size-5 animate-spin" aria-label={t("submitting")} /> : t("submitButton")}
         </button>
       </div>
+      <p className="mt-3 font-geist text-sm text-[#35333a]/75">
+        {t("heroReplyNote")}
+      </p>
       {error && (
         <p id="hero-email-error" role="alert" className="mt-3 font-geist text-sm text-red-600">
           {error}

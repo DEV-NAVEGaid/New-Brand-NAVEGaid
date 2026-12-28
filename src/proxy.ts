@@ -1,6 +1,6 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
-import { routing } from "./i18n/routing";
+import { routing } from "./i18n/routing-config";
 import { blogPosts } from "./lib/data/blog";
 
 const intlMiddleware = createMiddleware(routing);
@@ -86,9 +86,11 @@ export const config = {
   // - favicon.ico
   // - public folder files (images, etc.)
   // - campaign pages (e.g. /plugins/metaflow)
+  // - AI readiness reports (/ai-report/<token>), served with their own headers
+  // - outreach preview sites (/p/<token>/), served with their own headers
   matcher: [
     "/",
     "/(de|en)/:path*",
-    "/((?!api|_next|_vercel|plugins|.*\\..*).*)",
+    "/((?!api|_next|_vercel|plugins|ai-report|p/|.*\\..*).*)",
   ],
 };

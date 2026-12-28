@@ -14,6 +14,7 @@ const validTheme: ShopifyThemeInput = {
   price: 79,
   buyUrl: "https://www.etsy.com/listing/4582396473/luxury-beauty-shopify-theme-clean",
   previewUrl: "",
+  download: null,
   tags: ["35+ PAGES", "CMS"],
   keywords: ["SKINCARE", "SPA"],
   features: ["Shopify 2.0", "GSAP interactions"],
@@ -53,6 +54,12 @@ describe("shopifyThemeInputSchema", () => {
     void [tagline, highlights, featureGroups];
     const parsed = shopifyThemeInputSchema.parse(older);
     expect([parsed.tagline, parsed.highlights, parsed.featureGroups]).toEqual([{ en: "", de: "" }, [], []]);
+  });
+
+  it("reads themes saved before the ZIP download existed", () => {
+    const { download, ...older } = validTheme;
+    void download;
+    expect(shopifyThemeInputSchema.parse(older).download).toBeNull();
   });
 
   it("limits highlights to three and needs features in every group", () => {

@@ -31,7 +31,7 @@ export function Onboarding({ profile, billing, onContinue, onUpgrade }: {
               <span className={styles.okLabel}><CircleCheck aria-hidden="true" />Connected</span>
             </div>
             <p className={styles.pageIntro} style={{ margin: 0 }}>
-              SQA has read-only access to inspect your catalogue, theme and public pages. It cannot edit products, themes, orders or settings.
+              SQA has read-only access to inspect your catalog, theme and public pages. It cannot edit products, themes, orders or settings.
             </p>
           </section>
 
@@ -85,7 +85,7 @@ export function Onboarding({ profile, billing, onContinue, onUpgrade }: {
             <p>Verified facts stay separate from AI-assisted observations, so your team always knows what needs review.</p>
             <ul>
               <li><Check aria-hidden="true" />Deterministic checks for links, assets and code</li>
-              <li><Check aria-hidden="true" />AI observations always labelled as possible issues</li>
+              <li><Check aria-hidden="true" />AI observations always labeled as possible issues</li>
               <li><Check aria-hidden="true" />Read-only by design — no storefront changes</li>
             </ul>
           </div>

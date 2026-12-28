@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo, useCallback, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
 import type { PlatformId } from "@/lib/data/pricing-wizard";
 import {
   CALCULATOR_CONFIG,
@@ -53,14 +52,13 @@ export function usePricingWizard() {
   // Pre-select platform from `?platform=` query param so deep links from the
   // chatbot land on the right step. Mount-only — later URL changes don't reset
   // a user's in-progress configuration.
-  const searchParams = useSearchParams();
+  // Read here, not with useSearchParams, so the pricing page can be prebuilt.
   useEffect(() => {
-    const param = searchParams?.get("platform");
+    const param = new URLSearchParams(window.location.search).get("platform");
     if (param && VALID_PLATFORMS.has(param as PlatformId)) {
       selectPlatform(param as PlatformId);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [selectPlatform]);
 
   const selectWixTier = useCallback((tierId: string) => {
     setState((prev) => ({ ...prev, wixTier: tierId }));
@@ -90,21 +88,6 @@ export function usePricingWizard() {
         ? prev.selectedAddons.filter((id) => id !== addonId)
         : [...prev.selectedAddons, addonId],
     }));
-  }, []);
-
-  const reset = useCallback(() => {
-    setState({
-      selectedPlatform: null,
-      wixTier: "standard",
-      additionalPages: [],
-      productImportCount: 0,
-      pluginSetupCount: 0,
-      selectedAddons: [],
-    });
-  }, []);
-
-  const applySnapshot = useCallback((snapshot: WizardState) => {
-    setState(snapshot);
   }, []);
 
   const estimatedPrice = useMemo(() => {
@@ -160,8 +143,6 @@ export function usePricingWizard() {
     setProductImportCount,
     setPluginSetupCount,
     toggleAddon,
-    reset,
-    applySnapshot,
     estimatedPrice,
     hasCalculator,
   };

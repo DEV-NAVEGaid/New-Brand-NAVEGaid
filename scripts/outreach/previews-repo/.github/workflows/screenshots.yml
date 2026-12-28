@@ -1,0 +1,58 @@
+# Copy of what runs in DEV-NAVEGaid/previews (see docs/outreach.md "Email screenshots"): the source of truth is
+# navegaidweb/scripts/outreach/previews-repo/, copied into the previews repo by hand.
+#
+# Since 8 Dec 2026 the previews live on navegaid.com behind private links (/p/<token>/); this repo only takes their
+# photos for the email and should be private (it holds no sites any more). The dashboard starts a run after each
+# publish (repository_dispatch "preview-photos"), and again after 10 minutes for a photo that hasn't come. Each run
+# photographs every preview the dashboard lists as waiting and sends the photos back to it.
+#
+# Settings > Secrets and variables > Actions: secret PREVIEW_PHOTO_SECRET (the same value as on Vercel). Optional
+# variable NAVEGAID_URL (default https://www.navegaid.com).
+name: Screenshots
+
+on:
+  repository_dispatch:
+    types: [preview-photos]
+  workflow_dispatch: # Actions > Screenshots > Run workflow: catches up on anything a failed run left out
+
+# One run at a time. A start during a run waits as the one pending run; further starts replace it, which loses nothing
+# because every run takes ALL previews waiting for a photo, not only the one that started it.
+concurrency:
+  group: screenshots
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PLAYWRIGHT_VERSION: "1.49.1"
+      SHOT_CONCURRENCY: "4" # previews photographed at once inside a run
+      NAVEGAID_URL: ${{ vars.NAVEGAID_URL }}
+      PREVIEW_PHOTO_SECRET: ${{ secrets.PREVIEW_PHOTO_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Cache the browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+
+      # Next to shoot.mjs so its import resolves.
+      - name: Install Playwright
+        run: |
+          npm install --prefix .github/screenshots --no-save --no-package-lock "playwright@$PLAYWRIGHT_VERSION"
+          .github/screenshots/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Photograph waiting previews
+        run: node .github/screenshots/shoot.mjs

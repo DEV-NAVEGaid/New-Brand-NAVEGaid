@@ -4,7 +4,7 @@ import { lookup } from "node:dns/promises";
 import { ALL_CHECKS } from "@/lib/audit/checks";
 import { PUBLIC_BUDGET } from "@/lib/audit/runner";
 import { SCORING_PROFILE_NAME } from "@/lib/audit/scoring-profile";
-import { blockedAddressReason, validateTarget } from "@/lib/audit/targets";
+import { blockedAddressReason, validateTarget, type TargetAcceptance } from "@/lib/audit/targets";
 import { AUDIT_SCHEMA_VERSION } from "@/lib/audit/types";
 import { initFirebaseAdmin } from "@/lib/firebase/admin";
 import { createOptimizerToken, hashOptimizerToken } from "@/lib/product-optimizer/auth";
@@ -42,22 +42,28 @@ interface DomainReservation {
   readonly expiresAt: Date;
 }
 
+const resolveHost = (hostname: string) => lookup(hostname, { all: true, verbatim: true }).catch(() => []);
+
+/** Some stores only answer at www. (the bare domain has no DNS): audit the store the visitor typed there. */
+async function resolveTarget(typed: TargetAcceptance) {
+  const addresses = await resolveHost(typed.url.hostname);
+  if (addresses.length > 0 || typed.url.hostname.startsWith("www.")) return { target: typed, addresses };
+  const www = validateTarget(`${typed.url.protocol}//www.${typed.url.host}`);
+  return www.ok ? { target: www, addresses: await resolveHost(www.url.hostname) } : { target: typed, addresses };
+}
+
 /** Admission, shared-crawl reservation and work budgets commit together. */
 export async function admitStoreAudit(args: {
   readonly domain: string;
   readonly locale: "en" | "de";
   readonly ipHash: string;
 }): Promise<Admission> {
-  const target = validateTarget(args.domain);
-  if (!target.ok) return { ok: false, code: "invalid", message: "Enter a public store address like yourstore.com." };
-  try {
-    const addresses = await lookup(target.url.hostname, { all: true, verbatim: true });
-    if (addresses.length === 0) return { ok: false, code: "unresolvable", message: "We couldn't find that domain." };
-    if (addresses.some(({ address }) => blockedAddressReason(address))) {
-      return { ok: false, code: "invalid", message: "This address can't be audited." };
-    }
-  } catch {
-    return { ok: false, code: "unresolvable", message: "We couldn't find that domain. Check the spelling." };
+  const typed = validateTarget(args.domain);
+  if (!typed.ok) return { ok: false, code: "invalid", message: "Enter a public store address like yourstore.com." };
+  const { target, addresses } = await resolveTarget(typed);
+  if (addresses.length === 0) return { ok: false, code: "unresolvable", message: "We couldn't find that domain. Check the spelling." };
+  if (addresses.some(({ address }) => blockedAddressReason(address))) {
+    return { ok: false, code: "invalid", message: "This address can't be audited." };
   }
 
   let db: ReturnType<typeof initFirebaseAdmin>;

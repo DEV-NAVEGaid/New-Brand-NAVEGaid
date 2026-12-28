@@ -2,5 +2,25 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# Outreach preview sites (/p/<token>/) are private links for one business each. They also send
+# X-Robots-Tag: noindex, which search engines must be able to fetch to obey, so only AI crawlers are kept out here.
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+Disallow: /p/
+
 Sitemap: https://www.navegaid.com/sitemap.xml
 Sitemap: https://www.navegaid.com/sitemap-images.xml

@@ -1,5 +1,14 @@
 import { ProjectItem } from "@/app/_components/PortfolioShowcase";
-import { WorkItem } from "@/app/_components/WorkGallery";
+
+export interface WorkItem {
+  id: string;
+  image?: string;
+  /** Optional screen recording; the image is the poster and the fallback. */
+  video?: string;
+  title?: string;
+  category?: string;
+  url?: string;
+}
 
 // Portfolio Showcase Projects - Using real website screenshots
 export const portfolioProjects: ProjectItem[] = [
@@ -15,7 +24,7 @@ export const portfolioProjects: ProjectItem[] = [
     id: "2",
     image: "/website-screenshots/aboutalexa-website-design.webp",
     title: "Aboutalexa",
-    category: "E-commerce Platform",
+    category: "Ecommerce platform",
     url: "https://aboutalexa.de",
   },
   {
@@ -53,14 +62,14 @@ export const portfolioProjects: ProjectItem[] = [
     id: "8",
     image: "/website-screenshots/morgenfreude-mobile-ecommerce-design.webp",
     title: "MORGENFREUDE",
-    category: "Lifestyle Brand",
+    category: "Beauty brand",
     url: "https://morgenfreude.com/",
   },
   {
     id: "9",
     image: "/website-screenshots/sol-eyewear-mobile-store-design.webp",
     title: "SOL",
-    category: "E-commerce Store",
+    category: "Eyewear brand",
     url: "https://mysolstyle.com/",
   },
   {
@@ -85,7 +94,7 @@ export const workGalleryProjects: WorkItem[] = [
     id: "1",
     image: "/desktop-web-screenshots-resized/aboutalexa-desktop-website-design.webp",
     title: "Aboutalexa",
-    category: "E-commerce Platform",
+    category: "Ecommerce platform",
     url: "https://aboutalexa.de",
   },
   {
@@ -131,14 +140,14 @@ export const workGalleryProjects: WorkItem[] = [
     id: "8",
     image: "/desktop-web-screenshots-resized/morgenfreude-desktop-ecommerce-design.webp",
     title: "MORGENFREUDE",
-    category: "Lifestyle Brand",
+    category: "Beauty brand",
     url: "https://morgenfreude.com/",
   },
   {
     id: "9",
     image: "/desktop-web-screenshots-resized/sol-eyewear-desktop-shopify-design.webp",
     title: "SOL",
-    category: "E-commerce Store",
+    category: "Eyewear brand",
     url: "https://mysolstyle.com/",
   },
   {

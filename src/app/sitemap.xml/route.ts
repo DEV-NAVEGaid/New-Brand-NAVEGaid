@@ -1,5 +1,6 @@
 import { blogPosts } from "@/lib/data/blog";
 import { caseStudies } from "@/lib/data/caseStudies";
+import { SERVICES } from "@/lib/data/services";
 import { getPublishedThemes, getThemeCategories } from "@/lib/themes/store";
 
 const BASE_URL = "https://www.navegaid.com";
@@ -16,18 +17,19 @@ const routes = [
   "/pricing",
   "/our-shopify-themes",
   "/seo-package",
+  ...SERVICES.map(({ slug }) => `/services/${slug}`),
+  "/case-studies/diagnostic-tools-store-seo",
+  "/case-studies/fashion-boutique-seo",
   "/booking",
   "/apps",
   "/apps/product-optimizer",
   "/apps/shopify-qa-scanner",
 
-  // Legal pages
-  "/productspin-ai/privacy-policy",
-  "/adbridge/privacy-policy",
+  // Our own legal pages. The apps' privacy policies are for the Shopify App Store: they stay
+  // online but out of here, so Google spends its few visits on pages that bring customers.
   "/privacy",
   "/terms",
   "/legal",
-  "/metaflow/privacy-policy",
 ];
 
 // Campaign pages live outside the [locale] segment. /plugins/metaflow is served

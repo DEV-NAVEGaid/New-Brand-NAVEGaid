@@ -55,7 +55,9 @@ export type AdminTab =
   | "theme-cursor"
   | "optimizer"
   | "audits"
-  | "feedback";
+  | "feedback"
+  | "outreach"
+  | "ai-readiness";
 
 export const TAB_META: Record<AdminTab, { title: string; description: string }> = {
   dashboard: { title: "Overview", description: "Lead volume and recent activity" },
@@ -69,6 +71,8 @@ export const TAB_META: Record<AdminTab, { title: string; description: string }> 
   optimizer: { title: "Product Optimizer", description: "Unlock leads and the last 24 hours of runs" },
   audits: { title: "Store Audit", description: "Public store audits, scores and the leads they produced" },
   feedback: { title: "Uninstall feedback", description: "Why merchants uninstalled our Shopify apps" },
+  outreach: { title: "Site builder", description: "Sites built for businesses without a website, reviewed and emailed from here" },
+  "ai-readiness": { title: "AI readiness", description: "Online stores checked the way AI shopping assistants read them, with the report on navegaid.com, reviewed and emailed from here" },
 };
 
 export type { License } from "@/lib/license/client";

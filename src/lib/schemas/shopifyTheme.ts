@@ -135,6 +135,15 @@ export const shopifyThemeInputSchema = z.object({
   buyUrl: optionalUrl,
   previewUrl: optionalUrl,
 
+  /**
+   * The ZIP the detail page offers for free download: the upload's id and how many parts it
+   * was stored in. Null hides the button.
+   */
+  download: z
+    .object({ id: z.uuid(), parts: z.number().int().min(1).max(100) })
+    .nullable()
+    .default(null),
+
   /** Capability chips on the catalog card, e.g. "35+ PAGES" */
   tags: labelList(10, 30),
   /** Industries the theme suits, shown on the detail page */
@@ -207,4 +216,3 @@ export type ThemeCategoryInput = z.infer<typeof themeCategoryInputSchema>;
 export type ThemeCategory = z.infer<typeof themeCategorySchema>;
 export type ShopifyThemeInput = z.infer<typeof shopifyThemeInputSchema>;
 export type ShopifyTheme = z.infer<typeof shopifyThemeSchema>;
-export type ThemeStatus = (typeof THEME_STATUSES)[number];

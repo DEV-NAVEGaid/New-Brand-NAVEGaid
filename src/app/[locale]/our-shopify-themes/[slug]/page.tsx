@@ -4,14 +4,16 @@ import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
 import { draftMode } from "next/headers";
 import { getTranslations } from "next-intl/server";
-import { CircleCheck, ShoppingBag, Sparkles } from "lucide-react";
+import { Check, CircleCheck, Download, ShoppingBag, Sparkles } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { formatThemePrice } from "@/lib/themes/format";
+import { themeLabel } from "@/lib/themes/labels-de";
 import type { ShopifyTheme } from "@/lib/schemas/shopifyTheme";
 import { getPublishedThemes, getThemeCategories, getThemeForPreview, resolvePublishedTheme } from "@/lib/themes/store";
 import { canEmbedPreview } from "@/lib/themes/embed";
 import ThemeViewTracker from "./ThemeViewTracker";
+import { ThemeDownloadLink, ThemeDownloadSection } from "./ThemeDownloadCta";
 import StorePreview from "./StorePreview";
 import { ThemeFeatureList, ThemeHighlights } from "./ThemeHighlights";
 
@@ -28,6 +30,10 @@ async function loadTheme(slug: string): Promise<{ theme?: ShopifyTheme; renamed:
   return { ...(await resolvePublishedTheme(slug)), preview: false };
 }
 import ThemeCard from "../_components/ThemeCard";
+
+// Rendered per request: draftMode() alone does not keep the page dynamic, and a cached
+// render would keep a 404 for an hour if Firestore failed.
+export const dynamic = "force-dynamic";
 
 const label = "font-geist uppercase";
 
@@ -76,7 +82,7 @@ export async function generateMetadata({
       title: `${title} - NAVEGaid`,
       description,
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}${path}`,
@@ -93,23 +99,6 @@ export default async function ShopifyThemeDetailPage({
   const { locale, slug } = await params;
   const { theme, renamed, preview } = await loadTheme(slug);
   if (!theme) notFound();
-  // TEMP-TEST: local testing only, remove before committing.
-  if (process.env.NODE_ENV === "development" && theme.slug === "fluid-beauty") {
-    if (!theme.tagline.en) theme.tagline = { en: "Refined design. A shopping experience your customers love.", de: "Raffiniertes Design. Ein Einkaufserlebnis, das Ihre Kunden lieben." };
-    if (!theme.highlights.length)
-      theme.highlights = [
-        { image: theme.homeImage, title: { en: "Designed to impress & perform", de: "Gestaltet, um zu beeindrucken" }, body: { en: "Exceptional UX built into every detail, engineered for conversion and growth.", de: "Durchdachte UX in jedem Detail, gebaut für Conversion und Wachstum." } },
-        { image: theme.productImage, title: { en: "Buy once. Lifetime updates", de: "Einmal kaufen. Updates für immer" }, body: { en: "New sections, presets and improvements, shaped by merchant feedback and shipped regularly.", de: "Neue Sections, Presets und Verbesserungen, regelmäßig ausgeliefert." } },
-        { image: theme.gallery[0] ?? theme.homeImage, title: { en: "The team that does both", de: "Das Team, das beides kann" }, body: { en: "Support and custom development in one place, from the people who built your theme.", de: "Support und individuelle Entwicklung aus einer Hand." } },
-      ];
-    if (!theme.featureGroups.length)
-      theme.featureGroups = [
-        { name: "Cart and checkout", items: ["Cart notes", "Gift wrapping", "In-store pickups", "Pre-order", "Quick buy", "Slide-out cart", "Sticky cart"], premium: ["Gift wrapping", "Pre-order"] },
-        { name: "Marketing and conversion", items: ["Back-in-stock alert", "Blogs", "Countdown timer", "Cross-selling", "FAQ page", "Product badges", "Promo popups", "Quick view", "Trust badges"], premium: ["Countdown timer", "Promo popups"] },
-        { name: "Merchandising", items: ["Size chart", "Product videos", "Product tabs", "Lookbooks", "Image zoom", "Image hotspot", "Color swatches", "Before/after image slider"], premium: ["Lookbooks", "Image hotspot", "Before/after image slider"] },
-        { name: "Product discovery", items: ["Back-to-top button", "Breadcrumbs", "Enhanced search", "Mega menu", "Product filtering and sorting", "Recently viewed", "Sticky header"], premium: ["Mega menu"] },
-      ];
-  }
   // Old links move permanently to the new slug, so search engines follow along.
   if (renamed) permanentRedirect(`/${locale}/our-shopify-themes/${theme.slug}`);
 
@@ -119,7 +108,7 @@ export default async function ShopifyThemeDetailPage({
   const fullName = `${theme.name} ${theme.variant}`;
   const categoryLabel = category?.name[lang] ?? theme.category;
   const price = formatThemePrice(theme.price, locale);
-  const buyLabel = t("buy", { price });
+  const buyLabel = t("buy");
   // The live store replaces the screenshots when it can be framed; otherwise the screenshots stay.
   const showLivePreview = await canEmbedPreview(theme.previewUrl);
   // Same category first, then fill up with the rest of the catalog.
@@ -177,9 +166,16 @@ export default async function ShopifyThemeDetailPage({
           return (
             <li key={feature} className="flex items-center gap-3">
               <CircleCheck aria-hidden className="size-4 shrink-0 stroke-[1.5]" />
-              <span className="flex-1">{feature}</span>
+              <span className="flex-1">{themeLabel(feature, lang)}</span>
               <span className="rounded-xs bg-[var(--theme-dark)] px-1.5 py-0.5 text-[10px] text-white">
-                {t("yes")}
+                {lang === "de" ? (
+                  <>
+                    <Check aria-hidden className="size-3 stroke-[2.5]" />
+                    <span className="sr-only">{t("yes")}</span>
+                  </>
+                ) : (
+                  t("yes")
+                )}
               </span>
             </li>
           );
@@ -190,11 +186,19 @@ export default async function ShopifyThemeDetailPage({
 
       <ul className="flex flex-wrap gap-x-4 gap-y-1">
         {theme.keywords.map((keyword) => (
-          <li key={keyword}>{keyword}</li>
+          <li key={keyword}>{themeLabel(keyword, lang)}</li>
         ))}
       </ul>
 
       <div className="flex flex-col gap-3 normal-case">
+        {theme.download ? (
+          <ThemeDownloadLink className="relative flex h-14 w-full flex-col items-center justify-center rounded-xs border border-[var(--theme-dark)] font-geist text-[var(--theme-dark)] transition-colors hover:bg-black/[0.03]"
+          >
+            <span className="text-base leading-tight">{t("download.cta").toUpperCase()}</span>
+            <span className="text-[11px] leading-tight opacity-70">{t("download.note")}</span>
+            <Download aria-hidden className="absolute right-6 size-5 stroke-[1.5]" />
+          </ThemeDownloadLink>
+        ) : (
         <Link
           href={{ pathname: "/booking", query: { source: "theme-premium", theme: theme.slug } }}
           className="relative flex h-14 flex-col items-center justify-center rounded-xs border border-[var(--theme-dark)] font-geist text-[var(--theme-dark)] transition-colors hover:bg-black/[0.03]"
@@ -203,6 +207,7 @@ export default async function ShopifyThemeDetailPage({
           <span className="text-[11px] leading-tight opacity-70">{t("premium.note")}</span>
           <Sparkles aria-hidden className="absolute right-6 size-5 stroke-[1.5]" />
         </Link>
+        )}
         <OptionalLink
           href={theme.buyUrl}
           className="relative flex h-14 flex-col items-center justify-center rounded-xs bg-[var(--theme-dark)] font-geist text-white transition-opacity hover:opacity-90"
@@ -258,7 +263,14 @@ export default async function ShopifyThemeDetailPage({
             {theme.description[locale === "de" ? "de" : "en"]}
           </p>
           <div className="flex gap-2 rounded-xs border border-white/15 p-1.5 lg:ml-auto lg:shrink-0">
-            {/* Upsell next to Buy. */}
+            {/* Free ZIP download next to Buy; premium upsell until the theme has one. */}
+            {theme.download ? (
+              <ThemeDownloadLink className="flex h-12 flex-1 flex-col items-center justify-center px-4 text-center transition-colors hover:bg-white/5 lg:flex-none lg:px-8"
+              >
+                <span className={`${label} text-sm leading-tight tracking-wider`}>{t("download.cta")}</span>
+                <span className="font-geist text-[11px] leading-tight text-white/60">{t("download.note")}</span>
+              </ThemeDownloadLink>
+            ) : (
             <Link
               href={{ pathname: "/booking", query: { source: "theme-premium", theme: theme.slug } }}
               className="flex h-12 flex-1 flex-col items-center justify-center px-4 text-center transition-colors hover:bg-white/5 lg:flex-none lg:px-8"
@@ -266,6 +278,7 @@ export default async function ShopifyThemeDetailPage({
               <span className={`${label} text-sm leading-tight tracking-wider`}>{t("premium.cta")}</span>
               <span className="font-geist text-[11px] leading-tight text-white/60">{t("premium.note")}</span>
             </Link>
+            )}
             <OptionalLink
               href={theme.buyUrl}
               className="flex h-12 flex-1 items-center justify-center rounded-xs bg-[var(--theme-accent)] px-6 font-geist text-sm font-medium text-[var(--theme-accent-text)] transition-opacity hover:opacity-90 lg:flex-none lg:px-12"
@@ -335,7 +348,8 @@ export default async function ShopifyThemeDetailPage({
           lang={lang}
         />
       )}
-      {theme.featureGroups.length > 0 && <ThemeFeatureList title={t("featuresTitle")} premiumLabel={t("premiumBadge")} groups={theme.featureGroups} />}
+      {theme.featureGroups.length > 0 && <ThemeFeatureList title={t("featuresTitle")} premiumLabel={t("premiumBadge")} groups={theme.featureGroups} label={(text) => themeLabel(text, lang)} />}
+      {theme.download && <ThemeDownloadSection slug={theme.slug} themeName={fullName} />}
 
       {/* Explore more */}
       {relatedThemes.length > 0 && (

@@ -6,7 +6,7 @@ import { useInView } from "react-intersection-observer";
 import useEmblaCarousel from "embla-carousel-react";
 import { cn } from "@/lib/utils/cn";
 import { loadGSAP } from "@/lib/utils/lazy-gsap";
-import { usePerformanceModeContext } from "@/contexts/PerformanceModeContext";
+import { usePerformanceMode } from "@/lib/hooks/usePerformanceMode";
 import TeamMemberTooltip from "./TeamMemberTooltip";
 import { useTranslations } from "next-intl";
 import { Mail } from "lucide-react";
@@ -46,7 +46,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     id: "member-3",
-    name: "Sofiyah",
+    name: "Sofi",
     role: "clientSuccessManager",
     bio: "sofiyah",
     image: "/Pictures/team-photos/navegaid-client-success-manager-sofiyah.webp",
@@ -116,7 +116,8 @@ const HENRY_INDEX = teamMembers.findIndex((m) => m.name === "Henry");
 export default function Team({ variant = "section" }: { variant?: "section" | "hero" }) {
   const isHero = variant === "hero";
   const t = useTranslations("AboutPage.team");
-  const { isLiteMode } = usePerformanceModeContext();
+  const tA = useTranslations("A11y");
+  const isLiteMode = usePerformanceMode();
   // Hotspot states
   const [activeHotspot, setActiveHotspot] = useState<string | null>(null);
   const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 });
@@ -376,9 +377,10 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
                     top: `${member.hotspot.y}%`,
                     transform: "translate(-50%, -50%)",
                   }}
-                  aria-label={`View profile for ${member.name}, ${t(
-                    `roles.${member.role}`,
-                  )}`}
+                  aria-label={tA("viewProfile", {
+                    name: member.name,
+                    role: t(`roles.${member.role}`),
+                  })}
                   aria-expanded={activeHotspot === member.id}
                   tabIndex={0}
                 >
@@ -422,7 +424,7 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
             <button
               onClick={scrollPrev}
               className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 shadow-lg flex items-center justify-center hover:bg-white hover:scale-110 transition-all duration-200"
-              aria-label="Previous team member"
+              aria-label={tA("previousTeamMember")}
             >
               <svg
                 className="w-5 h-5 sm:w-6 sm:h-6 text-slate-700"
@@ -441,7 +443,7 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
             <button
               onClick={scrollNext}
               className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 shadow-lg flex items-center justify-center hover:bg-white hover:scale-110 transition-all duration-200"
-              aria-label="Next team member"
+              aria-label={tA("nextTeamMember")}
             >
               <svg
                 className="w-5 h-5 sm:w-6 sm:h-6 text-slate-700"
@@ -520,7 +522,7 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="text-slate-400 hover:text-accentBlue transition-colors"
-                                  aria-label={`${member.name}'s LinkedIn`}
+                                  aria-label={tA("linkedin", { name: member.name })}
                                 >
                                   <Linkedin size={18} />
                                 </a>
@@ -531,7 +533,7 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="text-slate-400 hover:text-accentBlue transition-colors"
-                                  aria-label={`${member.name}'s Twitter`}
+                                  aria-label={tA("twitter", { name: member.name })}
                                 >
                                   <Twitter size={18} />
                                 </a>
@@ -542,7 +544,7 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="text-slate-400 hover:text-accentBlue transition-colors"
-                                  aria-label={`${member.name}'s GitHub`}
+                                  aria-label={tA("github", { name: member.name })}
                                 >
                                   <Github size={18} />
                                 </a>
@@ -551,7 +553,7 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
                                 <a
                                   href={`mailto:${member.socials.email}`}
                                   className="text-slate-400 hover:text-accentBlue transition-colors"
-                                  aria-label={`Email ${member.name}`}
+                                  aria-label={tA("emailMember", { name: member.name })}
                                 >
                                   <Mail size={18} />
                                 </a>
@@ -578,7 +580,7 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
                       ? "bg-accentBlue w-6"
                       : "bg-black/30 hover:bg-black/50 w-2",
                   )}
-                  aria-label={`Go to slide ${index + 1}`}
+                  aria-label={tA("goToSlide", { number: index + 1 })}
                 />
               ))}
             </div>

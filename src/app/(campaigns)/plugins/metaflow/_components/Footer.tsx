@@ -11,12 +11,12 @@ const navigation = {
   ],
   resources: [
     { name: "Documentation", href: "https://doc.navegaid.com/", external: true },
-    { name: "Contact Us", href: "https://navegaid.com/contact", external: true },
+    { name: "Contact us", href: "https://navegaid.com/contact", external: true },
     { name: "NAVEGaid", href: "https://navegaid.com", external: true },
   ],
   legal: [
-    { name: "Privacy Policy", href: "https://navegaid.com/privacy", external: true },
-    { name: "Terms of Service", href: "https://navegaid.com/terms", external: true },
+    { name: "Privacy policy", href: "https://navegaid.com/privacy", external: true },
+    { name: "Terms of service", href: "https://navegaid.com/terms", external: true },
   ],
 };
 

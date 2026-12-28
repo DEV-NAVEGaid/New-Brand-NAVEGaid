@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 import { useAccordion } from "@/lib/hooks/useAccordion";
 
 const sources = [
@@ -81,7 +81,7 @@ export default function ProdspinResources() {
           className="text-sm text-gray-400 mb-2 font-geist"
           style={{ fontWeight: 600 }}
         >
-          Based on Industry Research
+          Based on industry research
         </h2>
 
         <p

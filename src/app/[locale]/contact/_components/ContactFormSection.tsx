@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "@/i18n/routing";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import {
   CheckCircle2,
   AlertCircle,
@@ -15,12 +14,11 @@ import {
 } from "lucide-react";
 import { submitContactForm } from "@/lib/actions/submitContactForm";
 import { useTranslations, useLocale } from "next-intl";
-import {
-  contactFormSchema,
-  type ContactFormData,
-} from "@/lib/schemas/contactForm";
+import type { ContactFormData } from "@/lib/schemas/contactForm";
+import { lazyZodResolver } from "@/lib/utils/lazyZodResolver";
 import { useRecaptcha } from "@/components/providers/RecaptchaProvider";
 import { useFormErrorText } from "@/lib/hooks/useFormErrorText";
+import { leadOrigin } from "@/lib/utils/leadOrigin";
 
 interface MessageState {
   text: string;
@@ -28,6 +26,10 @@ interface MessageState {
   errorCode?: string;
   isRetryable?: boolean;
 }
+
+const resolver = lazyZodResolver<ContactFormData>(() =>
+  import("@/lib/schemas/contactForm").then((m) => m.contactFormSchema),
+);
 
 export default function ContactFormSection() {
   const router = useRouter();
@@ -47,7 +49,7 @@ export default function ContactFormSection() {
     reset,
     formState: { errors, isSubmitting, dirtyFields },
   } = useForm<ContactFormData>({
-    resolver: zodResolver(contactFormSchema),
+    resolver,
     defaultValues: {
       name: "",
       email: "",
@@ -95,6 +97,7 @@ export default function ContactFormSection() {
         honeypot,
         recaptchaToken ?? undefined,
         locale,
+        leadOrigin(),
       );
 
       if (result.success) {

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { CircleCheck } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 
 const plans = [
   {
@@ -14,12 +14,12 @@ const plans = [
     period: "per month",
     features: [
       "10 tokens for first-time users",
-      "Generate up to 1 360° spin with AI",
+      "Generate one 360° spin with AI",
       "Up to 3 products",
       "Manual upload spins for up to 3 products",
       "Top up anytime with token add-on packs",
     ],
-    cta: "Install Free on Shopify",
+    cta: "Install free on Shopify",
     featured: false,
   },
   {
@@ -32,7 +32,7 @@ const plans = [
       "Unlimited products and manual spins",
       "Top up anytime with token add-on packs",
     ],
-    cta: "Get Started",
+    cta: "Get started",
     featured: true,
   },
   {
@@ -46,7 +46,7 @@ const plans = [
       "Unlimited products and manual spins",
       "Top up anytime with token add-on packs",
     ],
-    cta: "Get Started",
+    cta: "Get started",
     featured: false,
   },
 ];
@@ -141,7 +141,7 @@ export default function ProdspinPricing() {
                     className="text-[10px] text-bgDark bg-teal-50 px-2 py-0.5 rounded-xs whitespace-nowrap font-geist border border-teal-100"
                     style={{ fontWeight: 600 }}
                   >
-                    Most Popular
+                    Most popular
                   </span>
                 )}
               </div>

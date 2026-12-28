@@ -3,6 +3,7 @@ import { parseMarkdownContent } from "@/lib/utils/parseMarkdown";
 import { extractHeadings } from "@/lib/utils/extractHeadings";
 import TableOfContents from "./TableOfContents";
 import BlogPostAuthor from "./BlogPostAuthor";
+import ScannerEmbed from "./ScannerEmbed";
 import type { BlogPost } from "@/lib/data/blog";
 
 interface BlogPostContentProps {
@@ -30,7 +31,7 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
           {hasToC && <TableOfContents variant="mobile" />}
 
           <article>
-            {parseMarkdownContent(content).map((block, index) => (
+            {parseMarkdownContent(content, { scanner: <ScannerEmbed /> }).map((block, index) => (
               <div key={index} className="blog-content-block">
                 {block}
               </div>

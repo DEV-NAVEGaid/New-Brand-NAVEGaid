@@ -423,10 +423,6 @@
   background: var(--l-line);
 }
 
-.sectionLabelLight {
-  color: rgba(255, 255, 255, 0.85);
-}
-
 .h2 {
   margin: 0;
   color: #18171b;

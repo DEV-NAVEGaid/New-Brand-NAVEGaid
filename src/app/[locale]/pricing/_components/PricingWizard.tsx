@@ -471,7 +471,7 @@ export function PricingWizard() {
                 ? chatDescription
                 : undefined
             }
-            bookingHref={`/${locale}/booking?source=pricing-leadform`}
+            bookingHref={`/${locale}/booking?source=pricing-leadform&type=cta`}
             aiEstimate={
               wizard.selectedPlatform === "custom" && estimate
                 ? {

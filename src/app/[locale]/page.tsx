@@ -1,15 +1,28 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
-import dynamic from 'next/dynamic';
+import Expertise from "@/app/_components/Expertise";
 import Hero from "@/app/_components/Hero";
-import Services from "@/app/_components/Services";
 import TrustedBy from "@/app/_components/TrustedBy";
-import ThemesBanner from "@/app/_components/ThemesBanner";
-import ProblemPosition from "@/app/_components/ProblemPosition";
-import CTA from "@/components/layout/CTA";
-import SectionReveal from "@/components/ui/SectionReveal";
-import { workGalleryProjects } from "@/lib/data/projects";
+// import ThemesBanner from "@/app/_components/ThemesBanner"; // hidden for now
+import {
+  CTA,
+  ProblemPosition,
+  ProcessGrid,
+  SectionReveal,
+  Services,
+  WhoWeAre,
+  WorkGallery,
+} from "@/app/_components/HomeLate";
+import {
+  coverSrc,
+  projectCases,
+  projectCategories,
+  shotSrc,
+  type ProjectCase,
+} from "@/lib/data/projectCases";
+import { builtDe } from "@/lib/data/projectCasesDe";
+import type { WorkCase } from "@/app/_components/WorkGallery";
 
 export async function generateMetadata({
   params,
@@ -20,17 +33,23 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Metadata.home" });
 
   return {
-    title: t("title"),
+    // Written out: the "%s | NAVEGaid" template sits in [locale]/layout, and Next applies a
+    // template only to segments below the layout that defines it, not to this page.
+    title: { absolute: `${t("title")} | NAVEGaid` },
     description: t("description"),
-    keywords: [
-      "Shopify Plus Partner",
-      "e-commerce development agency",
-      "Shopify website design",
-      "online store development",
-      "e-commerce conversion optimization",
-      "custom Shopify theme",
-      "web development agency",
-    ],
+    // Keyword map 2026-11-19 (docs/seo/reports/keyword-recheck-2026-11-19.md): Semrush KD
+    // under 15, no shopify.com/shopify.dev in the top 5, no directory or marketplace in the
+    // top 3. "onlineshop erstellen lassen" sits at KD 15 and stays because the DE title uses it.
+    keywords:
+      locale === "de"
+        ? [
+            "onlineshop erstellen lassen",
+            "webshop erstellen lassen",
+            "online shop erstellen lassen",
+            "shopify shop erstellen lassen",
+            "shop erstellen lassen",
+          ]
+        : ["shopify development agency", "custom shopify plus development", "shopify store audit"],
     openGraph: {
       url: `/${locale}`,
       locale: locale === "de" ? "de_DE" : "en_US",
@@ -38,7 +57,7 @@ export async function generateMetadata({
       title: `NAVEGaid - ${t("title")}`,
       description: t("description"),
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}`,
@@ -51,28 +70,53 @@ export async function generateMetadata({
   };
 }
 
-// Lazy load heavy below-fold components
-const Expertise = dynamic(() => import("@/app/_components/Expertise"), {
-  loading: () => <div className="min-h-[600px] bg-white" />,
-});
 
-const WorkGallery = dynamic(() => import("@/app/_components/WorkGallery"), {
-  loading: () => <div className="min-h-[500px] bg-bgDark" />,
-});
 
-const WhoWeAre = dynamic(() => import("@/app/_components/WhoWeAre"), {
-  loading: () => <div className="min-h-[900px] bg-white" />,
-});
 
-const ProcessGrid = dynamic(() => import("@/app/_components/ProcessGrid"), {
-  loading: () => <div className="min-h-[400px] bg-white" />,
-});
 
-// Four fashion and lifestyle stores for the 2x2 grid; the full list lives on About.
-const FEATURED_WORK_IDS = ["2", "9", "8", "7"];
-const featuredWork = FEATURED_WORK_IDS.flatMap((id) =>
-  workGalleryProjects.filter((project) => project.id === id),
-);
+// "Our work": the stores with the fullest "What we built" lists lead; each industry tab
+// lists every documented store in it. The full catalogue lives on /projects.
+const FEATURED_WORK_SLUGS = [
+  "atelier-of-faith",
+  "kuvings-ch",
+  "infinite-frames",
+  "house-of-g-eve",
+  "the-mala-market",
+  "about-alexa",
+  "monac-attar",
+  "viennina",
+];
+// Tabs need at least three stores to be worth a click, which also keeps them to one row;
+// "other" says nothing to a visitor.
+const MIN_PER_TAB = 3;
+
+function buildWork(locale: string) {
+  const toCase = (p: ProjectCase): WorkCase => {
+    const built = (locale === "de" && builtDe[p.slug]) || p.built;
+    const mobile = p.shots.find((s) => s.kind === "home" && s.device === "mobile");
+    return {
+      slug: p.slug,
+      client: p.client,
+      category: p.category,
+      image: mobile ? shotSrc(p.slug, mobile) : coverSrc(p.slug),
+      lead: built[0],
+      points: built.slice(1, 4),
+    };
+  };
+  const documented = projectCases.filter((p) => p.cover && p.built.length > 0);
+  const featured = FEATURED_WORK_SLUGS.flatMap((slug) => documented.filter((p) => p.slug === slug)).map(toCase);
+  const byCategory = projectCategories
+    .filter((c) => c !== "other")
+    .map((category) => ({
+      category,
+      cases: documented
+        .filter((p) => p.category === category)
+        .sort((a, b) => b.built.length - a.built.length)
+        .map(toCase),
+    }))
+    .filter((c) => c.cases.length >= MIN_PER_TAB);
+  return { featured, byCategory };
+}
 
 export default async function Home({
   params,
@@ -138,15 +182,16 @@ export default async function Home({
         <Services />
       </SectionReveal>
 
-      {/* Work Gallery - "Websites Built For Success" */}
+      {/* Our work: industry tabs over a scrolling row of project cards */}
       <SectionReveal>
-        <WorkGallery works={featuredWork} />
+        <WorkGallery {...buildWork(locale)} />
       </SectionReveal>
 
-      {/* Theme catalog banner */}
+      {/* Theme catalog banner: hidden for now; restore the import and this block to show it again.
       <SectionReveal>
         <ThemesBanner />
       </SectionReveal>
+      */}
 
       {/* How It Works - Process Steps */}
       <SectionReveal>

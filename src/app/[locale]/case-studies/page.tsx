@@ -58,6 +58,26 @@ export default async function CaseStudiesPage({
   const quotes = QUOTE_IDS.flatMap((id) => testimonials.filter((q) => q.id === id));
   const featuredStudies = caseStudies.slice(0, 3);
   const moreStudies = caseStudies.slice(3);
+  const tAuto = await getTranslations({ locale, namespace: "CaseStudy" });
+  const tFashion = await getTranslations({ locale, namespace: "FashionCaseStudyPage" });
+  const seoStudies = [
+    {
+      href: "/case-studies/diagnostic-tools-store-seo",
+      image: "/case-studies/car-workshop-diagnostic-bay.webp",
+      eyebrow: tAuto("eyebrow"),
+      title: tAuto("title"),
+      stat: locale === "de" ? "3,4×" : "3.4×",
+      statLabel: t("seoStatClicks"),
+    },
+    {
+      href: "/case-studies/fashion-boutique-seo",
+      image: "/case-studies/fashion-boutique-interior.webp",
+      eyebrow: tFashion("eyebrow"),
+      title: tFashion("title"),
+      stat: locale === "de" ? "+60 %" : "+60%",
+      statLabel: t("seoStatClicks"),
+    },
+  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -194,6 +214,44 @@ export default async function CaseStudiesPage({
             })}
           </ul>
         )}
+      </section>
+
+      {/* SEO results: the two Search Console case studies, each on its own static route. */}
+      <section className="border-t border-black/10 px-page-6 sm:px-page-8 py-20 md:py-28">
+        <p className="section-eyebrow font-geist-mono uppercase tracking-[0.14em] text-eyebrow">{t("seoTitle")}</p>
+        <ul className="mt-10 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-16">
+          {seoStudies.map((study) => (
+            <li key={study.href}>
+              <Link href={study.href} className="group block">
+                <div className="relative aspect-video overflow-hidden rounded-xs bg-[#111312]">
+                  <Image
+                    src={study.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <p className="mt-7 font-geist text-xs uppercase tracking-[0.12em] text-black/55">{study.eyebrow}</p>
+                <h2 className="mt-3 max-w-[60ch] font-geist text-lg leading-snug sm:text-xl">{study.title}</h2>
+              </Link>
+              <div className="mt-6 flex items-end gap-4">
+                <p className="flex shrink-0 items-baseline gap-2">
+                  <span className="font-geist text-5xl leading-none tracking-[-0.04em] sm:text-6xl">{study.stat}</span>
+                  <span className="max-w-[18ch] font-geist text-sm leading-tight text-black/60">{study.statLabel}</span>
+                </p>
+                <span aria-hidden="true" className="mb-2 h-px flex-1 bg-black/15" />
+                <Link
+                  href={study.href}
+                  className="group/read mb-1 inline-flex shrink-0 items-center gap-1.5 font-geist text-base text-black/80 transition-colors hover:text-black"
+                >
+                  {t("readMore")}
+                  <ArrowRight className="size-4 transition-transform group-hover/read:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Client quotes */}

@@ -55,18 +55,29 @@ export function ThemeHighlights({
 }
 
 /** Every feature of the theme, in titled columns; premium sections carry a badge. */
-export function ThemeFeatureList({ title, premiumLabel, groups }: { title: string; premiumLabel: string; groups: ThemeFeatureGroup[] }) {
+export function ThemeFeatureList({
+  title,
+  premiumLabel,
+  groups,
+  label,
+}: {
+  title: string;
+  premiumLabel: string;
+  groups: ThemeFeatureGroup[];
+  /** Display text for a stored group or feature name; keys and the premium check stay on the stored name. */
+  label: (text: string) => string;
+}) {
   return (
     <section className="mx-auto max-w-[1440px] px-3 sm:px-5 pt-14 lg:px-16 lg:pt-24">
       <h2 className="section-title tracking-[-0.01em] text-titleInk">{title}</h2>
       <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
         {groups.map((group) => (
           <div key={group.name}>
-            <h3 className="font-geist text-lg font-semibold text-[#111] lg:text-xl">{group.name}</h3>
+            <h3 className="font-geist text-lg font-semibold text-[#111] lg:text-xl">{label(group.name)}</h3>
             <ul className="mt-3 space-y-2 font-geist text-base text-[#555] lg:text-lg">
               {group.items.map((item) => (
                 <li key={item} className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  {item}
+                  {label(item)}
                   {group.premium.includes(item) && (
                     <span className="rounded-xs border border-black/15 bg-[var(--theme-surface)] px-2 py-0.5 text-[11px] font-semibold uppercase leading-tight tracking-[0.08em] text-[var(--theme-dark)]">
                       {premiumLabel}

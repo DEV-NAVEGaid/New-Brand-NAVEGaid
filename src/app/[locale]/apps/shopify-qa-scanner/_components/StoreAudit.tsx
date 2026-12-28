@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { CalendarCheck, Check, History, Loader, Mail, RefreshCw, X } from "lucide-react";
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type FormEvent } from "react";
+import { ArrowUpRight, CalendarCheck, Check, History, Loader, Mail, RefreshCw, X } from "lucide-react";
 import { z } from "zod";
 import type { DetailedCheck } from "@/lib/audit/details";
 import { STORE_AUDIT_TOKEN_HEADER, type StoreAuditJobPublic } from "@/lib/store-audit/types";
@@ -37,6 +37,7 @@ function admissionMessage(data: ApiError, copy: AuditCopy, locale: AuditLocale):
   return copy.errors[data.code ?? "generic"] ?? copy.errors.generic;
 }
 
+const MONITORLY_URL = "https://apps.shopify.com/store-qa-tool?utm_source=navegaid&utm_medium=sqa_report";
 const STORAGE_KEY = "navegaid:store-audit:last";
 const POLL_MS = 2000;
 const SESSION_DAYS = 30;
@@ -78,17 +79,24 @@ function track(event: string, params: Record<string, string | boolean> = {}) {
   window.dataLayer.push({ event, ...params });
 }
 
+/** Campaign tags: GTM loads after hydration, so they must outlive the URL clean-up below or the visit counts as direct. */
+const CAMPAIGN_PARAM = /^(utm_[a-z]+|gclid|fbclid)$/;
+
 /**
  * The address bar shows only the audit ID (?audit=…): a stable report URL for analytics and a
  * bookmark that reopens on the device holding the token. The token itself never stays in the URL,
  * where browser history, screen shares and GTM's history listener would pick it up.
  */
 function showSessionUrl(session: Session | null) {
-  const { pathname } = window.location;
-  window.history.replaceState(null, "", session ? `${pathname}?audit=${encodeURIComponent(session.id)}` : pathname);
+  const { pathname, search } = window.location;
+  const params = new URLSearchParams([...new URLSearchParams(search)].filter(([key]) => CAMPAIGN_PARAM.test(key)));
+  if (session) params.set("audit", session.id);
+  const query = params.toString();
+  window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
 }
 
 type BookPlacement = "score" | "next_steps";
+type QuoteState = "idle" | "sending" | "sent" | "error";
 
 function aiState(job: StoreAuditJobPublic): AiState {
   switch (job.observationsStatus) {
@@ -171,6 +179,8 @@ export function StoreAudit({ locale, copy, landing }: { locale: AuditLocale; cop
   const [deliveredTo, setDeliveredTo] = useState("");
   const [unlockNudge, setUnlockNudge] = useState(false);
   const [aiError, setAiError] = useState("");
+  // Tied to the audit it was sent for, so a new or reopened audit starts with a fresh button.
+  const [quote, setQuote] = useState<{ id: string; state: QuoteState } | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   // Completion is counted once, for scans started on this page (not reopened links).
   const startedRef = useRef<string | null>(null);
@@ -258,11 +268,11 @@ export function StoreAudit({ locale, copy, landing }: { locale: AuditLocale; cop
     setSaved(readSession());
   }, [follow]);
 
-  const start = async (event: FormEvent) => {
-    event.preventDefault();
+  const start = async (event?: FormEvent, value = domain) => {
+    event?.preventDefault();
     if (submitting) return;
     // Validate in place rather than disabling the button: a disabled primary action explains nothing.
-    if (domain.trim().length < 3) {
+    if (value.trim().length < 3) {
       setFormError(copy.errors.invalid);
       inputRef.current?.focus();
       return;
@@ -273,7 +283,7 @@ export function StoreAudit({ locale, copy, landing }: { locale: AuditLocale; cop
       const response = await fetch("/api/store-audit/jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ domain, locale }),
+        body: JSON.stringify({ domain: value, locale }),
         signal: abortRef.current?.signal,
       });
       const data = (await response.json().catch(() => ({}))) as StoreAuditJobPublic & ApiError & { token?: string };
@@ -306,6 +316,20 @@ export function StoreAudit({ locale, copy, landing }: { locale: AuditLocale; cop
       setSubmitting(false);
     }
   };
+
+  // The scanner form in a blog post lands here with ?store=…: run that audit straight away.
+  // An ?audit= link wins. Kept in a ref so a StrictMode re-run still finds it after the URL is cleaned.
+  const storeRef = useRef<string | null>(null);
+  const startFromLink = useEffectEvent((store: string) => {
+    setDomain(store);
+    void start(undefined, store);
+  });
+  useEffect(() => {
+    storeRef.current ??= new URLSearchParams(window.location.search).get("store");
+    if (!storeRef.current || linkRef.current) return;
+    showSessionUrl(null);
+    startFromLink(storeRef.current);
+  }, []);
 
   const reset = () => {
     setView("idle");
@@ -401,8 +425,34 @@ export function StoreAudit({ locale, copy, landing }: { locale: AuditLocale; cop
     };
     // Domain and scan ID ride in the fragment: the booking page shows them, analytics never receives them.
     const bookHref = `/${locale}/booking?source=sqa-report#${new URLSearchParams({ store: report.host, scan: report.scanLabel })}`;
+    const quoteState = quote?.id === session.id ? quote.state : "idle";
+    // The unlock email is the address the quote goes to, so a locked report sends the visitor to the gate first.
+    const requestQuote = async (placement: BookPlacement) => {
+      track("sqa_quote_request", { placement, unlocked: report.unlocked });
+      if (!report.unlocked) {
+        focusUnlock();
+        return;
+      }
+      if (quoteState === "sending" || quoteState === "sent") return;
+      const { id, token } = session;
+      setQuote({ id, state: "sending" });
+      const response = await fetch(`/api/store-audit/jobs/${id}/quote`, {
+        method: "POST",
+        headers: { [STORE_AUDIT_TOKEN_HEADER]: token },
+      }).catch(() => null);
+      setQuote({ id, state: response?.ok ? "sent" : "error" });
+    };
     const book = (placement: BookPlacement) => (
-      <BookReview copy={copy} href={bookHref} inline={placement === "next_steps"} onClick={() => track("sqa_book_call_click", { placement })} />
+      <BookReview
+        copy={copy}
+        href={bookHref}
+        proofHref={`/${locale}/case-studies/diagnostic-tools-store-seo`}
+        inline={placement === "next_steps"}
+        onClick={() => track("sqa_book_call_click", { placement })}
+        quote={quoteState}
+        quoteEmail={deliveredTo}
+        onQuote={() => void requestQuote(placement)}
+      />
     );
     return (
       <main className={styles.reportPage}>
@@ -436,7 +486,16 @@ export function StoreAudit({ locale, copy, landing }: { locale: AuditLocale; cop
                     <p>{copy.monitorBody}</p>
                   </div>
                   <div className={styles.monitorActions}>
-                    <a href={`/${locale}/contact`} className={styles.monitorLink}>{copy.monitorCta}</a>
+                    <a
+                      href={MONITORLY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.monitorLink}
+                      onClick={() => track("sqa_monitorly_click", { unlocked: report.unlocked })}
+                    >
+                      {copy.monitorCta}
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
                     <button type="button" className={styles.monitorButton} onClick={reset}>{copy.another}</button>
                   </div>
                 </article>
@@ -495,19 +554,44 @@ function formatAge(seconds: number, locale: AuditLocale) {
   return new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: "long" }).format(value);
 }
 
-function BookReview({ copy, href, inline, onClick }: { copy: AuditCopy; href: string; inline: boolean; onClick: () => void }) {
+function BookReview({ copy, href, proofHref, inline, onClick, quote, quoteEmail, onQuote }: {
+  copy: AuditCopy;
+  href: string;
+  proofHref: string;
+  inline: boolean;
+  onClick: () => void;
+  quote: QuoteState;
+  /** Empty when the report was unlocked on an earlier visit. */
+  quoteEmail: string;
+  onQuote: () => void;
+}) {
   const Heading = inline ? "h3" : "h2";
   return (
     <div className={inline ? styles.bookInline : styles.book}>
       <div>
         <Heading>{copy.bookTitle}</Heading>
         <p>{copy.bookBody}</p>
+        <p className={styles.bookProof}><Link href={proofHref}>{copy.bookProof}</Link></p>
       </div>
-      {/* Client-side navigation: a full page load cut off sqa_book_call_click in GTM Preview (2026-10-30). */}
-      <Link href={href} className={styles.bookLink} onClick={onClick}>
-        <CalendarCheck aria-hidden="true" />
-        {copy.bookCta}
-      </Link>
+      <div className={styles.bookActions}>
+        {quote === "sent" ? (
+          <p className={styles.quoteSent} role="status">
+            <Check aria-hidden="true" />
+            {copy.quoteSent.replace("{email}", quoteEmail || copy.quoteYourEmail)}
+          </p>
+        ) : (
+          <button type="button" className={styles.bookLink} disabled={quote === "sending"} onClick={onQuote}>
+            {quote === "sending" ? <Loader className={styles.spin} aria-hidden="true" /> : <Mail aria-hidden="true" />}
+            {copy.quoteCta}
+          </button>
+        )}
+        {quote === "error" && <p className={styles.quoteError} role="alert">{copy.errors.generic}</p>}
+        {/* Client-side navigation: a full page load cut off sqa_book_call_click in GTM Preview (2026-10-30). */}
+        <Link href={href} className={styles.bookCall} onClick={onClick}>
+          <CalendarCheck aria-hidden="true" />
+          {copy.bookCta}
+        </Link>
+      </div>
     </div>
   );
 }

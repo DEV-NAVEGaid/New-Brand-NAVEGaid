@@ -1,0 +1,72 @@
+market,page,role,keyword,google_volume,semrush_volume,kd_semrush,kd_ahrefs,intent,who_ranks_page_1
+US,SEO packages,Primary,small business seo packages,390,1600,3,1,Informational,Small sites
+US,SEO packages,Primary,monthly seo packages,260,1600,4,4,Informational / Commercial,"Small sites, Upwork, Reddit"
+US,SEO packages,Primary,aeo services,390,1300,21,6,No label,Small and mid agencies
+US,SEO packages,Secondary,llm seo agency,140,590,16,no data,Informational,Mostly small agencies
+US,SEO packages,Secondary,woocommerce seo agency,90,720,6,0,Informational,"Mixed: three larger agencies on weak pages, rest small"
+US,SEO packages,Secondary,seo plans and pricing,70,590,13,20,Commercial,Small local agencies
+US,SEO packages,Secondary,seo retainer,70,1300,9,1,Informational / Commercial,Reddit and small blogs
+US,SEO packages,Secondary,geo for ecommerce,40,320,1,no data,Informational,Small blogs and tools
+US,SEO packages,Long-tail,seo packages for small business,grouped with small business seo packages,2400,4,8,Informational,Small local agencies
+US,SEO packages,Informational,shopify seo problems,10,110,1,0,Informational,Reddit and small blogs
+US,SEO packages,Navigational,navegaid seo packages,no data,no data,no score,no score,Brand,Brand
+US,Pricing,Primary,website cost calculator,260,720,22,10,Informational,Small calculator sites
+US,Pricing,Primary,website price calculator,260,390,22,10,Transactional,Small calculator sites
+US,Pricing,Primary,web design packages,110,1300,20,1,Informational,Small studios
+US,Pricing,Secondary,website design packages,140,1000,19,2,Informational,Small design studios
+US,Pricing,Secondary,web design calculator,90,260,7,4,Informational,Small calculator sites
+US,Pricing,Secondary,custom website cost,70,140,5,26,Informational,"Small sites, Reddit, Quora"
+US,Pricing,Secondary,affordable web design packages,70,210,14,0,Informational,Small studios
+US,Pricing,Secondary,web development packages,40,480,20,2,Informational,Very small sites
+US,Pricing,Long-tail,website packages for small business,90,390,14,6,Informational,Small studios
+US,Pricing,Informational,how much does it cost to hire a shopify expert,40,90,20,0,Informational,"One Shopify page, rest small agencies"
+US,Pricing,Navigational,navegaid pricing,no data,no data,no score,no score,Brand,Brand
+US,ProductSpin AI,Primary,spin photography,110,110,6,0,Commercial,Wikipedia and 360-viewer specialists
+US,ProductSpin AI,Primary,360 product view,90,140,13,12,Informational,360-viewer specialists
+US,ProductSpin AI,Primary,360 product video,40,260,3,1,Informational,360-viewer specialists
+US,ProductSpin AI,Secondary,360 product photography software,50,210,16,0,Informational / Commercial,360-viewer specialists
+US,ProductSpin AI,Secondary,360 degree product viewer,20,70,21,10,Informational,360-viewer specialists
+US,ProductSpin AI,Secondary,360 images for ecommerce,10,70,13,3,Informational,360-viewer specialists
+US,ProductSpin AI,Long-tail,360 spin product photography,20,210,24,23,Informational,360-viewer specialists
+US,ProductSpin AI,Informational,how to shoot 360 product photography,20,140,19,2,Informational,Guides by 360-viewer specialists
+US,ProductSpin AI,Navigational,productspin ai,no data,no data,no score,no score,Brand,Brand
+US,Home (extra),Primary,shopify development agency,390,1900,8,19,Informational,Small Shopify agencies
+US,Home (extra),Primary,hire shopify developers,320,1000,18,16,Commercial,"Small outsourcing sites, Reddit"
+US,Home (extra),Primary,shopify consulting,210,390,10,2,Informational / Commercial,Small agencies
+US,Home (extra),Secondary,shopify web development company,390,1000,24,15,Commercial,Small and mid agencies
+US,Home (extra),Secondary,shopify web designer,390,1000,22,2,Informational,Freelancers and small studios
+US,Home (extra),Secondary,shopify migration services,260,880,18,13,Informational,"Small and mid agencies, one Shopify help page"
+US,Home (extra),Secondary,custom ecommerce development,210,1300,21,4,Informational,Small and mid agencies
+US,Home (extra),Secondary,shopify plus developers,90,720,21,10,Informational,Small agencies
+US,Home (extra),Long-tail,shopify plus development agency,170,1000,17,1,Informational,Small and mid agencies
+US,Home (extra),Informational,shopify store audit,50,110,4,0,Informational,Small agencies and free audit tools
+US,Home (extra),Navigational,navegaid,10,0,no score,no score,Brand,Brand
+DE,SEO packages,Primary,geo optimierung,1000,1300,17,0,Informational,"Small agencies, Wikipedia"
+DE,SEO packages,Primary,seo betreuung,210,3600,16,0,Informational,Small agencies
+DE,SEO packages,Primary,seo pakete,170,720,21,1,Informational,Small agencies
+DE,SEO packages,Secondary,seo kosten,170,1900,21,5,Informational,Small agencies
+DE,SEO packages,Secondary,seo paket,170,390,8,not checked,Informational,Small agencies
+DE,SEO packages,Secondary,seo für onlineshops,170,1000,16,0,Informational,Mixed: publishers and mid agencies
+DE,SEO packages,Long-tail,seo für kleine unternehmen,140,1300,26,0,Informational,Small consultants
+DE,SEO packages,Informational,was kostet seo,90,720,19,3,Informational,Small and mid agencies
+DE,SEO packages,Navigational,navegaid seo pakete,no data,no data,no score,no score,Brand,Brand
+DE,Pricing,Primary,webdesign preise,140,720,3,2,Informational,Very small sites
+DE,Pricing,Primary,homepage erstellen lassen kosten,140,480,6,12,Informational,Small agencies
+DE,Pricing,Primary,webdesign kosten,110,590,19,not checked,Informational,Small agencies
+DE,Pricing,Secondary,onlineshop erstellen lassen kosten,50,260,10,not checked,Informational,Small sites
+DE,Pricing,Secondary,website kosten rechner,30,210,5,0,Informational,Small sites
+DE,Pricing,Secondary,webdesign pakete,30,170,7,0,Informational,Very small sites
+DE,Pricing,Long-tail,shopify shop erstellen lassen kosten,70,320,8,0,Informational,Small sites
+DE,Pricing,Informational,none found,,,,,,"""was kostet ein onlineshop"" is held by Wix, IONOS and Chip"
+DE,Pricing,Navigational,navegaid preise,no data,no data,no score,no score,Brand,Brand
+DE,ProductSpin AI,Primary,360 grad produktfotografie,140,140,15,0,Informational,Small specialists
+DE,ProductSpin AI,Secondary,ki produktbilder,50,170,10,not checked,Informational,"Mixed: AI tool makers (Adobe, Photoroom)"
+DE,Home (extra),Primary,onlineshop erstellen lassen,320,2400,15,0,Informational,"Small agencies, Kleinanzeigen"
+DE,Home (extra),Primary,onlineshop agentur,260,1300,17,0,Informational,Small and mid agencies
+DE,Home (extra),Primary,webshop erstellen lassen,90,1000,14,0,No label,Small agencies
+DE,Home (extra),Secondary,shopify shop erstellen lassen,170,880,14,0,Informational,Small sites
+DE,Home (extra),Secondary,shopify freelancer,170,210,25,not checked,Commercial,Mixed: marketplaces and individual freelancers
+DE,Home (extra),Secondary,shopify plus agentur,90,590,18,0,Informational,Established Shopify Plus agencies
+DE,Home (extra),Long-tail,onlineshop einrichten lassen,20,90,12,not checked,Informational,Not checked
+DE,Home (extra),Informational,none found,,,,,,No passing question keyword held by small sites
+DE,Home (extra),Navigational,navegaid,no data,no data,no score,no score,Brand,Brand

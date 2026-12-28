@@ -76,8 +76,8 @@ export const SEO_COMPARISON: ComparisonGroup[] = [
   {
     id: "geoAeo",
     rows: [
-      { id: "aiVisibility", essential: false, professional: false, enterprise: true },
-      { id: "aiReadability", essential: false, professional: false, enterprise: true },
+      { id: "aiVisibility", essential: false, professional: true, enterprise: true },
+      { id: "aiReadability", essential: false, professional: true, enterprise: true },
       { id: "featuredSnippet", essential: false, professional: false, enterprise: true },
       { id: "aiCitation", essential: false, professional: false, enterprise: true },
     ],
@@ -130,3 +130,7 @@ export const SEO_PLANS: SeoPlan[] = [
   { id: "professional", price: "€600", hours: "~40", featured: true },
   { id: "enterprise", price: "€900", hours: "~60+", featured: false },
 ];
+
+/** German puts the amount first with a non-breaking space: "350 €". */
+export const formatSeoPrice = (price: string, locale: string): string =>
+  locale === "de" ? `${price.replace("€", "")} €` : price;

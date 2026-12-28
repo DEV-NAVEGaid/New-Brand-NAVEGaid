@@ -8,7 +8,7 @@ import { validateServerEnv, getEnvErrorMessage } from "@/lib/utils/validateEnv";
 import { headers } from "next/headers";
 import crypto from "crypto";
 import { createLogger } from "@/lib/monitoring/logger";
-import { addBreadcrumb, startTransaction } from "@/lib/monitoring/sentry";
+import { addBreadcrumb } from "@/lib/monitoring/sentry";
 import {
   ValidationError,
   RateLimitError,
@@ -38,6 +38,7 @@ import {
   sanitizeMessage,
   sanitizeTextField,
 } from "@/lib/utils/sanitize";
+import { originField } from "@/lib/utils/leadOrigin";
 
 async function getClientIp(): Promise<string> {
   const headersList = await headers();
@@ -96,8 +97,9 @@ export async function submitSeoAudit(
   data: SeoAuditSubmission,
   honeypot?: string,
   recaptchaToken?: string,
+  /** leadOrigin() from the browser. */
+  origin?: unknown,
 ) {
-  const transaction = startTransaction("submitSeoAudit", "http.server");
   const timer = Date.now();
   const submissionId = crypto.randomBytes(16).toString("hex");
   const emailHash = hashEmail(data.email);
@@ -251,6 +253,7 @@ export async function submitSeoAudit(
         status: "queued" as const,
         source: "seo_audit" as const,
         submissionId,
+        ...originField(origin),
         ...(recaptchaVerified ? {} : { recaptcha: recaptchaToken ? ("failed" as const) : ("missing" as const) }),
       };
 
@@ -451,7 +454,6 @@ export async function submitSeoAudit(
     }
 
     const duration = Date.now() - timer;
-    if (transaction) transaction.finish();
 
     logger.success("SEO audit submission completed", {
       duration,
@@ -479,8 +481,6 @@ export async function submitSeoAudit(
       isRetryable: submissionError.isRetryable,
       duration,
     });
-
-    if (transaction) transaction.finish();
 
     return {
       success: false as const,

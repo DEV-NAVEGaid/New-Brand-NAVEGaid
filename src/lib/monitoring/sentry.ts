@@ -120,26 +120,3 @@ export function addBreadcrumb(
     timestamp: Date.now() / 1000,
   });
 }
-
-/**
- * Start a transaction for performance monitoring
- * Note: In Sentry v8+, transactions are deprecated in favor of startSpan
- * This function returns a compatible object for backwards compatibility
- */
-export function startTransaction(name: string, operation: string) {
-  if (!process.env.NEXT_PUBLIC_SENTRY_DSN) {
-    return null;
-  }
-
-  // Sentry v8+ uses startSpan instead of startTransaction
-  // Return a compatible object with finish() method
-  return {
-    finish: () => {
-      // In v8, spans are automatically finished when the callback completes
-      // This is a no-op for backwards compatibility
-    },
-    name,
-    op: operation,
-  };
-}
-

@@ -255,7 +255,8 @@ describe("runAudit on a fixture store", () => {
     expect(report.coverage.pagesSkipped.some((page) => page.reason.startsWith("HTML inspection failed"))).toBe(true);
     expect(report.coverage.pagesInspected).toBeGreaterThan(0);
     expect(report.score).toMatchObject({ value: expect.any(Number), eligible: false });
-  });
+    // Parsing 12k nested divs takes ~3.5s alone; next to the full parallel suite it overran the 5s default.
+  }, 20_000);
 });
 
 describe("policy and configured content rules", () => {

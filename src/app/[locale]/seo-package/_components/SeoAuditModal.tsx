@@ -13,10 +13,12 @@ import {
   type SeoAuditAnswers,
   type SeoAuditStep,
 } from "@/lib/data/seoAuditForm";
-import { seoAuditFormSchema, websiteUrlSchema } from "@/lib/schemas/seoAuditForm";
+// Loaded when the visitor continues, so zod stays out of the page (and of pages linking to it).
+const loadSchemas = () => import("@/lib/schemas/seoAuditForm");
 import { submitSeoAudit } from "@/lib/actions/submitSeoAudit";
 import { useRecaptcha } from "@/components/providers/RecaptchaProvider";
 import { useFormErrorText } from "@/lib/hooks/useFormErrorText";
+import { leadOrigin } from "@/lib/utils/leadOrigin";
 
 /**
  * Radix primitives are used directly rather than `@/components/ui/dialog`:
@@ -285,8 +287,9 @@ export function SeoAuditModal({ open, onOpenChange, plan }: SeoAuditModalProps) 
     [stepTransitionPhase],
   );
 
-  const goNext = () => {
+  const goNext = async () => {
     if (isFirst) {
+      const { websiteUrlSchema } = await loadSchemas();
       const parsed = websiteUrlSchema.safeParse(answers.websiteUrl);
       if (!parsed.success) {
         setFieldError(t("errors.websiteUrl"));
@@ -307,6 +310,7 @@ export function SeoAuditModal({ open, onOpenChange, plan }: SeoAuditModalProps) 
   const handleSubmit = async () => {
     if (status === "submitting") return;
 
+    const { seoAuditFormSchema } = await loadSchemas();
     const contact = seoAuditFormSchema
       .pick({ name: true, email: true })
       .safeParse({ name: answers.name, email: answers.email });
@@ -328,9 +332,13 @@ export function SeoAuditModal({ open, onOpenChange, plan }: SeoAuditModalProps) 
         { ...answers, plan },
         honeypotRef.current?.value,
         recaptchaToken ?? undefined,
+        leadOrigin(),
       );
 
       if (result.success) {
+        // The only lead path on /seo-package; GA4/Ads count it once a GTM tag listens for this event.
+        window.dataLayer = window.dataLayer ?? [];
+        window.dataLayer.push({ event: "seo_audit_submitted", plan });
         setStatus("done");
       } else {
         setStatus("idle");

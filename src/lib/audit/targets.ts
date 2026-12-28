@@ -113,18 +113,6 @@ export function validateTarget(input: string): TargetValidation {
   return { ok: true, url, origin: url.origin };
 }
 
-/**
- * Whether a discovered link stays inside the audited site. Redirect aliases are
- * not merged just because a page declares a canonical pointing elsewhere.
- */
-export function isSameSite(origin: string, link: string): boolean {
-  try {
-    return new URL(link, origin).origin === origin;
-  } catch {
-    return false;
-  }
-}
-
 /** Exclude known state-changing GET routes, including Shopify's .js variants. */
 export function isReadOnlyAuditUrl(url: string): boolean {
   try {

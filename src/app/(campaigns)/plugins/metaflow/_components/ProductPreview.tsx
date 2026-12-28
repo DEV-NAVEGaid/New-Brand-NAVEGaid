@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 
 export default function MetaflowProductPreview() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -51,25 +51,25 @@ export default function MetaflowProductPreview() {
         {/* Cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
           <PreviewCard
-            badge="Form Builder"
+            badge="Form builder"
             badgeColor="#0d9488"
-            title="Create powerful forms anywhere on your store"
+            title="Create forms anywhere on your store"
             description="Add fields, configure layouts, and embed forms on any product, cart, or custom page — no theme editing needed."
           >
             <FormBuilderIllustration />
           </PreviewCard>
 
           <PreviewCard
-            badge="Storefront Embed"
+            badge="Storefront embed"
             badgeColor="#6366f1"
             title="Embed forms directly on product & cart pages"
-            description="Forms appear natively inside your Shopify storefront — no popups, no redirects. Customers fill them in as part of their natural shopping flow."
+            description="Forms appear natively inside your Shopify storefront — no popups, no redirects. Customers fill them in as part of their normal shopping flow."
           >
             <ConditionalLogicIllustration />
           </PreviewCard>
 
           <PreviewCard
-            badge="Metafield Data"
+            badge="Metafield data"
             badgeColor="#f59e0b"
             title="Every response saved directly to Shopify"
             description="Form data is stored as structured metafields on orders or customers — ready for automations, exports, and integrations."

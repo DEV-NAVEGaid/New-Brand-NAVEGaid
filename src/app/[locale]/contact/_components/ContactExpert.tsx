@@ -26,9 +26,11 @@ export default function ContactExpert() {
               {tExpert("title")}
             </h2>
           </div>
-          <p className="section-desc font-geist text-gray-500 lg:col-span-5">
-            {tExpert("description")}
-          </p>
+          {tExpert("description") ? (
+            <p className="section-desc font-geist text-gray-500 lg:col-span-5">
+              {tExpert("description")}
+            </p>
+          ) : null}
         </div>
 
         <div className="grid gap-4 lg:grid-cols-12">
@@ -82,7 +84,7 @@ export default function ContactExpert() {
               </p>
 
               <Link
-                href="/booking?source=contact-cta"
+                href="/booking?source=contact-cta&type=cta"
                 className="group mt-8 flex h-14 items-center justify-between rounded-xs bg-white pl-5 pr-2 font-geist text-[15px] text-bgDark transition-colors hover:bg-white/90"
               >
                 {tExpert("cta")}

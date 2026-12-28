@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
 import AdBridgePolicyHero from "./_components/AdBridgePolicyHero";
 import AdBridgePolicyContent from "./_components/AdBridgePolicy";
@@ -25,7 +25,7 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/adbridge/privacy-policy`,

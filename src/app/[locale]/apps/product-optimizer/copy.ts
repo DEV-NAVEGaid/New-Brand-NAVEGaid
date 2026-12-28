@@ -135,21 +135,23 @@ export interface OptimizerCopy {
   importBackup: string;
   importSteps: string[];
   importDone: string;
+  /** Landing FAQ, also emitted as FAQPage JSON-LD. */
+  faq: { title: string; items: { question: string; answer: string }[] };
 }
 
 export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
   en: {
     eyebrow: "SHOPIFY PRODUCT OPTIMIZER",
-    title: "The Shopify Product Optimizer That Cleans Up Supplier Data",
+    title: "The Shopify Product Optimizer that cleans up supplier data",
     subtitle:
-      "Upload your Shopify product CSV and instantly see what's wrong (messy variant labels, missing SEO descriptions, junk options), with copy, SEO and prices cleaned automatically,",
+      "Upload your Shopify product CSV export and see exactly what's wrong across every product: messy variants, junk options, missing SEO. We'll clean your first 100 for free,",
     browserHighlight: "right in your browser.",
     subtitleLanding:
       "Upload your Shopify product CSV export and see exactly what's wrong across every product: messy variants, junk options, missing SEO. We'll clean your first {sample} for free.",
     browserHighlightLanding: "Right in your browser.",
     appStoreLead: "Prefer working inside Shopify? Our Product Optimizer is available in the Shopify App Store.",
     appStoreCta: "Install free on Shopify",
-    upload: "Upload Files",
+    upload: "Upload files",
     drop: "Drag and drop your files here, or",
     select: "click to select",
     support: "Supports Shopify product export .csv",
@@ -204,40 +206,40 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
       "Remove columns you don't need (image URLs, metafields, variant images) or export fewer products, then upload again.",
     overLimitTitle: "This catalog is over the free limit",
     overLimitBody:
-      "We're sorry, but the free tool processes up to **{max} products** per run. Your file has **{count}**.",
+      "The free tool processes up to **{max} products** per run. Your file has **{count}**.",
     overLimitFullMeta: "CSV · {count} products",
     overLimitFullTitle: "Catalog is too large (max {max})",
     overLimitFullBody: "Optimize the whole catalog? Our team can help.",
-    overLimitTalk: "Talk to us!",
+    overLimitTalk: "Talk to us",
     overLimitTryMeta: "CSV · first {max}",
     overLimitTryTitle: "Just want to try it?",
     overLimitTryBody: "Run the free tool on the first {max} products.",
     overLimitTry: "Optimize {max} →",
     divider: "WHAT IT FIXES",
-    featuresTitle: "Everything Your Products Need, Fixed Automatically in One Free Run",
+    featuresTitle: "Everything your products need, fixed automatically in one free run",
     featuresIntro:
       "Upload your catalog and see a side-by-side comparison of every rewritten title, description, and SEO field. We automatically optimize your first {sample} products for free and hand back a CSV that's ready to re-import.",
     features: [
       {
-        title: "See Every Change Side by Side",
+        title: "See every change side by side",
         description:
           "Each optimized product comes with a clear comparison of the original and the new version. You always know exactly what changed.",
         image: "compare",
       },
       {
-        title: "Turn Cluttered Supplier Text Into Copy That Ranks",
+        title: "Turn cluttered supplier text into copy that ranks",
         description:
           "Automatically rewrite messy vendor store listings, including titles, descriptions, and SEO fields, into clear copy that reads well for shoppers and search engines.",
         image: "seo",
       },
       {
-        title: "From Messy Export to Clean Catalog, Automatically",
+        title: "From messy export to clean catalog, automatically",
         description:
-          "Every variant price rounded to .99 psychology pricing, junk 'Ships From' options removed, and invalid product categories cleared, so your file imports cleanly.",
+          "Every variant price rounded to .99 (psychological pricing), junk 'Ships From' options removed, and invalid product categories cleared, so your file imports cleanly.",
         image: "flow",
       },
       {
-        title: "Duplicate Variants Removed, Messy Labels Flagged",
+        title: "Duplicate variants removed, messy labels flagged",
         description:
           "Duplicate variants that would make Shopify reject your import are removed automatically. Messy labels and cryptic option codes are flagged in your summary, so you know exactly which options to rename.",
         image: "variants",
@@ -312,24 +314,40 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
       "Check a few products in the preview, then click Import products.",
     ],
     importDone: "Downloaded. One step left:",
+    faq: {
+      title: "Product Optimizer FAQ",
+      items: [
+        {
+          question: "What does the Product Optimizer do?",
+          answer:
+            "It cleans up Shopify product exports: it rewrites supplier copy, fills in missing SEO titles, removes duplicate variants and flags messy option names.",
+        },
+        { question: "Is the tool free?", answer: "The first 100 products are optimized for free." },
+        { question: "Which file do I need?", answer: "The CSV product export from your Shopify admin." },
+        {
+          question: "Can I review the changes first?",
+          answer: "Yes. Every change is shown side by side with the original.",
+        },
+      ],
+    },
   },
   de: {
-    eyebrow: "SHOPIFY-PRODUKT-OPTIMIERER",
-    title: "Der Shopify-Produkt-Optimierer, der Lieferantendaten aufräumt",
+    eyebrow: "SHOPIFY PRODUCT OPTIMIZER",
+    title: "Der Shopify Product Optimizer, der Lieferantendaten aufräumt",
     subtitle:
-      "Lade deine Shopify-Produkt-CSV hoch und erkenne sofort, was nicht stimmt – unsaubere Variantenbezeichnungen, fehlende SEO-Beschreibungen, unnötige Optionen – Texte, SEO und Preise automatisch bereinigt,",
-    browserHighlight: "direkt in deinem Browser.",
+      "Laden Sie Ihren Shopify-Produkt-CSV-Export hoch und sehen Sie bei jedem Produkt genau, was nicht stimmt: unsaubere Varianten, unnötige Optionen, fehlendes SEO. Ihre ersten 100 bereinigen wir kostenlos –",
+    browserHighlight: "direkt in Ihrem Browser.",
     subtitleLanding:
-      "Lade deine Shopify-Produkt-CSV hoch und sieh genau, was bei jedem Produkt nicht stimmt: unsaubere Varianten, unnötige Optionen, fehlendes SEO. Deine ersten {sample} bereinigen wir kostenlos.",
-    browserHighlightLanding: "Direkt in deinem Browser.",
-    appStoreLead: "Lieber direkt in Shopify arbeiten? Unser Produkt-Optimierer ist im Shopify App Store erhältlich.",
+      "Laden Sie Ihre Shopify-Produkt-CSV hoch und sehen Sie genau, was bei jedem Produkt nicht stimmt: unsaubere Varianten, unnötige Optionen, fehlendes SEO. Ihre ersten {sample} bereinigen wir kostenlos.",
+    browserHighlightLanding: "Direkt in Ihrem Browser.",
+    appStoreLead: "Lieber direkt in Shopify arbeiten? Unser Product Optimizer ist im Shopify App Store erhältlich.",
     appStoreCta: "Kostenlos auf Shopify installieren",
     upload: "Datei hochladen",
-    drop: "Ziehe deine Dateien hierher oder",
-    select: "klicke zum Auswählen",
+    drop: "Ziehen Sie Ihre Dateien hierher oder",
+    select: "klicken Sie zum Auswählen",
     support: "Unterstützt Shopify-Produktexporte (.csv)",
     quotaFree: "Erste {sample} Produkte kostenlos",
-    quotaEmail: "Bis zu {cap} mit deiner E-Mail",
+    quotaEmail: "Bis zu {cap} mit Ihrer E-Mail-Adresse",
     quotaRuns: "Noch {left} von {total} kostenlosen Durchläufen heute",
     quotaRunsOut: "Heute keine kostenlosen Durchläufe mehr · neu in {time}",
     tierFree: "Kostenlos",
@@ -338,25 +356,25 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
     meterDone: "**{done}** von **{count}** Produkten optimiert",
     meterLeft: "noch {left}",
     meterClear: "Fertig",
-    allFree: "Dein ganzer Katalog wurde kostenlos optimiert. Keine E-Mail nötig – lade einfach deine CSV herunter.",
-    dailyLimitTitle: "Du hast heute alle 3 kostenlosen Durchläufe genutzt",
+    allFree: "Ihr ganzer Katalog wurde kostenlos optimiert. Keine E-Mail nötig – laden Sie einfach Ihre CSV herunter.",
+    dailyLimitTitle: "Sie haben heute alle 3 kostenlosen Durchläufe genutzt",
     dailyLimitReached:
-      "Das kostenlose Limit gilt pro Besucher, nicht pro Datei – eine andere CSV fügt keine Durchläufe hinzu. Es setzt sich jeden Tag um Mitternacht UTC zurück, und morgen startest du mit 3 neuen Durchläufen.",
-    dailyLimitHint: "Deine fertigen Durchläufe bleiben 24 Stunden herunterladbar.",
-    burstTitle: "Mach eine kurze Pause",
+      "Das kostenlose Limit gilt pro Besucher, nicht pro Datei – eine andere CSV fügt keine Durchläufe hinzu. Es setzt sich jeden Tag um Mitternacht UTC zurück, und morgen starten Sie mit 3 neuen Durchläufen.",
+    dailyLimitHint: "Ihre fertigen Durchläufe bleiben 24 Stunden herunterladbar.",
+    burstTitle: "Machen Sie eine kurze Pause",
     burstLimitReached:
-      "Du hast das kostenlose Tool zweimal in den letzten 15 Minuten genutzt. In ein paar Minuten ist es wieder da – deine Durchläufe sind nicht verbraucht.",
+      "Sie haben das kostenlose Tool zweimal in den letzten 15 Minuten genutzt. In ein paar Minuten ist es wieder da – Ihre Durchläufe sind nicht verbraucht.",
     burstLimitHint: "Diese Pause hält das kostenlose Tool für alle schnell und missbrauchsfrei.",
     gotIt: "Verstanden",
     unlockDailyLimitTitle: "Diese E-Mail hat das heutige Freischalt-Limit erreicht",
     unlockDailyLimit:
       "Freischaltungen sind auf 3 pro E-Mail und Tag begrenzt; der Zähler setzt sich um Mitternacht UTC zurück – genau wie die kostenlosen Durchläufe.",
     unlockDailyLimitHint:
-      "Du brauchst deinen ganzen Katalog noch heute? Kontaktiere unser Team – wir übernehmen den Durchlauf für dich.",
-    processing: "Dein Katalog wird bereinigt",
+      "Sie brauchen Ihren ganzen Katalog noch heute? Kontaktieren Sie unser Team – wir übernehmen den Durchlauf für Sie.",
+    processing: "Ihr Katalog wird bereinigt",
     processed: "Produkte geprüft",
     retry: "Erneut versuchen",
-    error: "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    error: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     phaseUploading: "CSV wird hochgeladen",
     phaseParsing: "Katalog wird gelesen",
     phaseOptimizing: "Produkte werden optimiert",
@@ -367,35 +385,35 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
     remaining: "Verbleibend",
     tryAnother: "Andere CSV hochladen",
     errorTitle: "Es ist ein Fehler aufgetreten",
-    errorHint: "Versuche eine andere Datei oder führe dieselbe erneut aus – abgebrochene Batches werden fortgesetzt.",
+    errorHint: "Versuchen Sie eine andere Datei oder führen Sie dieselbe erneut aus – abgebrochene Batches werden fortgesetzt.",
     invalidFileTitle: "Diese Datei können wir nicht optimieren",
-    invalidFile: "Wähle einen Shopify-Produktexport im .csv-Format.",
+    invalidFile: "Wählen Sie einen Shopify-Produktexport im .csv-Format.",
     emptyFile: "Diese Datei ist leer: Sie enthält keine Produkte, die wir optimieren können.",
-    invalidFileHint: "Öffne im Shopify-Admin Produkte › Exportieren und lade die CSV hoch, die du erhältst.",
+    invalidFileHint: "Öffnen Sie im Shopify-Admin Produkte › Exportieren und laden Sie die CSV hoch, die Sie erhalten.",
     fileTooLargeTitle: "Diese Datei ist zu groß",
     fileTooLarge: "Das kostenlose Tool akzeptiert CSV-Dateien bis {mb} MB, diese Datei hat {size} MB.",
     fileTooLargeHint:
-      "Entferne nicht benötigte Spalten (Bild-URLs, Metafelder, Variantenbilder) oder exportiere weniger Produkte und lade die Datei erneut hoch.",
+      "Entfernen Sie nicht benötigte Spalten (Bild-URLs, Metafelder, Variantenbilder) oder exportieren Sie weniger Produkte und laden Sie die Datei erneut hoch.",
     overLimitTitle: "Dieser Katalog überschreitet das kostenlose Limit",
     overLimitBody:
-      "Leider verarbeitet das kostenlose Tool bis zu **{max} Produkte** pro Durchlauf. Deine Datei hat **{count}**.",
+      "Das kostenlose Tool verarbeitet bis zu **{max} Produkte** pro Durchlauf. Ihre Datei hat **{count}**.",
     overLimitFullMeta: "CSV · {count} Produkte",
     overLimitFullTitle: "Katalog ist zu groß (max. {max})",
-    overLimitFullBody: "Den ganzen Katalog optimieren? Unser Team hilft dir.",
-    overLimitTalk: "Sprich mit uns!",
+    overLimitFullBody: "Den ganzen Katalog optimieren? Unser Team hilft Ihnen.",
+    overLimitTalk: "Sprechen Sie mit uns",
     overLimitTryMeta: "CSV · erste {max}",
-    overLimitTryTitle: "Willst du es nur testen?",
-    overLimitTryBody: "Starte das kostenlose Tool mit den ersten {max} Produkten.",
+    overLimitTryTitle: "Möchten Sie es nur testen?",
+    overLimitTryBody: "Starten Sie das kostenlose Tool mit den ersten {max} Produkten.",
     overLimitTry: "{max} optimieren →",
     divider: "DAS WIRD BEHOBEN",
-    featuresTitle: "Alles, was deine Produkte brauchen, automatisch in einem kostenlosen Durchlauf",
+    featuresTitle: "Alles, was Ihre Produkte brauchen – automatisch und kostenlos in einem Durchlauf",
     featuresIntro:
-      "Lade deinen Katalog hoch und sieh jeden neu geschriebenen Titel, jede Beschreibung und jedes SEO-Feld im direkten Vergleich. Deine ersten {sample} Produkte optimieren wir kostenlos und geben dir eine CSV zurück, die bereit für den Re-Import ist.",
+      "Laden Sie Ihren Katalog hoch und sehen Sie jeden neu geschriebenen Titel, jede Beschreibung und jedes SEO-Feld im direkten Vergleich. Ihre ersten {sample} Produkte optimieren wir kostenlos und geben Ihnen eine CSV zurück, die bereit für den Re-Import ist.",
     features: [
       {
         title: "Jede Änderung im direkten Vergleich",
         description:
-          "Zu jedem optimierten Produkt gibt es einen klaren Vergleich von Original und neuer Version. Du weißt immer genau, was sich geändert hat.",
+          "Zu jedem optimierten Produkt gibt es einen klaren Vergleich von Original und neuer Version. Sie wissen immer genau, was sich geändert hat.",
         image: "compare",
       },
       {
@@ -407,23 +425,23 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
       {
         title: "Vom chaotischen Export zum sauberen Katalog, automatisch",
         description:
-          "Jeder Variantenpreis wird psychologisch auf .99 gerundet, unnötige 'Ships From'-Optionen werden entfernt und ungültige Produktkategorien geleert – damit dein Import sauber durchläuft.",
+          "Jeder Variantenpreis wird psychologisch auf .99 gerundet, unnötige 'Ships From'-Optionen werden entfernt und ungültige Produktkategorien geleert – damit Ihr Import sauber durchläuft.",
         image: "flow",
       },
       {
         title: "Doppelte Varianten entfernt, unsaubere Bezeichnungen markiert",
         description:
-          "Doppelte Varianten, an denen dein Shopify-Import scheitern würde, werden automatisch entfernt. Unsaubere Bezeichnungen und kryptische Optionscodes markieren wir in deiner Zusammenfassung, damit du genau weißt, welche Optionen du umbenennen solltest.",
+          "Doppelte Varianten, an denen Ihr Shopify-Import scheitern würde, werden automatisch entfernt. Unsaubere Bezeichnungen und kryptische Optionscodes markieren wir in Ihrer Zusammenfassung, damit Sie genau wissen, welche Optionen Sie umbenennen sollten.",
         image: "variants",
       },
     ],
     sampleTextUnlock:
-      "Wir haben {sample} deiner {count} Produkte optimiert. Gib deine E-Mail ein, um die vollständig optimierte Liste zu erhalten.",
+      "Wir haben {sample} Ihrer {count} Produkte optimiert. Geben Sie Ihre E-Mail-Adresse ein, um die vollständig optimierte Liste zu erhalten.",
     sampleTextUnlockB:
-      "Wir haben {sample} deiner {count} Produkte optimiert. Gib deine E-Mail ein, um die ersten {max} optimiert zugeschickt zu bekommen.",
+      "Wir haben {sample} Ihrer {count} Produkte optimiert. Geben Sie Ihre E-Mail-Adresse ein, um die ersten {max} optimiert zugeschickt zu bekommen.",
     agencyText:
-      "Dein Katalog hat {count} Produkte. Das kostenlose Tool optimiert die ersten {max}. Für den kompletten Katalog sprich mit unserem Team.",
-    sentTo: "Deine vollständig optimierte Liste wurde an {email} gesendet.",
+      "Ihr Katalog hat {count} Produkte. Das kostenlose Tool optimiert die ersten {max}. Für den kompletten Katalog sprechen Sie mit unserem Team.",
+    sentTo: "Ihre vollständig optimierte Liste wurde an {email} gesendet.",
     unlockCta: "Restliche {remaining} per E-Mail erhalten →",
     talk: "Mit unserem Team sprechen →",
     foundLead: "Wir haben ",
@@ -454,37 +472,53 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
       gift_card_skipped: "Geschenkgutschein übersprungen",
       ai_failed: "KI-Überarbeitung fehlgeschlagen, Originaltext beibehalten",
     },
-    rowError: "Die Texte dieses Produkts konnten wir nicht überarbeiten, deshalb behält deine CSV den Originaltext.",
+    rowError: "Die Texte dieses Produkts konnten wir nicht überarbeiten, deshalb behält Ihre CSV den Originaltext.",
     download: "Bereinigte CSV herunterladen",
     downloadSample: "Stichprobe herunterladen ({count} Produkte)",
-    modalTitle: "Wohin sollen wir deine bereinigte CSV senden?",
+    modalTitle: "Wohin sollen wir Ihre bereinigte CSV senden?",
     modalIntroLead: "Kostenlos.",
-    modalIntroBody: "Eine E-Mail mit deiner Datei im Anhang,",
+    modalIntroBody: "Eine E-Mail mit Ihrer Datei im Anhang,",
     modalIntroTail: "das war's.",
-    modalUnlocks: "Schaltet außerdem deine restlichen {remaining} Produkte frei (bis zu {cap} insgesamt).",
+    modalUnlocks: "Schaltet außerdem Ihre restlichen {remaining} Produkte frei (bis zu {cap} insgesamt).",
     email: "Geschäftliche E-Mail",
-    emailPlaceholder: "du@deinshop.de",
+    emailPlaceholder: "name@ihrshop.de",
     required: "ERFORDERLICH",
     optional: "OPTIONAL",
-    deliveryConsent: "Sendet mir die bereinigte CSV dieses Durchlaufs.",
+    deliveryConsent: "Senden Sie mir die bereinigte CSV dieses Durchlaufs.",
     marketingConsent:
-      "Sendet mir gelegentlich Tipps zur Shopify-Katalogpflege. Kein Spam, jederzeit abbestellbar.",
+      "Senden Sie mir gelegentlich Tipps zur Shopify-Katalogpflege. Kein Spam, jederzeit abbestellbar.",
     send: "Meine bereinigte CSV senden",
-    privacy: "Wir löschen deine hochgeladene Datei nach diesem Durchlauf.",
+    privacy: "Wir löschen Ihre hochgeladene Datei nach diesem Durchlauf.",
     privacyLink: "Datenschutzerklärung",
     close: "Schließen",
-    resumeTitle: "Dein letzter Durchlauf ist noch da",
+    resumeTitle: "Ihr letzter Durchlauf ist noch da",
     resumeBody: "{file} · Ergebnisse bleiben 24 Stunden auf diesem Gerät verfügbar.",
     resumeOpen: "Ergebnisse öffnen",
     resumeForget: "Ausblenden",
     importTitle: "Nächster Schritt: bereinigte CSV in Shopify importieren",
-    importBackup: "Exportiere zuerst deine aktuellen Produkte (Produkte › Exportieren), damit du zurück kannst.",
+    importBackup: "Exportieren Sie zuerst Ihre aktuellen Produkte (Produkte › Exportieren), damit Sie zum alten Stand zurückkehren können.",
     importSteps: [
-      "Öffne im Shopify-Admin Produkte und klicke auf Importieren.",
-      "Wähle die bereinigte CSV aus, die du gerade heruntergeladen hast.",
-      "Aktiviere „Produkte mit übereinstimmenden Handles überschreiben“ und klicke auf Hochladen und Vorschau.",
-      "Prüfe einige Produkte in der Vorschau und klicke dann auf Produkte importieren.",
+      "Öffnen Sie im Shopify-Admin Produkte und klicken Sie auf Importieren.",
+      "Wählen Sie die bereinigte CSV aus, die Sie gerade heruntergeladen haben.",
+      "Aktivieren Sie „Produkte mit übereinstimmenden Handles überschreiben“ und klicken Sie auf Hochladen und Vorschau.",
+      "Prüfen Sie einige Produkte in der Vorschau und klicken Sie dann auf Produkte importieren.",
     ],
     importDone: "Heruntergeladen. Ein Schritt fehlt noch:",
+    faq: {
+      title: "Häufige Fragen zum Product Optimizer",
+      items: [
+        {
+          question: "Was macht der Product Optimizer?",
+          answer:
+            "Er bereinigt Shopify-Produktexporte: Er verbessert Lieferantentexte, ergänzt fehlende SEO-Titel, entfernt doppelte Varianten und markiert unsaubere Bezeichnungen.",
+        },
+        { question: "Ist das Tool kostenlos?", answer: "Die ersten 100 Produkte optimieren Sie kostenlos." },
+        { question: "Welche Datei brauche ich?", answer: "Den CSV-Produktexport aus Ihrem Shopify-Admin." },
+        {
+          question: "Kann ich die Änderungen vorher prüfen?",
+          answer: "Ja. Jede Änderung wird im direkten Vergleich zum Original angezeigt.",
+        },
+      ],
+    },
   },
 };

@@ -8,6 +8,9 @@ https://www.navegaid.com/en/contact
 https://www.navegaid.com/en/blog
 https://www.navegaid.com/en/pricing
 https://www.navegaid.com/en/seo-package
+https://www.navegaid.com/en/services/shopify-migration
+https://www.navegaid.com/en/services/hire-shopify-developers
+https://www.navegaid.com/en/services/ai-readiness-check
 https://www.navegaid.com/en/booking
 https://www.navegaid.com/en/privacy
 https://www.navegaid.com/en/terms
@@ -23,6 +26,9 @@ https://www.navegaid.com/de/contact
 https://www.navegaid.com/de/blog
 https://www.navegaid.com/de/pricing
 https://www.navegaid.com/de/seo-package
+https://www.navegaid.com/de/services/shopify-migration
+https://www.navegaid.com/de/services/hire-shopify-developers
+https://www.navegaid.com/de/services/ai-readiness-check
 https://www.navegaid.com/de/booking
 https://www.navegaid.com/de/privacy
 https://www.navegaid.com/de/terms

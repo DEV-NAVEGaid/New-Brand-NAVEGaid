@@ -43,9 +43,9 @@ export default function MetaflowHero() {
               className="enter-up text-4xl md:text-5xl xl:text-6xl mb-6 tracking-tight font-geist"
               style={{ fontWeight: 700, lineHeight: 1.1, ...enter(150) }}
             >
-              Build Custom{" "}<br />
-              Shopify Forms{" "}<br />
-              <span style={{ color: "#2dd4bf" }}>Without Coding</span>
+              Build custom{" "}<br />
+              Shopify forms{" "}<br />
+              <span style={{ color: "#2dd4bf" }}>without coding</span>
             </h1>
 
             {/* Subheadline */}
@@ -66,7 +66,7 @@ export default function MetaflowHero() {
                 className="px-8 py-4 bg-white text-bgDark rounded-xs hover:bg-gray-100 transition-colors shadow-lg w-full sm:w-auto text-center font-geist"
                 style={{ fontWeight: 600 }}
               >
-                Install Free on Shopify
+                Install free on Shopify
               </a>
               <a
                 href="https://dmf-demo.myshopify.com/"
@@ -75,7 +75,7 @@ export default function MetaflowHero() {
                 className="px-8 py-4 bg-transparent border-2 border-white text-white rounded-xs hover:bg-white/10 transition-colors w-full sm:w-auto text-center font-geist"
                 style={{ fontWeight: 600 }}
               >
-                View Live Demo
+                View live demo
               </a>
             </div>
 

@@ -30,6 +30,12 @@ export default function ProjectsGallery({ projects }: { projects: ProjectCase[] 
   const [filter, setFilter] = useState<Filter>("all");
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
+  // ?project=<slug> (the home page's "See how it's done") opens that project straight away.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("project");
+    if (slug && projects.some((p) => p.slug === slug)) setOpenSlug(slug);
+  }, [projects]);
+
   const counts = useMemo(() => {
     const c = new Map<ProjectCategory, number>();
     for (const p of projects) c.set(p.category, (c.get(p.category) ?? 0) + 1);

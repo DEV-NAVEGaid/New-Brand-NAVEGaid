@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 import { cn } from "@/lib/utils/cn";
 import { useAccordion } from "@/lib/hooks/useAccordion";
 import { useIsDesktop } from "@/lib/hooks/useIsDesktop";
@@ -57,7 +57,7 @@ function buildFrames(folder: string, prefix: string, count: number) {
 const demoCategories: DemoCategory[] = [
   {
     icon: Shirt,
-    title: "Fashion & Apparel",
+    title: "Fashion & apparel",
     description:
       "Let shoppers spin garments 360° to see fit and detail from every angle.",
     accent: "#10b981",
@@ -78,7 +78,7 @@ const demoCategories: DemoCategory[] = [
   },
   {
     icon: Sofa,
-    title: "Furniture & Home Goods",
+    title: "Furniture & home goods",
     description:
       "Show scale and craftsmanship with interactive spins instead of static photos.",
     accent: "#3b82f6",
@@ -99,7 +99,7 @@ const demoCategories: DemoCategory[] = [
   },
   {
     icon: Gamepad2,
-    title: "Toys & Gadgets",
+    title: "Toys & gadgets",
     description:
       "Showcase moving parts, textures, and playful details from every angle.",
     accent: "#6366f1",
@@ -120,7 +120,7 @@ const demoCategories: DemoCategory[] = [
   },
   {
     icon: Gem,
-    title: "Jewelry & Accessories",
+    title: "Jewelry & accessories",
     description:
       "Generate polished AI product shots without a professional photo studio.",
     accent: "#f97316",
@@ -274,7 +274,7 @@ export default function ProdspinDemo() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            See ProductSpin AI in Action
+            See ProductSpin AI in action
           </h2>
           <p
             className="section-desc text-gray-600 max-w-2xl mx-auto font-geist"
@@ -577,9 +577,8 @@ function Spin360Viewer({ frames, alt }: { frames: string[]; alt: string }) {
     <div
       ref={viewerRef}
       className={cn(
-        "prodspin-360 relative w-full h-full cursor-ew-resize select-none",
+        "relative w-full h-full cursor-ew-resize select-none",
       )}
-      data-frames={JSON.stringify(frames)}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- the viewer swaps src per frame through the ref */}
       <img

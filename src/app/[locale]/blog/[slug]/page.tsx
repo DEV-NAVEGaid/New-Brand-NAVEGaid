@@ -5,11 +5,13 @@ import { getPostsForLocale } from "@/lib/data/blog";
 import { extractFaq } from "@/lib/utils/extractHeadings";
 import BlogPostHero from "./_components/BlogPostHero";
 import BlogPostContent from "./_components/BlogPostContent";
+import BlogNextStep from "./_components/BlogNextStep";
 import RelatedPosts from "./_components/RelatedPosts";
 import ReadingProgressBar from "./_components/ReadingProgressBar";
 import ScrollToTop from "./_components/ScrollToTop";
 import CTA from "@/components/layout/CTA";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
+import { NEXT_STEP } from "@/lib/data/services";
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
   return getPostsForLocale(params.locale).map((post) => ({ slug: post.slug }));
@@ -50,7 +52,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt ?? post.publishedAt,
-      images: [post.coverImage ? { url: post.coverImage } : DEFAULT_OG_IMAGE],
+      images: [post.coverImage ? { url: post.coverImage, alt: t(`posts.${slug}.title`) } : ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/blog/${slug}`,
@@ -119,7 +121,7 @@ export default async function BlogPostPage({
         author: {
           "@type": "Person",
           name: post.author.name,
-          jobTitle: post.author.role,
+          jobTitle: locale === "de" ? (post.author.roleDe ?? post.author.role) : post.author.role,
           url: `https://www.navegaid.com/${locale}/about`,
           worksFor: { "@type": "Organization", name: "NAVEGaid" },
         },
@@ -179,6 +181,7 @@ export default async function BlogPostPage({
       />
       <BlogPostHero post={post} />
       <BlogPostContent post={post} />
+      {NEXT_STEP[slug] && <BlogNextStep {...NEXT_STEP[slug]} />}
       <RelatedPosts currentSlug={slug} />
       <CTA />
     </main>

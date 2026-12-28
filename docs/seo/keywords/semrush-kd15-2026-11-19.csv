@@ -1,0 +1,53 @@
+market,page,keyword,semrush_volume,kd,volume_2k_5k,kd_under_15,page1_top10,verdict,reason
+US,Home,shopify development partner,2900,13,yes,yes,shopify.com 1; shopifyacademy.com 2; help.shopify.com 3; blendcommerce.com 4; shopify.dev 5,fail,Shopify's own partner-program pages; people searching want to join the program not hire an agency
+US,SEO,shopify seo expert,2400,13,yes,yes,apps.shopify.com 1; coalitiontechnologies.com 2; reddit.com 3; outerboxdesign.com 4; upwork.com 5,fail,Shopify App Store at 1; large agencies; Upwork at 5
+US,SEO,seo services for ecommerce,2400,3,yes,yes,seobrand.com 1; outerboxdesign.com 2; reddit.com 3; thriveagency.com 4; coalitiontechnologies.com 6,fail,Large agencies hold page 1
+US,Home,web design firms,3600,14,yes,yes,clutch.co 1; themanifest.com 2; dd.nyc 3; awwwards.com 4; forbes.com 8,fail,Directories at 1 and 2
+DE,Home,shopify agentur,2400,10,yes,yes,shopify.com 1; sortlist.de 2; fischer-habel.com 3; shopify.com 4,fail,Shopify at 1 and 4; Sortlist at 2
+DE,Home,onlineshop erstellen lassen,2400,15,yes,no (15),small agencies; kleinanzeigen.de 1 (individual ads) (17 Nov check),on the line,Only keyword in the volume range with a small-site page 1; KD is exactly 15
+DE,none,webdesign münchen,2900,7,yes,yes,local studios,fail,Local search for one city
+US,Pricing,website design services,14800,9,no (over 5k),yes,godaddy.com 1; fiverr.com 2; designrush.com 3; dd.nyc 4; clutch.co 5,fail,Builders; Fiverr; directories
+US,Pricing,how much does a website cost,2900,20,yes,no,reddit.com 1; godaddy.com 2; squarespace.com 3; forbes.com 4; wix.com 6,fail,Website builders and Forbes; KD 20
+US,Pricing,affordable web design,3600,22,yes,no,not checked,fail,KD over 15
+US,Pricing,web design services for small business,2400,23,yes,no,not checked,fail,KD over 15
+US,Home,shopify development services,3600,27,yes,no,not checked,fail,KD over 15
+US,Home,ecommerce development services,2900,33,yes,no,not checked,fail,KD over 15
+US,Home,ecommerce web development,2400,35,yes,no,not checked,fail,KD over 15
+US,Home,shopify agency,2400,50,yes,no,not checked,fail,KD over 15
+US,Home,shopify development agency,1900,8,no,yes,small agencies; reddit.com (17 Nov check),pass,Kept; Home title already leads with it
+US,Home,custom shopify plus development,210,1,no,yes,bigfolio.co 1; mindarc.com 2; reddit.com 3; netguru.com 4; inficial.com 5,pass,New; no Shopify page or directory on page 1
+US,Home,shopify store audit,110,4,no,yes,small agencies and free audit tools (12 Nov check),pass,Kept as the informational keyword (QA Scanner)
+US,Home,shopify theme development company,480,11,no,yes,shopifythemedeveloper.com 1; vtlabs.org 2; wecanflyagency.com 3; shopify.com 4; clutch.co 7,fail,shopify.com at 4
+US,Home,shopify plus web development company,320,14,no,yes,netalico.com 1; 20northmarketing.com 2; folio3.com 3; ebiztrait.com 4; shopify.com 5,fail,shopify.com at 5
+US,Home,shopify store management services,140,8,no,yes,commercerev.com 1; ecomheroes.dev 2; shopify.com 3; identixweb.com 4; fiverr.com 5,fail,shopify.com at 3
+US,Home,shopify marketing agency,590,13,no,yes,um.marketing 1; reddit.com 2; shopify.com 3; optimum7.com 4; shopify.com 5,fail,shopify.com at 3 and 5
+US,Pricing,website packages for small business,390,14,no,yes,small studios (17 Nov check),pass,Kept
+US,Pricing,web design calculator,260,7,no,yes,small calculator sites (17 Nov check),pass,Kept
+US,Pricing,website design estimate,170,14,no,yes,liftedlogic.com 1; bunnypants.co.za 2; quora.com 3; simpalm.com 4; designrush.com 7,pass,New; small calculator and agency pages
+US,Pricing,web design packages pricing,170,13,no,yes,norakramerdesigns.com 1; tillerdigital.com 2; webfx.com 3; newmedia.com 4; webfx.com 9,pass,New; WebFX at 3 is the only large agency
+US,Pricing,custom website cost,140,5,no,yes,small sites; reddit.com; quora.com (12 Nov check),pass,Kept
+US,Pricing,website building cost calculator,110,1,no,yes,oagency.nl 1; onepagepro.ca 2; armia.com 3; facebook.com 4,pass,New; small calculator pages
+US,Pricing,web design quote,170,11,no,yes,reddit.com 1; pinterest.com 2; betterproposals.io 3; dribbble.com 4,fail,People want quote templates or design quotes; not a price
+US,Pricing,website cost calculator,720,22,no,no,small calculator sites (17 Nov check),dropped,KD 22; still in the EN Pricing title
+US,Pricing,website price calculator,390,22,no,no,small calculator sites (17 Nov check),dropped,KD 22
+US,Pricing,website development cost calculator,70,18,no,no,(17 Nov check),dropped,KD 18
+US,Pricing,web development packages,480,20,no,no,(12 Nov check),dropped,KD 20
+US,Home,hire shopify developers,1000,18,no,no,(17 Nov check),dropped,KD 18
+US,Home,shopify plus development agency,1000,17,no,no,(17 Nov check),dropped,KD 17
+US,Home,shopify web designer,1000,22,no,no,(17 Nov check),dropped,KD 22
+US,Home,shopify development cost,110,18,no,no,(17 Nov check),dropped,KD 18
+DE,Home,webshop erstellen lassen,1000,14,no,yes,small sites (12 Nov check),pass,Kept
+DE,Home,online shop erstellen lassen,880,8,no,yes,leadingsystems.de 1; homepage-nach-preis.de 2; unicorn-factory.net 3; kleinanzeigen.de 4; strato.de 7,pass,New
+DE,Home,shopify shop erstellen lassen,880,14,no,yes,small sites (12 Nov check),pass,Kept
+DE,Home,shop erstellen lassen,480,8,no,yes,unicorn-factory.net 1; flyeralarm.digital 2; leadingsystems.de 3; shopify-shop-erstellen-lassen.de 4; omr.com 10,pass,New
+DE,Home,webshop agentur,1000,12,no,yes,ebakery.de 1; cosmoshop.de 2; omr.com 3; one-dot.de 4,fail,OMR Reviews at 3
+DE,Home,onlineshop agentur,1300,17,no,no,small agencies (17 Nov check),dropped,KD 17
+DE,Pricing,webdesign preise,720,3,no,yes,very small studios (17 Nov check),pass,Kept; DE Pricing title uses it
+DE,Pricing,homepage erstellen lassen kosten,480,6,no,yes,small agencies (17 Nov check),pass,Kept; DE Pricing description uses it
+DE,Pricing,was kostet eine webseite,320,2,no,yes,max-dreyer.com 1; marketing-planet.de 2; good.gmbh 3; reddit.com 4; wishweb.de 5,pass,New
+DE,Pricing,was kostet eine website erstellen lassen,320,8,no,yes,small sites and blogs (17 Nov check),pass,Kept
+DE,Pricing,shopify shop erstellen lassen kosten,320,8,no,yes,small sites (12 Nov check),pass,Kept
+DE,Pricing,onlineshop erstellen lassen kosten,260,10,no,yes,small sites (12 Nov check),pass,Kept
+DE,Pricing,website kosten rechner,210,5,no,yes,small sites (12 Nov check),pass,Kept
+DE,Pricing,webdesign pakete,170,7,no,yes,very small sites (12 Nov check),pass,Kept
+DE,Pricing,webdesign kosten,590,19,no,no,small agencies (12 Nov check),dropped,KD 19

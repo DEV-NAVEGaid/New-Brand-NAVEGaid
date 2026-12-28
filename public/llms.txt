@@ -1,0 +1,50 @@
+# NAVEGaid
+
+> NAVEGaid (NAVEGAID LTD, Nicosia, Cyprus, founded 2023) is a Shopify Partner and AI automation agency for growing brands. With 300+ projects delivered, we build and migrate Shopify stores, grow them with SEO and AI search, and run the busywork with AI Ops — plus WordPress, Wix and custom-code websites. We work in English and German.
+
+## Key facts
+- AI Ops: AI automation for your store, built and run by us every month (customer support, product data and routine operations).
+- SEO packages: Essential €350, Professional €600 and Enterprise €900 a month, excluding VAT. Essential and Professional run for 3 months, Enterprise for 6.
+- Website builds: a Shopify store starts at $250, a WordPress or WooCommerce site at $200 and a Wix site at $200. Custom code is quoted per project.
+- Shopify QA Scanner: a free, read-only audit of up to 40 public pages of a store. Nothing to install and no admin access.
+- Product Optimizer: cleans up Shopify product CSV exports. The first 100 products are free.
+
+## Services
+- [AI Ops consultation](https://www.navegaid.com/en/booking?source=llms&type=ai-ops): monthly AI care for a store: product data kept clean, regular checks of how AI shows the store, and problems watched for
+- [Pricing / price calculator](https://www.navegaid.com/en/pricing): fixed project prices per platform
+- [SEO packages](https://www.navegaid.com/en/seo-package): Essential, Professional, Enterprise
+- [Shopify migration](https://www.navegaid.com/en/services/shopify-migration): products, pages, images and SEO data moved from WooCommerce, Wix or another platform, with a 301 redirect for every old address
+- [Hire Shopify developers](https://www.navegaid.com/en/services/hire-shopify-developers): fixed prices for new stores, theme changes, speed, apps and custom code
+- [AI readiness check](https://www.navegaid.com/en/services/ai-readiness-check): free report on whether ChatGPT, Gemini, Perplexity and Google's AI can read and recommend a store
+- [Shopify themes](https://www.navegaid.com/en/our-shopify-themes): waiting list for our first Shopify 2.0 theme
+- [Free tools & apps](https://www.navegaid.com/en/apps): Shopify QA Scanner, Product Optimizer, Monitorly, ProductSpin AI
+- [Shopify QA Scanner](https://www.navegaid.com/en/apps/shopify-qa-scanner): free store audit for broken links, 404s, speed and SEO
+
+## Case studies
+- [Automotive diagnostic tools store](https://www.navegaid.com/en/case-studies/diagnostic-tools-store-seo): 653 organic clicks in the 38 days after the SEO work, against 194 in the 38 days before (3.4×)
+- [Fashion boutique](https://www.navegaid.com/en/case-studies/fashion-boutique-seo): 60% more organic clicks in 105 days (3,945 to 6,314)
+
+## Guides
+- [Shopify website cost in the USA (2026)](https://www.navegaid.com/en/blog/shopify-website-cost-usa-2026)
+- [SEO retainer: what it includes and what it costs](https://www.navegaid.com/en/blog/seo-retainer-what-it-includes-and-costs)
+- [WooCommerce to Shopify migration without losing SEO](https://www.navegaid.com/en/blog/woocommerce-to-shopify-migration-seo)
+- [Generative Engine Optimization (GEO) for ecommerce](https://www.navegaid.com/en/blog/generative-engine-optimization-geo-ecommerce-ai-search)
+- [Shopify broken links](https://www.navegaid.com/en/blog/shopify-broken-links), [Shopify 404 errors](https://www.navegaid.com/en/blog/shopify-404-errors), [Why is my Shopify store slow?](https://www.navegaid.com/en/blog/why-is-my-shopify-store-slow)
+
+## German pages (Deutsch)
+- [Startseite](https://www.navegaid.com/de)
+- [AI Ops Beratung](https://www.navegaid.com/de/booking?source=llms&type=ai-ops)
+- [Preise](https://www.navegaid.com/de/pricing)
+- [SEO-Pakete](https://www.navegaid.com/de/seo-package)
+- [Shopify-Migration](https://www.navegaid.com/de/services/shopify-migration)
+- [Shopify-Entwickler beauftragen](https://www.navegaid.com/de/services/hire-shopify-developers)
+- [KI-Check für Onlineshops](https://www.navegaid.com/de/services/ai-readiness-check)
+- [Kostenloser Shopify-Audit](https://www.navegaid.com/de/apps/shopify-qa-scanner)
+- [Über uns](https://www.navegaid.com/de/about)
+- [Kontakt](https://www.navegaid.com/de/contact)
+
+## Company
+- [About](https://www.navegaid.com/en/about)
+- [Testimonials](https://www.navegaid.com/en/testimonials)
+- [Blog](https://www.navegaid.com/en/blog)
+- Contact: hello@navegaid.com

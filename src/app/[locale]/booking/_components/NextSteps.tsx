@@ -9,19 +9,33 @@ import { useTranslations } from "next-intl";
 import DitherGlyph from "@/components/ui/DitherGlyph";
 import { CornerTicks, Label } from "./grafit";
 
-export default function NextSteps({ fromScanner = false }: { fromScanner?: boolean }) {
+export default function NextSteps({
+  fromScanner = false,
+  bookingType = "",
+}: {
+  fromScanner?: boolean;
+  bookingType?: string;
+}) {
   const t = useTranslations("BookingPage.nextSteps");
+  const tV = useTranslations("BookingPage.variants");
+  const variant = !fromScanner && (bookingType === "ai-ops" ? "aiOps" : bookingType === "migration" ? "migration" : null);
   // A QA scanner visitor already runs Shopify, so step 2 is their report, not a platform choice.
   const step2 = fromScanner ? "sqaStep2" : "step2";
   const sectionRef = useRef<HTMLElement>(null);
   const [hot, setHot] = useState<number | null>(null);
   const { ref: sectionInViewRef, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
-  const steps = [
-    { id: 1, icon: Calendar, title: t("step1.title"), description: t("step1.description") },
-    { id: 2, icon: Target, title: t(`${step2}.title`), description: t(`${step2}.description`) },
-    { id: 3, icon: FileText, title: t("step3.title"), description: t("step3.description") },
-  ];
+  const steps = variant
+    ? [
+        { id: 1, icon: Calendar, title: tV(`${variant}.step1.title`), description: tV(`${variant}.step1.description`) },
+        { id: 2, icon: Target, title: tV(`${variant}.step2.title`), description: tV(`${variant}.step2.description`) },
+        { id: 3, icon: FileText, title: tV(`${variant}.step3.title`), description: tV(`${variant}.step3.description`) },
+      ]
+    : [
+        { id: 1, icon: Calendar, title: t("step1.title"), description: t("step1.description") },
+        { id: 2, icon: Target, title: t(`${step2}.title`), description: t(`${step2}.description`) },
+        { id: 3, icon: FileText, title: t("step3.title"), description: t("step3.description") },
+      ];
 
   useGSAP(
     () => {
@@ -95,7 +109,7 @@ export default function NextSteps({ fromScanner = false }: { fromScanner?: boole
               <Label index="03" className="text-steel">{t("infoBox.title")}</Label>
             </h3>
             <p className="mt-4 max-w-3xl font-outfit text-[22px] font-normal leading-snug tracking-[-0.02em] sm:text-[28px]">
-              {t("infoBox.description")}
+              {variant ? tV(`${variant}.comePrepared`) : t("infoBox.description")}
             </p>
           </div>
         </div>

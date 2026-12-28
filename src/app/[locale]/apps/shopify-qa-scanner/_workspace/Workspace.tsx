@@ -48,7 +48,7 @@ import styles from "./workspace.module.css";
 type LifecycleFilter = "all" | "open" | "passed" | "new" | "recurring" | "unknown";
 
 /** What the focused-finding cards show: one check (workspace) or one finding (app detail page). */
-export interface FocusSubject {
+interface FocusSubject {
   readonly title: string;
   readonly summary: string;
   readonly severity: Severity;
@@ -70,7 +70,7 @@ const REASONS: Record<number, string> = {
 };
 
 /** "/products/alpine-shell" → "Alpine shell"; "/" → "Homepage". */
-export function locationLabel(url: string): string {
+function locationLabel(url: string): string {
   try {
     const { pathname } = new URL(url);
     const last = pathname.split("/").filter(Boolean).pop();
@@ -107,7 +107,7 @@ function uniqueLocations(findings: readonly WsFinding[]) {
 const earliest = (values: (string | null)[]) => values.filter((value): value is string => Boolean(value)).sort()[0] ?? null;
 const latest = (values: (string | null)[]) => values.filter((value): value is string => Boolean(value)).sort().pop() ?? null;
 
-export function subjectFromCheck(check: WsCheck): FocusSubject {
+function subjectFromCheck(check: WsCheck): FocusSubject {
   const open = check.findings.filter((finding) => !finding.dismissed && finding.lifecycle !== "resolved");
   const lead = open[0] ?? check.findings[0];
   return {
@@ -145,13 +145,12 @@ export function subjectFromFinding(finding: WsFinding, fix: FixTemplate | null):
 
 /* ------------------------------------------------------------------ */
 
-export interface WorkspaceProps {
+interface WorkspaceProps {
   readonly report: WsReport;
   readonly copy: WorkspaceCopy;
   readonly locale: AuditLocale;
   readonly remainingScans?: number | null;
   readonly onRunScan?: () => void;
-  readonly runScanDisabled?: boolean;
   readonly onCompare?: () => void;
   readonly onExport: () => void;
   readonly onViewHistory?: () => void;
@@ -165,7 +164,6 @@ export interface WorkspaceProps {
   readonly aiOverlay?: ReactNode;
   /** Closing action inside "Recommended next steps" (public audit: book a free call). */
   readonly nextStepsAction?: ReactNode;
-  readonly onOpenFinding?: (check: WsCheck) => void;
   readonly links?: { support: string; privacy: string; methodology: string };
   /** Check to open in the focused-finding panel on first render (deep links from the overview). */
   readonly initialFocus?: string | null;
@@ -184,7 +182,6 @@ export function Workspace(props: WorkspaceProps) {
   }, [props.initialFocus]);
 
   const focus = (check: WsCheck) => {
-    if (props.onOpenFinding) return props.onOpenFinding(check);
     setFocusId(check.checkId);
     setFocusOpen(true);
     // Wait for the panel to render the new subject before scrolling to it.
@@ -222,7 +219,7 @@ export function Workspace(props: WorkspaceProps) {
       )}
       {props.trendSlot ?? <TrendRow report={report} copy={copy} locale={locale} onViewHistory={props.onViewHistory} />}
       <FindingsExplorer
-        report={report} copy={copy} locale={locale} focusedId={props.onOpenFinding ? null : focusId} onFocus={focus}
+        report={report} copy={copy} locale={locale} focusedId={focusId} onFocus={focus}
         // Locked public reports hide evidence; onExport moves the visitor to the unlock form there.
         onUnlock={report.unlocked ? undefined : props.onExport}
         problemsFirst={props.problemsFirst}
@@ -259,7 +256,7 @@ export function Workspace(props: WorkspaceProps) {
   );
 }
 
-function StatusBar({ report, copy, locale, remainingScans, onRunScan, runScanDisabled }: WorkspaceProps) {
+function StatusBar({ report, copy, locale, remainingScans, onRunScan }: WorkspaceProps) {
   const duration = report.durationMs !== null ? `${formatDuration(report.durationMs)} · ` : "";
   const empty = report.pagesInspected === 0;
   // A finished scan whose required checks could not all run says so, matching the score card.
@@ -275,7 +272,7 @@ function StatusBar({ report, copy, locale, remainingScans, onRunScan, runScanDis
       <div className={styles.statusAside}>
         {typeof remainingScans === "number" && <span>{fill(copy.remaining, { count: remainingScans })}</span>}
         {onRunScan && (
-          <button type="button" className={styles.btnPrimary} onClick={onRunScan} disabled={runScanDisabled}>
+          <button type="button" className={styles.btnPrimary} onClick={onRunScan}>
             <ScanSearch aria-hidden="true" />
             {copy.runNewScan}
           </button>
@@ -767,7 +764,7 @@ export function EvidenceCard({ evidence, copy }: { evidence: FindingEvidence | n
   );
 }
 
-export function LifecycleCard({ subject, copy, locale }: { subject: FocusSubject; copy: WorkspaceCopy; locale: AuditLocale }) {
+function LifecycleCard({ subject, copy, locale }: { subject: FocusSubject; copy: WorkspaceCopy; locale: AuditLocale }) {
   return (
     <article className={styles.card}>
       <h3 className={styles.cardTitle}>{copy.lifecycleTitle}</h3>
