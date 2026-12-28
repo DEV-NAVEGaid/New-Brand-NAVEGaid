@@ -5,6 +5,7 @@ const state = vi.hoisted(() => ({
   budget: Infinity,
   ipAllowed: true,
   recaptchaPassed: true,
+  firestoreDown: false,
   sent: [] as string[],
   contacts: [] as string[],
   added: [] as Array<{ collection: string; data: Doc }>,
@@ -21,7 +22,6 @@ vi.mock("@/lib/utils/validateEnv", () => ({
 vi.mock("@/lib/monitoring/sentry", () => ({
   addBreadcrumb: () => {},
   captureError: () => {},
-  startTransaction: () => null,
 }));
 vi.mock("@/lib/utils/recaptcha", () => ({
   verifyRecaptcha: async () =>
@@ -54,8 +54,12 @@ vi.mock("@/lib/firebase/admin", () => ({
       const query = {
         where: () => query,
         limit: () => query,
-        get: async () => ({ empty: true, size: 0, docs: [] }),
+        get: async () => {
+          if (state.firestoreDown) throw new Error("8 RESOURCE_EXHAUSTED: Quota exceeded");
+          return { empty: true, size: 0, docs: [] };
+        },
         add: async (data: Doc) => {
+          if (state.firestoreDown) throw new Error("8 RESOURCE_EXHAUSTED: Quota exceeded");
           state.added.push({ collection, data });
           return ref(`${collection}-${state.added.length}`);
         },
@@ -78,6 +82,7 @@ describe("lead forms without a reCAPTCHA token", () => {
     state.budget = Infinity;
     state.ipAllowed = true;
     state.recaptchaPassed = true;
+    state.firestoreDown = false;
     state.sent = [];
     state.contacts = [];
     state.added = [];
@@ -143,5 +148,34 @@ describe("lead forms without a reCAPTCHA token", () => {
     expect(result).toMatchObject({ success: false, errorCode: "RATE_LIMIT_ERROR", retryAfter: 3600 });
     expect(result).not.toHaveProperty("errorDetail");
     expect(state.added).toEqual([]);
+  });
+
+  it("hero: delivers via Brevo and saves contact when Firestore is over quota", async () => {
+    state.firestoreDown = true;
+    const result = await submitRequest("lead@example.com", "", "token", "en");
+
+    expect(result).toMatchObject({ success: true, queued: false });
+    expect(state.sent).toEqual(["lead@example.com"]);
+    expect(state.contacts).toEqual(["lead@example.com"]);
+    expect(state.added).toEqual([]);
+  });
+
+  it("contact: delivers via Brevo when Firestore is over quota", async () => {
+    state.firestoreDown = true;
+    const result = await submitContactForm(contact, "", "token");
+
+    expect(result).toMatchObject({ success: true, queued: false });
+    expect(state.sent).toEqual(["dev@navegaid.com", "victim@example.com"]);
+    expect(state.contacts).toEqual(["victim@example.com"]);
+    expect(state.added).toEqual([]);
+  });
+
+  it("hero: returns an error when both Firestore and Brevo fail (never fakes success)", async () => {
+    state.firestoreDown = true;
+    state.budget = 0;
+    const result = await submitRequest("lead@example.com", "", "token", "en");
+
+    expect(result.success).toBe(false);
+    expect(state.sent).toEqual([]);
   });
 });

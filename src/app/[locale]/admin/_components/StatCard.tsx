@@ -9,12 +9,14 @@ interface StatCardProps {
   children?: ReactNode;
   /** Makes the whole card a button, e.g. to jump to the tab behind the number. */
   onClick?: () => void;
+  /** The card's filter is the one applied to the list below it. */
+  active?: boolean;
 }
 
 const CARD = "block min-w-0 rounded-xl border border-ops-line bg-white p-5 text-left";
 
 /** KPI tile: label and icon on top, the number, then supporting lines. */
-export function StatCard({ label, value, icon: Icon, children, onClick }: StatCardProps) {
+export function StatCard({ label, value, icon: Icon, children, onClick, active }: StatCardProps) {
   const body = (
     <>
       <div className="flex items-start justify-between gap-3 text-sm text-ops-muted">
@@ -33,7 +35,10 @@ export function StatCard({ label, value, icon: Icon, children, onClick }: StatCa
     <button
       type="button"
       onClick={onClick}
-      className={`${CARD} transition-colors hover:border-ops-ink/20 hover:bg-zinc-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ops-ink/25`}
+      aria-pressed={active}
+      className={`${CARD} transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ops-ink/25 ${
+        active ? "border-ops-ink ring-1 ring-ops-ink" : "hover:border-ops-ink/20 hover:bg-zinc-50"
+      }`}
     >
       {body}
     </button>

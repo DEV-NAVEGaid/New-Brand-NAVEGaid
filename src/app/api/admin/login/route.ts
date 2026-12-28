@@ -9,6 +9,7 @@ import {
   clearLoginAttempts,
   recordAudit,
   getClientIp,
+  getSigningKey,
   isTotpEnabled,
   matchTotp,
   consumeTotpStep,
@@ -49,6 +50,14 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    // Without the signing key no session cookie can be minted, whatever the credentials are.
+    if (!getSigningKey()) {
+      return NextResponse.json(
+        { error: "Admin access is not configured: ADMIN_SESSION_SECRET is missing." },
+        { status: 503 },
+      );
+    }
+
     const ip = getClientIp(request);
     const userAgent =
       request.headers.get("user-agent")?.slice(0, 300) || "unknown";

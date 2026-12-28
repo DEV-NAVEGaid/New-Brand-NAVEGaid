@@ -2,20 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Link2Off, ScanSearch, Search, Sparkles, TriangleAlert } from "lucide-react";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { enter } from "@/lib/utils/enter";
+import { appsBreadcrumb } from "./breadcrumb";
 import styles from "./apps.module.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const title = locale === "de" ? "Shopify-Tools & Apps" : "Shopify Tools & Apps";
+  const title = locale === "de" ? "Shopify-Tools & Apps" : "Shopify tools & apps";
   const description = locale === "de"
-    ? "Praktische Tools von NAVEGaid für Shopify-Produktdaten und die Qualität deines Shops."
-    : "Practical NAVEGaid tools for Shopify product data and storefront quality.";
+    ? "Kostenlose Tools von NAVEGaid für Shopify: Produktdaten aus CSV-Exporten bereinigen und Ihren Shop auf Fehler, SEO-Lücken und defekte Links prüfen."
+    : "Free NAVEGaid tools for Shopify: clean up product data from CSV exports and check your store for errors, SEO gaps and broken links.";
   return {
     title,
     description,
-    openGraph: { title, description, url: `/${locale}/apps`, images: [DEFAULT_OG_IMAGE] },
+    openGraph: { title, description, url: `/${locale}/apps`, images: [ogImage(locale)] },
     alternates: {
       canonical: `/${locale}/apps`,
       languages: { en: "/en/apps", de: "/de/apps", "x-default": "/en/apps" },
@@ -42,8 +43,8 @@ export default async function AppsPage({ params }: { params: Promise<{ locale: s
         ? "Vorher-nachher-Vergleich eines Shopify-Produktexports im Product Optimizer"
         : "Before and after comparison of a Shopify product export in the Product Optimizer",
       description: de
-        ? "Bereinige Shopify-Produktexporte, prüfe Textänderungen und lade die bearbeitete CSV herunter."
-        : "Clean up Shopify product exports, review copy changes, and download the updated CSV.",
+        ? "Bereinigt unübersichtliche Lieferanten-CSVs, ergänzt fehlende SEO-Titel und Meta-Beschreibungen und gibt eine importfertige Datei direkt im Browser aus."
+        : "Cleans messy supplier CSV exports, fills in missing SEO titles and meta descriptions, and hands back an import-ready file right in your browser.",
       action: de ? "Tool öffnen" : "Open tool",
     },
     {
@@ -55,20 +56,24 @@ export default async function AppsPage({ params }: { params: Promise<{ locale: s
         ? "Illustration des Shopify QA Scanners, der Links, SEO und technische Fehler prüft"
         : "Illustration of the Shopify QA Scanner checking links, SEO and technical errors",
       description: de
-        ? "Kostenlose Shop-Prüfung für defekte Links, SEO-Lücken und technische Fehler, mit klar getrennten KI-Hinweisen."
-        : "A free storefront audit for broken links, SEO gaps, and technical errors, with AI suggestions kept separate.",
+        ? "Prüft bis zu 40 öffentliche Seiten auf defekte Links, SEO-Lücken und Konsolenfehler – rein lesend, mit klar getrennten KI-Hinweisen."
+        : "Audits up to 40 public pages for broken links, SEO gaps and console errors — read-only, with AI suggestions kept strictly separate.",
       action: de ? "Scanner öffnen" : "Open scanner",
     },
   ];
 
   return (
     <main className={`screen-sections ${styles.page}`} lang={locale}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", ...appsBreadcrumb(locale) }) }}
+      />
       <section className={styles.hero}>
         <div className={styles.container}>
           <p className={`enter-up ${styles.eyebrow}`} style={enter(0)}>NAVEGaid / Apps</p>
-          <h1 className={`enter-up ${styles.title}`} style={enter(90)}>{de ? "Praktische Tools für deinen Shopify-Shop." : "Practical tools for your Shopify store."}</h1>
+          <h1 className={`enter-up ${styles.title}`} style={enter(90)}>{de ? "Kostenlose Shopify-Tools und App-Store-Apps aus unserem eigenen Engineering." : "Free Shopify tools and App Store apps, built by our engineers."}</h1>
           <p className={`enter-up ${styles.intro}`} style={enter(180)}>
-            {de ? "Zwei Shopify-Tools von NAVEGaid: Der Product Optimizer bereinigt Produkt-CSV-Exporte, der Shopify QA Scanner prüft deinen Shop kostenlos und rein lesend. Entdecke beide und sieh, was als Nächstes kommt." : "Two Shopify tools from NAVEGaid: the Product Optimizer cleans up product CSV exports, and the Shopify QA Scanner runs a free, read-only store audit. Explore both and see what is coming next."}
+            {de ? "Kostenlose Tools und Shopify-Apps von NAVEGaid. Produktdaten bereinigen, Ihren Shop prüfen und unsere Apps aus dem Shopify App Store installieren." : "Free tools and Shopify apps from NAVEGaid. Clean up product data, audit your store, and install our apps from the Shopify App Store."}
           </p>
         </div>
       </section>

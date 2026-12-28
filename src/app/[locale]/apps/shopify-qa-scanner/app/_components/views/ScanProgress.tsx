@@ -14,7 +14,7 @@ type RowState = "done" | "current" | "pending" | "skipped";
 
 const CRAWL_STAGES = new Set(["crawl", "probe", "render", "score", "history"]);
 const STAGE_TEXT: Record<string, string> = {
-  catalogue: "Reading catalogue and theme files",
+  catalogue: "Reading catalog and theme files",
   crawl: "Crawling storefront pages",
   probe: "Checking links and images",
   render: "Rendering key pages",
@@ -46,7 +46,7 @@ export function ScanProgress({ profile, scan, activity, onRunAnother }: {
   const remainingMs = known && scan.pagesInspected >= 5 ? (elapsed / scan.pagesInspected) * (scan.pageBudget - scan.pagesInspected) : null;
   const eta = remainingMs === null ? null : remainingMs < 60_000 ? "Less than a minute remaining" : `About ${Math.round(remainingMs / 60_000)} minute${Math.round(remainingMs / 60_000) === 1 ? "" : "s"} remaining`;
   const rows: { title: string; detail: string; state: RowState; icon: typeof Check; value: string }[] = [
-    { title: "Static analysis", detail: "Theme files, catalogue, metadata and template references", state: crawling ? "done" : scan.status === "queued" ? "pending" : "current", icon: ScanSearch, value: crawling ? "100%" : "" },
+    { title: "Static analysis", detail: "Theme files, catalog, metadata and template references", state: crawling ? "done" : scan.status === "queued" ? "pending" : "current", icon: ScanSearch, value: crawling ? "100%" : "" },
     { title: "Crawl storefront", detail: crawling ? STAGE_TEXT[stage] : "Following internal routes, assets and locale variants", state: crawling ? "current" : "pending", icon: Network, value: percent !== null ? `${percent}%` : "" },
     scan.tier === "visual"
       ? { title: "Visual analysis", detail: "Screenshots reviewed by AI; observations are kept separate", state: stage === "render" || stage === "score" || stage === "history" ? "current" : "pending", icon: Eye, value: "" }
@@ -126,7 +126,7 @@ export function ScanProgress({ profile, scan, activity, onRunAnother }: {
           <b><Sparkles aria-hidden="true" />Possible issues — review these</b>
           <span>
             {scan.tier === "visual"
-              ? "Visual Analysis observations will remain clearly labelled and will not affect deterministic counts."
+              ? "Visual Analysis observations will remain clearly labeled and will not affect deterministic counts."
               : "This Tier 1 scan reports verified findings only. Visual Analysis is a separate Tier 2 pass."}
           </span>
         </aside>

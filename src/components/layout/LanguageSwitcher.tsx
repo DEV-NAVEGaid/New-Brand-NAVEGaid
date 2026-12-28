@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "@/i18n/routing";
 import { useParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 
 type Locale = "en" | "de";
@@ -30,6 +31,7 @@ export default function LanguageSwitcher({
   const pathname = usePathname();
   const params = useParams();
   const [isPending, startTransition] = useTransition();
+  const tA = useTranslations("A11y");
   const currentLocale = (params.locale as Locale) || "en";
 
   const handleLocaleChange = (newLocale: Locale) => {
@@ -41,7 +43,7 @@ export default function LanguageSwitcher({
   };
 
   const getLanguageName = (code: Locale) => {
-    return code === "en" ? "English" : "German";
+    return code === "en" ? tA("english") : tA("german");
   };
 
   // Desktop + mobile header: a two-option pill switch (EN | DE) with a sliding thumb.
@@ -58,7 +60,7 @@ export default function LanguageSwitcher({
     return (
       <div
         role="radiogroup"
-        aria-label="Change Language"
+        aria-label={tA("changeLanguage")}
         className={`relative grid grid-cols-2 items-center rounded-xs border p-[2px] transition-colors duration-300 ${
           isDesktop ? "h-7 w-[68px]" : "h-[26px] w-[64px]"
         } ${isPending ? "opacity-60" : ""}`}
@@ -110,7 +112,7 @@ export default function LanguageSwitcher({
               ? "bg-blue-500 text-white border-blue-500 font-semibold"
               : "bg-white text-gray-900 border-gray-300 hover:border-gray-400"
           } ${isPending ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
-          aria-label={`Switch to ${getLanguageName(locale.code)}`}
+          aria-label={tA("switchTo", { language: getLanguageName(locale.code) })}
         >
           <span className="text-xl leading-none">{locale.flag}</span>
           <span>{getLanguageName(locale.code)}</span>

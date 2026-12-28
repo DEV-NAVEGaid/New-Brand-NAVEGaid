@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { AlertCircle, ArrowUpRight, Check, CheckCircle2, Coins, KeyRound, Loader2 } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CalendarDays, Check, CheckCircle2, Coins, Loader2 } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { enter } from "@/lib/utils/enter";
 import { chatwootStatus, LIVE_CHAT_EVENT, loadChatwoot } from "@/components/chatbot/chatwoot";
@@ -12,6 +12,9 @@ import { PLUGINS, REASONS, type PluginKey, type Reason } from "@/lib/schemas/plu
 type FeedbackError = Extract<PluginFeedbackResult, { ok: false }>["error"];
 type SendStatus = "idle" | "sending" | FeedbackError;
 type ChatStatus = "idle" | "opening" | "failed";
+
+// The team's Google Calendar booking page (tech@navegaid.com).
+const BOOK_CALL_URL = "https://calendar.app.google/WPSGwuJStfKpQqA38";
 
 const isError = (status: string): status is FeedbackError =>
   status === "invalid" || status === "rate_limited" || status === "unavailable";
@@ -29,10 +32,6 @@ export default function PluginFeedback({ plugin, merchant, sig, initialReason, o
   const locale = useLocale();
   const { name: pluginName, listingUrl } = PLUGINS[plugin];
   const store = merchant ?? t("yourStore");
-  // Without a known store, admin.shopify.com asks the merchant to pick one.
-  const adminUrl = merchant
-    ? `https://admin.shopify.com/store/${merchant.replace(".myshopify.com", "")}`
-    : "https://admin.shopify.com";
 
   const [reason, setReason] = useState<Reason | null>(initialReason);
   const [savedReason, setSavedReason] = useState<Reason | null>(null);
@@ -185,15 +184,15 @@ export default function PluginFeedback({ plugin, merchant, sig, initialReason, o
             <h2 id="token-offer-title" className="mt-5 font-outfit text-2xl sm:text-h4 font-light leading-tight">
               {t("offer.title")}
             </h2>
-            <p className="mt-3 font-geist text-[15px] text-white/75 leading-relaxed">{t("offer.body", { store })}</p>
+            <p className="mt-3 font-geist text-[15px] text-white/75 leading-relaxed">{t("offer.body", { store, plugin: pluginName })}</p>
             <a
-              href={adminUrl}
+              href={BOOK_CALL_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xs border-2 border-white bg-blue-500 py-3.5 font-geist text-white transition-all duration-200 hover:border-blue-500 hover:bg-white hover:text-blue-500"
             >
-              <KeyRound className="w-5 h-5" aria-hidden="true" />
-              {t("offer.access")}
+              <CalendarDays className="w-5 h-5" aria-hidden="true" />
+              {t("offer.bookCall")}
             </a>
             {chat === "failed" ? (
               <p className="mt-3 font-geist text-sm text-white/70" role="alert">

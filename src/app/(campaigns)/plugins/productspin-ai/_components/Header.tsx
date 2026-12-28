@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { href: "#preview", label: "Product" },
   { href: "#features", label: "Features" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#demo", label: "How it Works" },
+  { href: "#demo", label: "How it works" },
   {
     href: "https://doc.navegaid.com/productspin-ai-360",
     label: "Documentation",

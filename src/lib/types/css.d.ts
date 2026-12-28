@@ -3,5 +3,4 @@ declare module '*.css' {
   export default content;
 }
 
-declare module '@/styles/globals.css';
 declare module './globals.css';

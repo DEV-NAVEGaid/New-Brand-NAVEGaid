@@ -1,18 +1,27 @@
 name: Verify
+# Pull requests, plus pushes to main. Running on every push as well as on pull_request
+# verified each commit of an open PR twice on the shared contabo-build runner
+# (54 commits in a week, about 9 min each).
 on:
   push:
+    branches: [main]
   pull_request:
 permissions:
   contents: read
+# A newer push to the same branch or PR cancels the run it replaces
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
+      # No cache: npm: the self-hosted runner keeps ~/.npm between jobs, so saving it to
+      # GitHub's cache only cost time on every run
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
       - run: npm ci
       - run: npm run lint
       - run: npm test

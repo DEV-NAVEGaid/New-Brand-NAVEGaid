@@ -2,6 +2,25 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+// The root layout (and with it the i18n provider) is gone when this renders, so the copy lives here.
+const COPY = {
+  en: {
+    title: "Something went wrong",
+    description:
+      "The site hit an unexpected error. Our team has been notified and is looking into it. Try again, or go back to the homepage.",
+    home: "Go to homepage",
+    retry: "Try again",
+  },
+  de: {
+    title: "Etwas ist schiefgelaufen",
+    description:
+      "Auf der Website ist ein unerwarteter Fehler aufgetreten. Unser Team wurde benachrichtigt und kümmert sich darum. Versuchen Sie es erneut oder kehren Sie zur Startseite zurück.",
+    home: "Zur Startseite",
+    retry: "Erneut versuchen",
+  },
+} as const;
 
 export default function GlobalError({
   error,
@@ -10,13 +29,17 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const pathname = usePathname();
+  const locale = pathname?.startsWith("/de") ? "de" : "en";
+  const copy = COPY[locale];
+
   useEffect(() => {
     // Log error to console in development
     console.error("[Global Error Boundary]:", error);
   }, [error]);
 
   return (
-    <html>
+    <html lang={locale}>
       <body>
         <div className="min-h-screen flex items-center justify-center bg-linear-to-b from-bgDark via-[#0A1515] to-bgDark px-4">
           <div className="text-center max-w-md">
@@ -39,27 +62,26 @@ export default function GlobalError({
 
             {/* Heading */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-              Oops! Something went wrong
+              {copy.title}
             </h1>
 
             {/* Description */}
             <p className="text-textGray text-base md:text-lg mb-8 leading-relaxed md:leading-7">
-              We encountered a critical error. Don&apos;t worry, our team has
-              been notified and we&apos;re looking into it.
+              {copy.description}
             </p>
             {/* Action Buttons - Go Home (Primary), Try Again (Secondary) */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/"
+                href={`/${locale}`}
                 className="inline-flex items-center justify-center bg-white text-bgDark px-8 py-3 rounded-xs font-semibold hover:bg-bgDark hover:text-white transition-colors"
               >
-                Go Home
+                {copy.home}
               </Link>
               <button
                 onClick={() => reset()}
                 className="inline-flex items-center justify-center border-2 border-gray-600 text-white px-8 py-3 rounded-xs font-semibold hover:bg-gray-700 hover:border-gray-700 transition-colors"
               >
-                Try Again
+                {copy.retry}
               </button>
             </div>
 

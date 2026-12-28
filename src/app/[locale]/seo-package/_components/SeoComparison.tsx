@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Check, ChevronDown, Info, X } from "lucide-react";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useAccordion } from "@/lib/hooks/useAccordion";
 import {
   SEO_COMPARISON,
   SEO_PLANS,
   SEO_TIERS,
+  formatSeoPrice,
   type ComparisonCell,
   type ComparisonGroup,
   type SeoTier,
@@ -103,6 +104,7 @@ function MobileGroup({
 
 export function SeoComparison() {
   const t = useTranslations("SeoPackagePage.compare");
+  const locale = useLocale();
   const [tier, setTier] = useState<SeoTier>("professional");
   const sectionRef = useRef<HTMLElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -332,7 +334,7 @@ export function SeoComparison() {
                             plan.featured ? "text-[#E0E7FF]" : "text-[#374151]"
                           }`}
                         >
-                          {plan.price}
+                          {formatSeoPrice(plan.price, locale)}
                           {t("perMonthShort")}
                         </span>
                         <span

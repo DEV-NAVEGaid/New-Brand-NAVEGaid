@@ -7,6 +7,8 @@
  *
  * For every public/**\/*.webp wider than a rung it writes `name-<rung>w.webp`
  * next to the original and lists the widths in src/lib/image-variants.json.
+ * JPG/PNG files matching NON_WEBP also get a WebP copy at their own width,
+ * listed last, which the loader serves in place of the original.
  * Old variants are deleted first, so re-running after adding, replacing or
  * removing an image keeps everything in sync:
  *
@@ -27,6 +29,9 @@ const RUNGS = [384, 640, 828, 1200];
 const VARIANT = /-\d+w\.webp$/;
 // Not rendered through next/image: email images, and the ProductSpin 360 frames (plain <img>).
 const SKIP = /^\/(email-assets\/|prodspin-pictures\/.+\/)/;
+// JPG/PNG that next/image renders. Theme documents in Firestore store these paths,
+// so the files cannot be renamed to .webp. Widen the pattern if another folder needs it.
+const NON_WEBP = /^\/our-shopify-themes\/.+\.(jpe?g|png)$/;
 
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -40,12 +45,16 @@ const manifest = {};
 let written = 0;
 for (const file of files) {
   const src = "/" + relative(PUBLIC, file).split(sep).join("/");
-  if (!src.endsWith(".webp") || VARIANT.test(src) || SKIP.test(src)) continue;
+  const isWebp = src.endsWith(".webp");
+  if (!(isWebp || NON_WEBP.test(src)) || VARIANT.test(src) || SKIP.test(src)) continue;
+  if (!isWebp && files.includes(file.replace(/\.\w+$/, ".webp")))
+    throw new Error(`${src}: a .webp with the same name exists, their variants would overwrite each other`);
   const { width } = await sharp(file).metadata();
   const widths = RUNGS.filter((w) => w < width);
+  if (!isWebp) widths.push(width);
   if (!widths.length) continue;
   for (const w of widths) {
-    await sharp(file).resize({ width: w }).webp({ quality: 80, effort: 6 }).toFile(file.replace(/\.webp$/, `-${w}w.webp`));
+    await sharp(file).resize({ width: w }).webp({ quality: 80, effort: 6 }).toFile(file.replace(/\.\w+$/, `-${w}w.webp`));
     written++;
   }
   manifest[src] = widths;

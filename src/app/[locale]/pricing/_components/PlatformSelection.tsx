@@ -67,7 +67,7 @@ export const PlatformSelection = memo(function PlatformSelection({
             <p className="mt-4 text-sm" data-no-cascade>
               {t("notSure")}{" "}
               <Link
-                href="/booking?source=pricing-consult"
+                href="/booking?source=pricing-consult&type=cta"
                 className="text-[#171719] underline decoration-black/25 underline-offset-4 transition-colors hover:decoration-black"
               >
                 {t("consultLink")}

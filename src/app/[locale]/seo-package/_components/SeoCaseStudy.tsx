@@ -100,7 +100,7 @@ export function SeoCaseStudy() {
   return (
     <section
       data-no-cascade
-      className="bg-[#0D1F1F] py-20 text-[#FAFAFA] md:py-28"
+      className="bg-white py-20 text-[#171719] md:py-28"
       ref={(el) => {
         sectionRef.current = el;
         inViewRef(el);
@@ -110,18 +110,18 @@ export function SeoCaseStudy() {
         {/* Intro: title left, summary + facts right */}
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div data-case-reveal>
-            <p className="section-eyebrow font-geist-mono font-medium uppercase tracking-[1.2px] text-white/60">
+            <p className="section-eyebrow font-geist-mono font-medium uppercase tracking-[1.2px] text-eyebrow">
               {t("eyebrow")}
             </p>
-            <h2 className="section-title mt-3 max-w-[16ch] font-semibold tracking-[-1.2px] md:tracking-[-1.6px]">
+            <h2 className="section-title mt-3 max-w-[16ch] text-balance tracking-[-1.2px] text-titleInk md:tracking-[-2px]">
               {t("title")}
             </h2>
           </div>
 
           <div data-case-reveal className="flex flex-col items-start">
-            <p className="section-desc font-geist text-white/75">{t("intro")}</p>
+            <p className="section-desc font-geist text-black/60">{t("intro")}</p>
 
-            <dl className="mt-6 grid w-full grid-cols-1 overflow-hidden rounded-xs bg-white text-[#171719] sm:grid-cols-2">
+            <dl className="mt-6 grid w-full grid-cols-1 overflow-hidden rounded-xs border border-black/10 bg-white sm:grid-cols-2">
               {FACTS.map((id, i) => (
                 <div
                   key={id}
@@ -150,7 +150,7 @@ export function SeoCaseStudy() {
 
             <Link
               href="/case-studies"
-              className="group mt-6 inline-flex items-center gap-2 rounded-xs bg-white px-4 py-2.5 font-geist text-[15px] font-medium text-[#171719] transition-colors hover:bg-white/90"
+              className="group mt-6 inline-flex items-center gap-2 rounded-xs bg-[#171719] px-4 py-2.5 font-geist text-[15px] font-medium text-white transition-colors hover:bg-black"
             >
               {t("cta")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -161,35 +161,35 @@ export function SeoCaseStudy() {
         {/* Results panel */}
         <div
           data-case-reveal
-          className="mt-14 rounded-xs border border-white/10 bg-[#10211F] p-5 md:mt-16 md:p-8"
+          className="mt-14 rounded-xs border border-black/10 bg-white p-5 md:mt-16 md:p-8"
         >
           <div className="flex flex-col gap-2 font-geist text-[12px] uppercase tracking-[1px] md:flex-row md:items-center md:justify-between">
-            <p className="flex items-center gap-2 text-white/75">
-              <span className="size-2 rounded-full bg-[#34D399]" aria-hidden />
+            <p className="flex items-center gap-2 text-black/70">
+              <span className="size-2 rounded-full bg-emerald" aria-hidden />
               {t("source")}
             </p>
-            <p className="text-white/55">{t("periods")}</p>
+            <p className="text-black/55">{t("periods")}</p>
           </div>
 
           {/* Before/after stats */}
-          <div className="mt-6 grid grid-cols-2 overflow-hidden rounded-xs border border-white/10 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 overflow-hidden rounded-xs border border-black/10 lg:grid-cols-4">
             {STATS.map((stat, i) => (
               <div
                 key={stat.id}
-                className={`border-white/10 p-4 md:p-5 ${i % 2 === 1 ? "border-l" : ""} ${
+                className={`border-black/10 p-4 md:p-5 ${i % 2 === 1 ? "border-l" : ""} ${
                   i >= 2 ? "border-t lg:border-t-0" : ""
                 } ${i === 2 ? "lg:border-l" : ""}`}
               >
-                <p className="font-geist text-[12px] uppercase tracking-[1px] text-white/70">
+                <p className="font-geist text-[12px] uppercase tracking-[1px] text-black/60">
                   {t(`stats.${stat.id}.label`)}
                 </p>
-                <p className="mt-2 font-geist text-[36px] font-semibold leading-none tracking-[-1px] text-[#EBCB4B] md:text-[48px]">
+                <p className="mt-2 font-outfit text-[36px] font-normal leading-none tracking-[-1px] text-titleInk md:text-[48px]">
                   {formatStat(stat.now, stat.kind, locale)}
                 </p>
-                <p className="mt-2 font-geist text-[14px] text-white/60">
+                <p className="mt-2 font-geist text-[14px] text-black/55">
                   {t("was", { value: formatStat(stat.was, stat.kind, locale) })}
                 </p>
-                <span className="mt-2 inline-block rounded-xs border border-[#10B981]/70 px-1.5 py-0.5 font-geist text-[12px] text-[#34D399]">
+                <span className="mt-2 inline-block rounded-xs border border-emerald/50 px-1.5 py-0.5 font-geist text-[12px] text-[#047857]">
                   {t(`stats.${stat.id}.delta`)}
                 </span>
               </div>
@@ -197,7 +197,7 @@ export function SeoCaseStudy() {
           </div>
 
           {/* Weekly clicks chart */}
-          <p className="mt-10 font-geist text-[12px] uppercase tracking-[1px] text-white/70">
+          <p className="mt-10 font-geist text-[12px] uppercase tracking-[1px] text-black/60">
             {t("chartTitle")}
           </p>
 
@@ -208,7 +208,7 @@ export function SeoCaseStudy() {
                 {Y_TICKS.map((tick) => (
                   <span
                     key={tick}
-                    className="absolute right-0 -translate-y-1/2 font-geist text-[11px] text-white/50"
+                    className="absolute right-0 -translate-y-1/2 font-geist text-[11px] text-black/55"
                     style={{ top: `${100 - (tick / Y_MAX) * 100}%` }}
                   >
                     {tick}
@@ -217,22 +217,22 @@ export function SeoCaseStudy() {
               </div>
 
               <div className="min-w-0 flex-1">
-                <div className="relative h-[220px] border-b border-white/25 md:h-[240px]" aria-hidden>
+                <div className="relative h-[220px] border-b border-black/25 md:h-[240px]" aria-hidden>
                   {/* Gridlines */}
                   {Y_TICKS.slice(0, -1).map((tick) => (
                     <span
                       key={tick}
-                      className="absolute inset-x-0 h-px bg-white/10"
+                      className="absolute inset-x-0 h-px bg-black/10"
                       style={{ top: `${100 - (tick / Y_MAX) * 100}%` }}
                     />
                   ))}
 
                   {/* "Work starts" marker between the last before-week and the first after-week */}
                   <div
-                    className="absolute inset-y-0 z-10 border-l border-dashed border-[#EBCB4B]"
+                    className="absolute inset-y-0 z-10 border-l border-dashed border-accentBlue"
                     style={{ left: `${(FIRST_AFTER / WEEKS.length) * 100}%` }}
                   >
-                    <span className="absolute right-1.5 top-2 hidden whitespace-nowrap text-right font-geist text-[10px] font-medium leading-tight text-[#EBCB4B] sm:block md:text-[11px]">
+                    <span className="absolute right-1.5 top-2 hidden whitespace-nowrap text-right font-geist text-[10px] font-medium leading-tight text-blue-600 sm:block md:text-[11px]">
                       {t("workStartsDate")}
                       <br />
                       {t("workStarts")}
@@ -245,14 +245,14 @@ export function SeoCaseStudy() {
                       <div key={week.start} className="flex h-full flex-1 flex-col justify-end px-[3px] md:px-2 lg:px-3">
                         <span
                           className={`mb-1 text-center font-geist text-[9px] md:text-[11px] ${
-                            week.after ? "font-semibold text-white" : "text-white/60"
+                            week.after ? "font-semibold text-titleInk" : "text-black/55"
                           }`}
                         >
                           {week.clicks}
                         </span>
                         <div
                           data-case-bar
-                          className={`w-full rounded-t-[2px] ${week.after ? "bg-[#EBCB4B]" : "bg-[#4B5958]"}`}
+                          className={`w-full rounded-t-[2px] ${week.after ? "bg-accentBlue" : "bg-slate-300"}`}
                           style={{ height: `${(week.clicks / Y_MAX) * 100}%` }}
                         />
                       </div>
@@ -265,7 +265,7 @@ export function SeoCaseStudy() {
                   {WEEKS.map((week, i) => (
                     <span
                       key={week.start}
-                      className={`flex-1 text-center font-geist text-[9px] text-white/55 md:text-[11px] ${
+                      className={`flex-1 text-center font-geist text-[9px] text-black/55 md:text-[11px] ${
                         i % 2 === 1 ? "invisible sm:visible" : ""
                       }`}
                     >
@@ -276,13 +276,13 @@ export function SeoCaseStudy() {
               </div>
             </div>
 
-            <figcaption className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-geist text-[13px] text-white/65 md:text-[14px]">
+            <figcaption className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-geist text-[13px] text-black/60 md:text-[14px]">
               <span className="flex items-center gap-2">
-                <span className="size-2.5 rounded-[2px] bg-[#4B5958]" aria-hidden />
+                <span className="size-2.5 rounded-[2px] bg-slate-300" aria-hidden />
                 {t("legendBefore")}
               </span>
               <span className="flex items-center gap-2">
-                <span className="size-2.5 rounded-[2px] bg-[#EBCB4B]" aria-hidden />
+                <span className="size-2.5 rounded-[2px] bg-accentBlue" aria-hidden />
                 {t("legendAfter")}
               </span>
               <span>{t("legendNote")}</span>

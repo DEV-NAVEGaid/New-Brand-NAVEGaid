@@ -5,7 +5,7 @@ import Image from "next/image";
 import { HelpCircle, RefreshCw, Gift, ShieldCheck } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 
 interface Preset {
   label: string;
@@ -26,7 +26,7 @@ const PRESETS: Preset[] = [
     savePct: 0,
     bullet1: "Generate 1 full 360° spin",
     bullet2: "Or regenerate up to 10 individual frames",
-    tagline: "Perfect for trying ProdSpin AI on your bestseller",
+    tagline: "Perfect for trying ProductSpin AI on your bestseller",
   },
   {
     label: "Plus",
@@ -45,7 +45,7 @@ const PRESETS: Preset[] = [
     bullet1: "Generate up to 10 full 360° spins",
     bullet2: "Or regenerate up to 100 individual frames",
     tagline: "Built for growing stores rolling out 360° across categories",
-    badge: "Most Popular",
+    badge: "Most popular",
   },
   {
     label: "Max",
@@ -256,7 +256,7 @@ export default function ProdspinTokenPricing() {
               height={16}
               className="w-4 h-4 invert"
             />
-            Get Started on Shopify
+            Get started on Shopify
           </a>
         </div>
       </div>

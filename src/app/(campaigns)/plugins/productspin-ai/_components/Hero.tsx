@@ -66,9 +66,9 @@ export default function ProdspinHero() {
               className="enter-up text-3xl md:text-4xl xl:text-5xl mb-6 tracking-tight font-geist"
               style={{ fontWeight: 700, lineHeight: 1.1, ...enter(150) }}
             >
-              Sell Up to
-              <span style={{ color: "#2dd4bf" }}> 47% More</span> With AI Images
-              <br className="hidden sm:block" /> and 360° Spins
+              Sell up to
+              <span style={{ color: "#2dd4bf" }}> 47% more</span> with AI images
+              <br className="hidden sm:block" /> and 360° spins
             </h1>
 
             {/* Product demo (before/after) - mobile only, shown between headline and subheadline */}
@@ -82,7 +82,7 @@ export default function ProdspinHero() {
               style={{ fontWeight: 400, ...enter(350) }}
             >
               Upload your product photos and let ProductSpin AI generate
-              stunning images and interactive 360° spin views that turn more
+              professional product images and interactive 360° spin views that turn more
               browsers into buyers. No photography studio needed.
             </p>
 
@@ -105,14 +105,14 @@ export default function ProdspinHero() {
                   height={16}
                   className="w-4 h-4"
                 />
-                Install Free on Shopify
+                Install free on Shopify
               </a>
               <a
                 href="#demo"
                 className="px-8 py-4 bg-transparent border-2 border-white text-white rounded-xs hover:bg-white/10 transition-colors w-full sm:w-auto text-center font-geist"
                 style={{ fontWeight: 600 }}
               >
-                See How It Works
+                See how it works
               </a>
             </div>
 
@@ -123,11 +123,11 @@ export default function ProdspinHero() {
             >
               <div className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-teal-400" />
-                <span>No Photography Needed</span>
+                <span>No photography needed</span>
               </div>
               <div className="flex items-center gap-2">
                 <MousePointerClick className="w-4 h-4 text-teal-400" />
-                <span>No Coding Required</span>
+                <span>No coding required</span>
               </div>
               <div className="flex items-center gap-2">
                 <Rocket className="w-4 h-4 text-teal-400" />
@@ -135,7 +135,7 @@ export default function ProdspinHero() {
               </div>
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-teal-400" />
-                <span>Free Plan Available</span>
+                <span>Free plan available</span>
               </div>
             </div>
 

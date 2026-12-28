@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
 import ThemesHero from "./_components/ThemesHero";
 import ThemeDirectory from "./_components/ThemeDirectory";
 import ThemeUpdatesSignup from "./_components/ThemeUpdatesSignup";
 import WhyOurThemes from "./_components/WhyOurThemes";
 import { getPublishedThemes, getThemeCategories } from "@/lib/themes/store";
+
+// Rendered per request: a build-time render would keep an empty catalog if Firestore failed.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -32,7 +35,7 @@ export async function generateMetadata({
       title: `${t("title")} - NAVEGaid`,
       description: t("description"),
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/our-shopify-themes`,
@@ -67,7 +70,7 @@ export default async function OurShopifyThemesPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: locale === "de" ? "Shopify-Themes" : "Shopify Themes",
+            name: locale === "de" ? "Shopify-Themes" : "Shopify themes",
             item: `https://www.navegaid.com/${locale}/our-shopify-themes`,
           },
         ],

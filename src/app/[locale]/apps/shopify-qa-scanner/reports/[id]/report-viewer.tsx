@@ -18,7 +18,7 @@ export default function ReportViewer({ id, locale }: { id: string; locale: "en" 
     // Bearer access stays in memory; never in query parameters or persistent storage.
     window.history.replaceState(window.history.state, "", window.location.pathname);
     if (!token.current) {
-      setError(de ? "Öffne den vollständigen Link aus deiner Bericht-E-Mail erneut." : "Reopen the complete link from your report email.");
+      setError(de ? "Öffnen Sie den vollständigen Link aus Ihrer Bericht-E-Mail erneut." : "Reopen the complete link from your report email.");
       return;
     }
     const controller = new AbortController();
@@ -33,7 +33,7 @@ export default function ReportViewer({ id, locale }: { id: string; locale: "en" 
       const locked = failure instanceof Error && failure.message === "403";
       setError(locked
         ? (de ? "Dieser Bericht muss zuerst per E-Mail freigeschaltet werden." : "This report must first be unlocked by email.")
-        : (de ? "Der Bericht ist nicht verfügbar oder der Link ist abgelaufen. Öffne den E-Mail-Link erneut oder versuche es später." : "The report is unavailable or the link has expired. Reopen your email link or try again later."));
+        : (de ? "Der Bericht ist nicht verfügbar oder der Link ist abgelaufen. Öffnen Sie den E-Mail-Link erneut oder versuchen Sie es später." : "The report is unavailable or the link has expired. Reopen your email link or try again later."));
     });
     return () => controller.abort();
   }, [id, de]);
@@ -49,7 +49,7 @@ export default function ReportViewer({ id, locale }: { id: string; locale: "en" 
       {error ? <p role="alert" className={apps.body}>{error}</p> : !html ? <p role="status" className={apps.body}>{de ? "Bericht wird geladen…" : "Loading report…"}</p> : <>
         <div className={styles.toolbar}>
           <button className={apps.link} type="button" onClick={() => frame.current?.contentWindow?.print()}>{de ? "Drucken / als PDF speichern" : "Print / save as PDF"}</button>
-          <p className={apps.body}>{de ? "Wähle im Druckdialog „Als PDF speichern“. Der Bericht enthält alle Befunde des geprüften Ausschnitts." : "Choose “Save as PDF” in your browser’s print dialog. The report contains every finding in the inspected sample."}</p>
+          <p className={apps.body}>{de ? "Wählen Sie im Druckdialog „Als PDF speichern“. Der Bericht enthält alle Befunde des geprüften Ausschnitts." : "Choose “Save as PDF” in your browser’s print dialog. The report contains every finding in the inspected sample."}</p>
         </div>
         <iframe ref={frame} title={de ? "Ausführlicher SQA-Bericht" : "Detailed SQA report"} srcDoc={html} sandbox="allow-same-origin allow-modals" referrerPolicy="no-referrer" className={styles.frame} />
       </>}

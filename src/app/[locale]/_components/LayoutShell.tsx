@@ -9,7 +9,6 @@ import IntroPreloader from "./IntroPreloader";
 import PageCurtain from "./PageCurtain";
 import CascadeLinks from "./CascadeLinks";
 import { RecaptchaProvider } from "@/components/providers/RecaptchaProvider";
-import { PerformanceModeProvider } from "@/contexts/PerformanceModeContext";
 import { ChatbotBubble } from "@/components/chatbot/ChatbotBubble";
 
 export default function LayoutShell({
@@ -30,16 +29,14 @@ export default function LayoutShell({
       <PageCurtain />
       <CascadeLinks />
       <RecaptchaProvider>
-        <PerformanceModeProvider>
-          <Header />
-          <SmoothScroll>
-            {children}
-            <Footer />
-          </SmoothScroll>
-          {/* Below the pricing sticky bar (z-40) and chatbot (z-overlay), above page content. */}
-          <ProgressiveBlur edge="bottom" className="fixed inset-x-0 bottom-0 z-30 h-[76px]" />
-          <ChatbotBubble />
-        </PerformanceModeProvider>
+        <Header />
+        <SmoothScroll>
+          {children}
+          <Footer />
+        </SmoothScroll>
+        {/* Below the pricing sticky bar (z-40) and chatbot (z-overlay), above page content. */}
+        <ProgressiveBlur edge="bottom" className="fixed inset-x-0 bottom-0 z-30 h-[76px]" />
+        <ChatbotBubble />
       </RecaptchaProvider>
     </>
   );

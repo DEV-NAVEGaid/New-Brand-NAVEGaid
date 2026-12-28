@@ -8,7 +8,7 @@ import { validateServerEnv, getEnvErrorMessage } from "@/lib/utils/validateEnv";
 import { headers } from "next/headers";
 import crypto from "crypto";
 import { createLogger } from "@/lib/monitoring/logger";
-import { addBreadcrumb, startTransaction } from "@/lib/monitoring/sentry";
+import { addBreadcrumb } from "@/lib/monitoring/sentry";
 import {
   ValidationError,
   RateLimitError,
@@ -38,6 +38,7 @@ import {
 } from "@/lib/email-templates/contactFormTemplate";
 import { EMAIL_CONFIG, EMAIL_SUBJECTS } from "@/lib/config/email";
 import { retryAsync } from "@/lib/utils/retryAsync";
+import { originField } from "@/lib/utils/leadOrigin";
 import { contactFormSchema } from "@/lib/schemas/contactForm";
 
 // Helper: Get client IP address
@@ -92,8 +93,9 @@ export async function submitContactForm(
   honeypot?: string,
   recaptchaToken?: string,
   locale?: string,
+  /** leadOrigin() from the browser. */
+  origin?: unknown,
 ) {
-  const transaction = startTransaction("submitContactForm", "http.server");
   const timer = Date.now();
 
   // Generate submission ID for tracking
@@ -194,36 +196,42 @@ export async function submitContactForm(
 
     // 4. RATE LIMITING CHECKS
     addBreadcrumb("Checking rate limits");
-    let db;
+    let db: ReturnType<typeof initFirebaseAdmin> | null = null;
     const now = new Date();
 
     try {
       db = initFirebaseAdmin();
     } catch (firebaseError) {
-      logger.error("Firebase initialization failed", firebaseError);
-      // Graceful degradation: if Firebase is down, use queue only
-      throw new ServiceError(
-        "Database temporarily unavailable",
-        "Firebase",
-        true,
-      );
+      logger.warn("Firebase initialization failed — degrading to Brevo-only", {
+        error: firebaseError,
+      });
     }
 
-    // 4a. Check duplicate email (last 10 minutes)
-    const tenMinutesAgo = new Date(now.getTime() - 10 * 60 * 1000);
-    const recentEmailSubmissions = await db
-      .collection("contact_submissions")
-      .where("email", "==", cleanEmail)
-      .where("timestamp", ">=", tenMinutesAgo)
-      .limit(1)
-      .get();
+    // 4a. Check duplicate email (last 10 minutes) when Firestore is available
+    if (db) {
+      try {
+        const tenMinutesAgo = new Date(now.getTime() - 10 * 60 * 1000);
+        const recentEmailSubmissions = await db
+          .collection("contact_submissions")
+          .where("email", "==", cleanEmail)
+          .where("timestamp", ">=", tenMinutesAgo)
+          .limit(1)
+          .get();
 
-    if (!recentEmailSubmissions.empty) {
-      logger.warn("Duplicate email detected");
-      throw new DuplicateSubmissionError(600);
+        if (!recentEmailSubmissions.empty) {
+          logger.warn("Duplicate email detected");
+          throw new DuplicateSubmissionError(600);
+        }
+      } catch (dupError) {
+        if (dupError instanceof DuplicateSubmissionError) throw dupError;
+        logger.warn("Firestore duplicate check failed — degrading to Brevo-only", {
+          error: dupError,
+        });
+        db = null;
+      }
     }
 
-    // 4b. IP rate limit (max 5 submissions per hour), atomic across instances
+    // 4b. IP rate limit (max 5 submissions per hour), fails open to memory when Firestore is unavailable
     if (!(await consume(`form:contact_form:${ipHash}`, 5, 3600))) {
       logger.warn("IP rate limit exceeded");
       throw new RateLimitError(
@@ -236,78 +244,73 @@ export async function submitContactForm(
     // Without a reCAPTCHA token the address is unverified: the admin is
     // still notified, but the submitter is never queued or sent an email.
     addBreadcrumb("Saving to Firebase and queueing emails");
-    let docRef;
-    let adminQueueId: string;
+    let docRef: { id: string; update: (data: Record<string, unknown>) => Promise<unknown> } | undefined;
+    let adminQueueId: string | undefined;
     let userQueueId: string | undefined;
 
-    try {
-      // Save submission to Firestore
-      const submissionData = {
-        name: cleanName,
-        email: cleanEmail,
-        phone: cleanPhone,
-        businessName: cleanBusinessName,
-        industry: cleanIndustry,
-        project: cleanProject,
-        message: cleanMessage,
-        timestamp: now,
-        ipHash: ipHash,
-        userAgent: userAgent,
-        status: "queued" as const,
-        source: "contact_form" as const,
-        submissionId: submissionId,
-        locale: locale || "en",
-        ...(recaptchaVerified ? {} : { recaptcha: recaptchaToken ? ("failed" as const) : ("missing" as const) }),
-      };
+    if (db) {
+      try {
+        // Save submission to Firestore
+        const submissionData = {
+          name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
+          businessName: cleanBusinessName,
+          industry: cleanIndustry,
+          project: cleanProject,
+          message: cleanMessage,
+          timestamp: now,
+          ipHash: ipHash,
+          userAgent: userAgent,
+          status: "queued" as const,
+          source: "contact_form" as const,
+          submissionId: submissionId,
+          locale: locale || "en",
+          ...originField(origin),
+          ...(recaptchaVerified ? {} : { recaptcha: recaptchaToken ? ("failed" as const) : ("missing" as const) }),
+        };
 
-      [docRef, adminQueueId, userQueueId] = await Promise.all([
-        db.collection("contact_submissions").add(submissionData),
-        // Queue admin notification email (no personalization needed - internal use)
-        queueEmail(process.env.BREVO_SENDER_EMAIL || "dev@navegaid.com", {
-          source: "contact_form_admin",
-          ipHash,
-          userAgent,
-        }),
-        // Queue user thank-you email with personalization
-        recaptchaVerified
-          ? queueEmail(cleanEmail, {
-              source: "contact_form_user",
-              ipHash,
-              userAgent,
-              locale: locale || "en",
-              personalization: {
-                formType: "contact",
-                recipientName: cleanName,
-                additionalContext: {
-                  phone: cleanPhone || undefined,
-                  projectType: cleanProject || undefined,
-                  messagePreview: cleanMessage.substring(0, 100),
+        [docRef, adminQueueId, userQueueId] = await Promise.all([
+          db.collection("contact_submissions").add(submissionData),
+          // Queue admin notification email (no personalization needed - internal use)
+          queueEmail(process.env.BREVO_SENDER_EMAIL || "dev@navegaid.com", {
+            source: "contact_form_admin",
+            ipHash,
+            userAgent,
+          }),
+          // Queue user thank-you email with personalization
+          recaptchaVerified
+            ? queueEmail(cleanEmail, {
+                source: "contact_form_user",
+                ipHash,
+                userAgent,
+                locale: locale || "en",
+                personalization: {
+                  formType: "contact",
+                  recipientName: cleanName,
+                  additionalContext: {
+                    phone: cleanPhone || undefined,
+                    projectType: cleanProject || undefined,
+                    messagePreview: cleanMessage.substring(0, 100),
+                  },
                 },
-              },
-            })
-          : undefined,
-      ]);
+              })
+            : undefined,
+        ]);
 
-      logger.success("Saved to Firebase and queued emails", {
-        docId: docRef.id,
-        adminQueueId,
-        userQueueId,
-      });
-    } catch (error) {
-      if (
-        error &&
-        typeof error === "object" &&
-        "message" in error &&
-        (error as Error).message.includes("queue")
-      ) {
-        logger.error("Failed to queue email", error);
-        throw new ServiceError(
-          "Failed to queue email for delivery",
-          "Email queue",
-          true,
-        );
+        logger.success("Saved to Firebase and queued emails", {
+          docId: docRef.id,
+          adminQueueId,
+          userQueueId,
+        });
+      } catch (error) {
+        logger.warn("Firestore save/queue failed — degrading to Brevo-only", {
+          error,
+        });
+        docRef = undefined;
+        adminQueueId = undefined;
+        userQueueId = undefined;
       }
-      throw error;
     }
 
     // 7. ATTEMPT IMMEDIATE SEND (with graceful degradation)
@@ -460,22 +463,29 @@ export async function submitContactForm(
       immediateSuccess = true;
 
       // Update Firebase with success status
-      try {
-        await docRef.update({
-          status: "sent",
-          brevoAdminMessageId: adminMessageId,
-          brevoUserMessageId: userMessageId,
-          brevoContactId: brevoContactId,
-          adminQueueId,
-          userQueueId,
-        });
-        await markQueuedEmailsSent([adminQueueId, userQueueId]);
-      } catch (updateError) {
-        logger.warn("Failed to update Firebase doc (non-critical)", {
-          error: updateError,
-        });
+      if (docRef) {
+        try {
+          await docRef.update({
+            status: "sent",
+            brevoAdminMessageId: adminMessageId,
+            brevoUserMessageId: userMessageId,
+            brevoContactId: brevoContactId,
+            adminQueueId,
+            userQueueId,
+          });
+          if (adminQueueId || userQueueId) await markQueuedEmailsSent([adminQueueId, userQueueId]);
+        } catch (updateError) {
+          logger.warn("Failed to update Firebase doc (non-critical)", {
+            error: updateError,
+          });
+        }
       }
     } catch (emailError) {
+      if (!adminQueueId) {
+        throw emailError instanceof ServiceError
+          ? emailError
+          : new ServiceError("Could not deliver your message right now. Please try again.", "Brevo", true);
+      }
       // GRACEFUL DEGRADATION: Email send failed, but it's queued
       logger.warn("Immediate email send failed, will be processed by queue", {
         error: emailError,
@@ -485,20 +495,22 @@ export async function submitContactForm(
       });
 
       // Update Firebase with queued status
-      try {
-        await docRef.update({
-          status: "queued_for_retry",
-          immediateError:
-            emailError instanceof Error
-              ? emailError.message
-              : String(emailError),
-          adminQueueId,
-          userQueueId,
-        });
-      } catch (updateError) {
-        logger.warn("Failed to update Firebase with queue status", {
-          error: updateError,
-        });
+      if (docRef) {
+        try {
+          await docRef.update({
+            status: "queued_for_retry",
+            immediateError:
+              emailError instanceof Error
+                ? emailError.message
+                : String(emailError),
+            adminQueueId,
+            userQueueId,
+          });
+        } catch (updateError) {
+          logger.warn("Failed to update Firebase with queue status", {
+            error: updateError,
+          });
+        }
       }
 
       // Don't throw - we still return success because it's queued
@@ -506,10 +518,6 @@ export async function submitContactForm(
 
     // Record duration for logging
     const duration = Date.now() - timer;
-
-    if (transaction) {
-      transaction.finish();
-    }
 
     logger.success("Contact submission completed", {
       duration,
@@ -539,10 +547,6 @@ export async function submitContactForm(
       isRetryable: submissionError.isRetryable,
       duration,
     });
-
-    if (transaction) {
-      transaction.finish();
-    }
 
     return {
       success: false,

@@ -44,4 +44,11 @@ describe("extractFaq", () => {
     const post = de.BlogPage.posts["woocommerce-to-shopify-migration-seo"];
     expect(extractFaq(post.content)).toHaveLength(5);
   });
+
+  it("finds all nine FAQs in the SEO retainer post, EN and DE", () => {
+    for (const messages of [en, de]) {
+      const post = messages.BlogPage.posts["seo-retainer-what-it-includes-and-costs"];
+      expect(extractFaq(post.content)).toHaveLength(9);
+    }
+  });
 });

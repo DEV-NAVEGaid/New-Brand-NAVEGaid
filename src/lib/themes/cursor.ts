@@ -6,8 +6,6 @@ import { initFirebaseAdmin } from "@/lib/firebase/admin";
 import { deletePrivate, getPrivate, putPrivate } from "@/lib/firebase/storage";
 import { premiumCursorSchema, type PremiumCursor } from "@/lib/schemas/premiumCursor";
 
-// The premium cursor: one PNG at a fixed storage path, its settings in one Firestore document.
-
 const CURSOR_PATH = "site-settings/premium-cursor.png";
 const CURSOR_TAG = "premium-cursor";
 const settingsDoc = () => initFirebaseAdmin().collection("site_settings").doc("premium_cursor");
@@ -19,7 +17,6 @@ export async function readCursor(): Promise<PremiumCursor | null> {
   return parsed.success ? parsed.data : null;
 }
 
-/** Public reads, cached until the admin changes the cursor. */
 export const getCursor = unstable_cache(readCursor, ["premium-cursor", "v1"], { tags: [CURSOR_TAG], revalidate: 3600 });
 
 export async function getCursorImage(): Promise<Buffer | null> {
@@ -34,7 +31,7 @@ export async function saveCursor(
   await putPrivate(CURSOR_PATH, image, "image/png");
   const cursor: PremiumCursor = { ...settings, version: randomUUID().slice(0, 8), updatedAt: new Date().toISOString(), updatedBy: editor };
   await settingsDoc().set(cursor);
-  revalidateTag(CURSOR_TAG, "max");
+  revalidateTag(CURSOR_TAG, { expire: 0 });
   return cursor;
 }
 
@@ -44,12 +41,12 @@ export async function updateCursorHotspot(hotspot: Pick<PremiumCursor, "hotspotX
   if (!current) return null;
   const cursor = { ...current, ...hotspot, updatedAt: new Date().toISOString(), updatedBy: editor };
   await settingsDoc().set(cursor);
-  revalidateTag(CURSOR_TAG, "max");
+  revalidateTag(CURSOR_TAG, { expire: 0 });
   return cursor;
 }
 
 export async function removeCursor(): Promise<void> {
   await settingsDoc().delete();
   await deletePrivate(CURSOR_PATH);
-  revalidateTag(CURSOR_TAG, "max");
+  revalidateTag(CURSOR_TAG, { expire: 0 });
 }

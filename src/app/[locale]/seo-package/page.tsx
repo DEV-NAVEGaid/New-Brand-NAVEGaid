@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
 import { SeoHero } from "./_components/SeoHero";
 import { SeoPricingCards } from "./_components/SeoPricingCards";
@@ -23,14 +23,26 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
-    keywords: [
-      "SEO packages",
-      "monthly SEO retainer",
-      "e-commerce SEO agency",
-      "technical SEO audit",
-      "Shopify SEO services",
-      "AEO optimization",
-    ],
+    // Keyword map 2026-11-12 (docs/seo/keyword-map-2026-11-12.md), one list per market.
+    keywords:
+      locale === "de"
+        ? [
+            "seo pakete",
+            "seo betreuung",
+            "geo optimierung",
+            "seo kosten",
+            "seo für onlineshops",
+            "seo für kleine unternehmen",
+          ]
+        : [
+            "small business seo packages",
+            "monthly seo packages",
+            "aeo services",
+            "llm seo agency",
+            "seo plans and pricing",
+            "seo retainer",
+            "geo for ecommerce",
+          ],
     openGraph: {
       url: `/${locale}/seo-package`,
       locale: locale === "de" ? "de_DE" : "en_US",
@@ -38,7 +50,7 @@ export async function generateMetadata({
       title: `${t("title")} - NAVEGaid`,
       description: t("description"),
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/seo-package`,
@@ -86,7 +98,7 @@ export default async function SeoPackagePage({
             name: locale === "de" ? "Startseite" : "Home",
             item: `https://www.navegaid.com/${locale}`,
           },
-          { "@type": "ListItem", position: 2, name: locale === "de" ? "SEO-Pakete" : "SEO Packages", item: url },
+          { "@type": "ListItem", position: 2, name: locale === "de" ? "SEO-Pakete" : "SEO packages", item: url },
         ],
       },
       {
@@ -149,9 +161,12 @@ export default async function SeoPackagePage({
       <RelatedGuides
         compact
         slugs={[
+          "seo-retainer-what-it-includes-and-costs",
           "generative-engine-optimization-geo-ecommerce-ai-search",
           "ecommerce-conversion-optimization",
-          "ecommerce-website-not-generating-sales",
+          "shopify-broken-links",
+          "shopify-404-errors",
+          "why-is-my-shopify-store-slow",
         ]}
       />
       <CTA />

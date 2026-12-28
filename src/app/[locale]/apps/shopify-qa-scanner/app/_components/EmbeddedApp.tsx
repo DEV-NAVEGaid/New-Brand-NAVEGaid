@@ -221,7 +221,7 @@ export function EmbeddedApp() {
       events.push({ at, text: active.status === "queued" ? "Scan queued" : "Scan running" });
     } else {
       if (previous.stage !== active.stage && active.stage) {
-        events.push({ at, text: ({ catalogue: "Reading catalogue and theme", crawl: "Crawling storefront", probe: "Checking links and images", render: "Rendering key pages", score: "Scoring checks", history: "Comparing with previous scans" } as Record<string, string>)[active.stage] ?? active.stage });
+        events.push({ at, text: ({ catalogue: "Reading catalog and theme", crawl: "Crawling storefront", probe: "Checking links and images", render: "Rendering key pages", score: "Scoring checks", history: "Comparing with previous scans" } as Record<string, string>)[active.stage] ?? active.stage });
       }
       if (active.pagesInspected > previous.pages) events.push({ at, text: `${active.pagesInspected} pages processed` });
     }
@@ -298,7 +298,7 @@ export function EmbeddedApp() {
   const skeleton = <div className={ws.root}><div className={styles.skeletonBlock} /><div className={styles.skeletonBlock} style={{ height: 240 }} /></div>;
   const upgradeOverlay = (
     <div className={styles.upgrade}>
-      <h2>Upgrade To Starter For Full Visual Analysis</h2>
+      <h2>Upgrade to Starter for full visual analysis</h2>
       <p>Unlock screenshots, responsive checks and AI-assisted observations in one workspace.</p>
       <button type="button" className={styles.upgradeButton} onClick={() => navigate({ view: "settings" })}>Upgrade to Starter</button>
     </div>

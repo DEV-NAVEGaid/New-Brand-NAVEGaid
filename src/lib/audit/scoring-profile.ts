@@ -8,7 +8,7 @@ import type { Category } from "./types";
  * required checks must complete for that to happen. Optional, unavailable field
  * metrics (CrUX) are deliberately absent from the required list.
  */
-export const SCORING_PROFILE_NAME = "public-v12";
+export const SCORING_PROFILE_NAME = "public-v13";
 
 export const CATEGORY_WEIGHTS: Record<Category, number> = {
   links: 3,

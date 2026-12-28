@@ -6,9 +6,10 @@ import { useRouter } from "@/i18n/routing";
 import { CheckCircle2, AlertCircle, Loader2, Clock, Info } from "lucide-react";
 import { gsap } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 import { submitRequest } from "@/lib/actions/submitRequest";
 import { useRecaptcha } from "@/components/providers/RecaptchaProvider";
+import { leadOrigin } from "@/lib/utils/leadOrigin";
 import { useTranslations, useLocale } from "next-intl";
 import { SectionDotField, CardCornerSquares } from "@/components/ui/SectionDecor";
 
@@ -80,40 +81,41 @@ export default function CTA() {
     if (isSubmitting) return;
 
     if (!email.trim()) {
-      setMessage({ text: "Please enter your email address", type: "error" });
+      setMessage({ text: t("errors.emailRequired"), type: "error" });
       setTimeout(() => setMessage(null), 4000);
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      setMessage({ text: "Please enter a valid email address", type: "error" });
+      setMessage({ text: t("errors.emailInvalid"), type: "error" });
       setTimeout(() => setMessage(null), 4000);
       return;
     }
 
     setIsSubmitting(true);
     setMessage(null);
-    setLoadingStep("Validating...");
+    setLoadingStep(t("validating"));
 
     try {
       // Same server action as the Hero form, so the same reCAPTCHA action name.
       const recaptchaToken = await executeRecaptcha("hero_form");
-      setLoadingStep("Processing...");
+      setLoadingStep(t("processing"));
 
       const result = await submitRequest(
         email,
         honeypot,
         recaptchaToken ?? undefined,
         locale,
+        leadOrigin(),
       );
 
       if (result.success) {
-        setLoadingStep("Success!");
+        setLoadingStep(t("done"));
 
         const successMessage = result.queued
-          ? "Success! Your request is being processed. Check your email in a few minutes."
-          : `Success! Check your email at ${email}`;
+          ? t("queuedMessage")
+          : `${t("successMessage")} ${email}`;
 
         setMessage({
           text: successMessage,
@@ -121,7 +123,9 @@ export default function CTA() {
         });
         setEmail("");
 
-        router.push("/booking?source=homepage-cta&type=form");
+        // "/en/blog/some-post" -> "cta-blog", so reports can tell which page the lead came from.
+        const section = window.location.pathname.split("/")[2];
+        router.push(`/booking?source=${section ? `cta-${section}` : "homepage-cta"}&type=form`);
       } else {
         setLoadingStep("");
 
@@ -133,8 +137,8 @@ export default function CTA() {
           "retryAfter" in result ? result.retryAfter : undefined;
         const errorMessage =
           "error" in result
-            ? result.error || "Something went wrong. Please try again."
-            : "Something went wrong. Please try again.";
+            ? result.error || t("errors.generic")
+            : t("errors.generic");
         const isRetryable =
           "isRetryable" in result ? (result.isRetryable ?? false) : false;
 
@@ -149,12 +153,12 @@ export default function CTA() {
 
         switch (errorCode) {
           case "DUPLICATE_SUBMISSION":
-            errorText = "You've already submitted! Check your email inbox.";
+            errorText = t("errors.duplicateSubmission");
             errorType = "info";
             break;
           case "RATE_LIMIT_ERROR": {
             const minutes = Math.ceil((retryAfterVal || 3600) / 60);
-            errorText = `Too many requests. Please try again in ${minutes} minute${minutes !== 1 ? "s" : ""}.`;
+            errorText = t("errors.rateLimitMinutes", { minutes });
             break;
           }
           case "SERVICE_ERROR":
@@ -164,7 +168,7 @@ export default function CTA() {
             errorText = errorMessage;
             break;
           case "BOT_DETECTED":
-            errorText = "Request blocked by spam protection. Please refresh the page and try again.";
+            errorText = t("errors.botDetected");
             break;
           default:
             errorText = `${errorMessage} [${errorCode}]`;
@@ -190,13 +194,13 @@ export default function CTA() {
       setLoadingStep("");
       const errorMsg = error instanceof Error ? error.message : String(error);
 
-      let friendlyMsg = "Network error. Please check your connection and try again.";
+      let friendlyMsg = t("errors.networkError");
       if (errorMsg.includes("Failed to fetch") || errorMsg.includes("NetworkError")) {
-        friendlyMsg = "Could not reach the server. Check your internet connection.";
+        friendlyMsg = t("errors.unreachable");
       } else if (errorMsg.includes("timeout") || errorMsg.includes("Timeout")) {
-        friendlyMsg = "Request timed out. Please try again.";
+        friendlyMsg = t("errors.timeout");
       } else if (errorMsg.includes("500") || errorMsg.includes("Internal Server")) {
-        friendlyMsg = "Server error. The team has been notified. Please try again later.";
+        friendlyMsg = t("errors.serverError");
       }
 
       setMessage({
@@ -274,7 +278,7 @@ export default function CTA() {
           <div className="absolute inset-0 z-0">
             <Image
               src="/Pictures/navegaid-ecommerce-experts-team.webp"
-              alt="NAVEGaid Shopify development experts ready to help your business grow"
+              alt={t("imageAlt")}
               fill
               className="object-cover"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1400px"
@@ -320,7 +324,7 @@ export default function CTA() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={t("placeholder")}
                       className="w-full bg-transparent text-sm sm:text-base text-left text-bgDark placeholder:text-bgDark/80 focus:outline-hidden p-0 border-none outline-hidden ring-0 font-geist"
-                      aria-label="Email address"
+                      aria-label={t("emailLabel")}
                       disabled={isSubmitting}
                     />
 
@@ -408,7 +412,7 @@ export default function CTA() {
                     </p>
                     {retryAfter > 0 && (
                       <p className="text-sm font-geist opacity-75">
-                        Retry in {Math.floor(retryAfter / 60)}:
+                        {t("retryIn")} {Math.floor(retryAfter / 60)}:
                         {String(retryAfter % 60).padStart(2, "0")}
                       </p>
                     )}

@@ -45,10 +45,10 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Rebuilt the product page: merged single-colour products into one product with colour variants and image swatches",
+      "Rebuilt the product page: merged single-color products into one product with color variants and image swatches",
       "Added a social-proof line above the product title",
       "Migrated the store to the Fabric theme and restyled the mobile featured-product sections",
-      "Connected the store to the About You marketplace, synced the catalogue and bulk-edited 47 products",
+      "Connected the store to the About You marketplace, synced the catalog and bulk-edited 47 products",
     ],
   },
   {
@@ -64,7 +64,7 @@ export const projectCases: ProjectCase[] = [
     built: [
       "Store audit, including a mobile PageSpeed review",
       "Bundle-set options for the AUTO10S, with product images that change with the selected option",
-      "Full catalogue of spare parts and replacement products",
+      "Full catalog of spare parts and replacement products",
       "Hero and promotion banners, blog posts and an invoice template",
       "Fixed the English and French email automations",
     ],
@@ -142,7 +142,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Website cleanup",
+      "Cleaner storefront navigation and product layout so shoppers reach key collections faster",
     ],
   },
   {
@@ -157,7 +157,7 @@ export const projectCases: ProjectCase[] = [
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
       "Designer pages in German, with images and text on each designer collection",
-      "Homepage update and a rule-based Jewellery category",
+      "Homepage update and a rule-based jewelry category",
       "Countdown timer in the cart drawer",
       "SEO fix that stops variant URLs from being crawled",
     ],
@@ -173,8 +173,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Inventory management logic",
-      "Custom pre-order message on products",
+      "Accurate stock tracking and automated pre-order messaging when items sell out",
     ],
   },
   {
@@ -188,8 +187,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Set up the store",
-      "Swatches on product cards and a cleaner footer",
+      "Launch-ready Shopify store with color swatches on product cards and a cleaner footer",
     ],
   },
   {
@@ -218,7 +216,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Set up the Shopify store",
+      "Launch-ready Shopify store built for browsing fabric collections on desktop and mobile",
     ],
   },
   {
@@ -233,7 +231,7 @@ export const projectCases: ProjectCase[] = [
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
       "Homepage and lookbook",
-      "Sold-by-the-metre product system with matching cart logic",
+      "Sold-by-the-meter product system with matching cart logic",
       "Moodboard and icon bar",
     ],
   },
@@ -398,7 +396,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "New store mockups and shop optimisation",
+      "New store mockups and shop optimization",
       "Product options for charms and a T-shirt product template",
       "Sticky add-to-cart",
     ],
@@ -430,7 +428,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Set up and built the Shopify store",
+      "Clear service storefront on Shopify so clients can compare packages and book online",
     ],
   },
   {
@@ -443,7 +441,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Page speed optimisation",
+      "Faster page loads on mobile and desktop by trimming heavy theme assets and scripts",
     ],
   },
   {
@@ -501,7 +499,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Built the Shopify store",
+      "Full German Shopify store built for fast mobile browsing and simple checkout",
     ],
   },
   {
@@ -587,7 +585,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Fixed mobile layout issues",
+      "Clean, responsive mobile product and collection layouts with no overflow or cut-off buttons",
     ],
   },
   {
@@ -615,7 +613,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Theme customisation and email setup",
+      "Theme customization and email setup",
     ],
   },
   {
@@ -688,7 +686,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Shop optimisation",
+      "Shop optimization",
       "Added 50 products",
     ],
   },
@@ -703,7 +701,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Media carousel",
+      "Interactive product media gallery so buyers can inspect parts closely before ordering",
     ],
   },
   {
@@ -717,7 +715,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Theme migration",
+      "Moved the store onto Athens 6.6.0 for faster product discovery across car models",
     ],
   },
   {
@@ -774,7 +772,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Store redesign",
+      "Refreshed storefront layout that makes aquarium products and care guides easier to browse",
     ],
   },
   {
@@ -787,8 +785,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Built the Shopify store",
-      "Optimised the product catalogue",
+      "Full Shopify store build with a structured, easy-to-filter sportswear catalog",
     ],
   },
   {
@@ -802,7 +799,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Set up the Shopify store",
+      "Launch-ready apparel storefront on Horizon with clean product and sizing pages",
     ],
   },
   {
@@ -855,9 +852,12 @@ export const projectCases: ProjectCase[] = [
     url: "https://www.premlist.com/",
     domain: "premlist.com",
     category: "other",
+    platform: "Wix",
     cover: true,
     shots: [{ kind: "home", device: "desktop", src: "/desktop-web-screenshots-resized/premlist-desktop-ecommerce-design.webp" }],
-    built: [],
+    built: [
+      "Structured Wix website and self-serve CMS so the team publishes property listings without developer help",
+    ],
   },
   {
     slug: "galeri-labs",
@@ -867,7 +867,9 @@ export const projectCases: ProjectCase[] = [
     category: "other",
     cover: true,
     shots: [{ kind: "home", device: "desktop", src: "/desktop-web-screenshots-resized/galeri-labs-desktop-website-design-alt.webp" }],
-    built: [],
+    built: [
+      "Image-led studio website and custom web app features built from one shared component system",
+    ],
   },
   {
     slug: "mister-zeitarbeit",
@@ -877,7 +879,9 @@ export const projectCases: ProjectCase[] = [
     category: "services",
     cover: true,
     shots: [{ kind: "home", device: "desktop", src: "/desktop-web-screenshots-resized/mister-zeitarbeit-desktop-website-design-alt.webp" }],
-    built: [],
+    built: [
+      "Multilingual recruitment site with separate, fast application paths for candidates and employers",
+    ],
   },
   {
     slug: "sol",
@@ -885,9 +889,12 @@ export const projectCases: ProjectCase[] = [
     url: "https://mysolstyle.com/",
     domain: "mysolstyle.com",
     category: "fashion",
+    platform: "Shopify",
     cover: true,
     shots: [{ kind: "home", device: "desktop", src: "/desktop-web-screenshots-resized/sol-eyewear-desktop-shopify-design.webp" }],
-    built: [],
+    built: [
+      "Image-led Shopify storefront launched on a fixed deadline, putting frame details and fit front and center",
+    ],
   },
   {
     slug: "hair-deux",
@@ -897,7 +904,9 @@ export const projectCases: ProjectCase[] = [
     category: "beauty",
     cover: true,
     shots: [{ kind: "home", device: "desktop", src: "/desktop-web-screenshots-resized/hair-deux-desktop-ecommerce-design.webp" }],
-    built: [],
+    built: [
+      "Booking-led salon website and online store so clients schedule appointments and buy haircare in one place",
+    ],
   },
   {
     slug: "lieferbiene",
@@ -907,6 +916,8 @@ export const projectCases: ProjectCase[] = [
     category: "food",
     cover: true,
     shots: [{ kind: "home", device: "desktop", src: "/desktop-web-screenshots-resized/lieferbiene-desktop-ecommerce-design.webp" }],
-    built: [],
+    built: [
+      "Mobile-first ordering storefront that lets local delivery customers find products and check out in a few taps",
+    ],
   },
 ];

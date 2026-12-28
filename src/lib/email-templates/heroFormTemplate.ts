@@ -150,7 +150,7 @@ export function heroFormTemplate(options: HeroFormEmailOptions): string {
                       </tr>
                       <tr>
                         <td style="padding-bottom: 8px;">
-                          <span style="font-size: 18.667px; font-weight: 700; color: #ffffff; font-family: Georgia, serif; letter-spacing: -0.032em;">200+ successful projects</span>
+                          <span style="font-size: 18.667px; font-weight: 700; color: #ffffff; font-family: Georgia, serif; letter-spacing: -0.032em;">300+ projects delivered</span>
                         </td>
                       </tr>
                       <tr>
@@ -245,7 +245,7 @@ export function heroFormTemplate(options: HeroFormEmailOptions): string {
                   <td width="24" style="font-size: 0;">&nbsp;</td>
                   <!-- Image Column -->
                   <td width="45.68%" valign="top" class="mobile-stack">
-                    <img src="${EMAIL_ASSETS.services.shopify}" width="256" alt="200+ Stores" style="display: block; width: 100%; height: auto;">
+                    <img src="${EMAIL_ASSETS.services.shopify}" width="256" alt="300+ projects" style="display: block; width: 100%; height: auto;">
                   </td>
                 </tr>
               </table>

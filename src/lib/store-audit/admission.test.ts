@@ -134,6 +134,20 @@ describe("public scan admission", () => {
     expect(await admitStoreAudit(input)).toMatchObject({ ok: false, code: "unresolvable" });
   });
 
+  it("audits at www. when only that name has DNS, under the bare domain's budget, and still checks its addresses", async () => {
+    state.lookup.mockImplementation(async (host: string) => {
+      if (host === "www.shop.example") return [{ address: "93.184.216.34", family: 4 }];
+      throw new Error("ENOTFOUND");
+    });
+    expect(await admitStoreAudit(input)).toMatchObject({ ok: true, run: true, record: { origin: "https://www.shop.example" } });
+    expect(state.docs.has(`store_audit_domains/${auditDomainId("https://shop.example")}`)).toBe(true);
+    state.lookup.mockImplementation(async (host: string) => host === "www.shop.example" ? [{ address: "10.0.0.1", family: 4 }] : []);
+    expect(await admitStoreAudit({ ...input, ipHash: "visitor-two" })).toMatchObject({ ok: false, code: "invalid" });
+    state.lookup.mockReset().mockRejectedValue(new Error("ENOTFOUND"));
+    expect(await admitStoreAudit({ ...input, domain: "www.shop.example" })).toMatchObject({ ok: false, code: "unresolvable" });
+    expect(state.lookup).toHaveBeenCalledTimes(1);
+  });
+
   it("fails closed when budget storage cannot commit", async () => {
     state.fail = true;
     expect(await admitStoreAudit(input)).toMatchObject({ ok: false, code: "unavailable" });

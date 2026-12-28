@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
 import ProdspinPolicyHero from "./_components/ProdspinPolicyHero";
 import ProdspinPolicyContent from "./_components/ProdspinPolicy";
@@ -25,7 +25,7 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/productspin-ai/privacy-policy`,

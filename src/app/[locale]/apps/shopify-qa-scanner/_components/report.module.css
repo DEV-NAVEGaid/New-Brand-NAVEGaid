@@ -105,11 +105,18 @@
 .monitorLink {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   min-height: 24px;
   color: #087a58;
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.monitorLink svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
 }
 
 .monitorButton {
@@ -173,6 +180,32 @@
   color: #68766f;
 }
 
+/* one real result under the offer, linked to the case study */
+.book p.bookProof,
+.bookInline p.bookProof {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.bookProof a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.bookProof a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.book .bookProof a:hover {
+  color: #fff;
+}
+
+.bookInline .bookProof a:hover {
+  color: #17231f;
+}
+
 .bookLink {
   display: inline-flex;
   align-items: center;
@@ -211,6 +244,97 @@
 .bookLink svg {
   width: 18px;
   height: 18px;
+}
+
+/* the quote request leads; the free call stays as a quieter second route */
+.bookActions {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+button.bookLink {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.bookLink:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.bookCall {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.book .bookCall {
+  color: #b7c6c0;
+}
+
+.bookInline .bookCall {
+  color: #68766f;
+}
+
+.book .bookCall:hover {
+  color: #fff;
+}
+
+.bookInline .bookCall:hover {
+  color: #17231f;
+}
+
+.bookCall:focus-visible {
+  outline: 2px solid #3fb68b;
+  outline-offset: 2px;
+}
+
+.bookCall svg {
+  width: 16px;
+  height: 16px;
+}
+
+.book p.quoteSent,
+.bookInline p.quoteSent {
+  display: flex;
+  gap: 8px;
+  max-width: 40ch;
+  margin: 0;
+  font-weight: 500;
+}
+
+.book p.quoteSent {
+  color: #fff;
+}
+
+.bookInline p.quoteSent {
+  color: #17231f;
+}
+
+.quoteSent svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: #3fb68b;
+}
+
+.book p.quoteError {
+  margin: 0;
+  color: #fca5a5;
+}
+
+.bookInline p.quoteError {
+  margin: 0;
+  color: #b42318;
 }
 
 @media (min-width: 900px) {

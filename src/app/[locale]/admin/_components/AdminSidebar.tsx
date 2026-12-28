@@ -19,6 +19,9 @@ import {
   LayoutGrid,
   Puzzle,
   Palette,
+  Send,
+  Hammer,
+  ScanSearch,
   ChevronDown,
   type LucideIcon,
 } from "lucide-react";
@@ -48,6 +51,14 @@ export const NAV: {
       { tab: "hero", label: "CTA form", icon: MousePointerClick },
       { tab: "contact", label: "Contact form", icon: FileText },
       { tab: "pricing", label: "Pricing form", icon: DollarSign },
+    ],
+  },
+  {
+    group: "Outreach",
+    icon: Send,
+    items: [
+      { tab: "outreach", label: "Site builder", icon: Hammer },
+      { tab: "ai-readiness", label: "AI readiness", icon: ScanSearch },
     ],
   },
   {

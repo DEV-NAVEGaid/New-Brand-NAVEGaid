@@ -14,6 +14,7 @@ const brands = [
 /** Platforms strip pinned to the bottom of the dark contact panel. */
 export default function TrustedBrands() {
   const t = useTranslations("ContactPage.trustedBrands");
+  const tA = useTranslations("A11y");
 
   return (
     <div>
@@ -25,7 +26,7 @@ export default function TrustedBrands() {
           <Link
             key={brand.name}
             href="/booking?source=contact-platforms&type=logo"
-            aria-label={`Schedule a call for ${brand.name}`}
+            aria-label={tA("scheduleCallFor", { name: brand.name })}
             className={`group flex h-20 items-center justify-center border-white/10 px-6 transition-colors hover:bg-white/[0.04] lg:h-24 ${
               i % 2 === 0 ? "border-r" : "sm:border-r"
             } ${i < 2 ? "border-b sm:border-b-0" : ""} ${i === brands.length - 1 ? "sm:border-r-0" : ""}`}

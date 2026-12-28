@@ -37,6 +37,18 @@ const nextConfig: NextConfig = {
         source: "/:path*.:ext(webp|avif|png|jpg|jpeg|gif|svg|ico|mp4|webm)",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
       },
+      // Outreach preview sites (src/app/p/[token]): framed by the admin for review, and never cached publicly, so a
+      // take-down or an expired link closes within a minute (their photo would match the rule above). Last, so
+      // these win over the rules above for the same header.
+      {
+        source: "/p/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Cache-Control", value: "private, max-age=60" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, noimageindex" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
     ];
   },
   async redirects() {
@@ -192,6 +204,15 @@ const nextConfig: NextConfig = {
       ),
     ];
   },
+  async rewrites() {
+    return {
+      // Runs after files and fixed routes, so /favicon.ico, /robots.txt, /.well-known/... still
+      // resolve. Anything else with a dot in its first segment (/wp-login.php, /.env) skips the
+      // proxy and would reach [locale] as a locale, where its 404 is prerendered and cached once
+      // per URL. Point it at an unmatched path instead: same 404 page, rendered per request.
+      afterFiles: [{ source: "/:first([^/]*\\.[^/]*)/:rest*", destination: "/en/:first/:rest*" }],
+    };
+  },
   // playwright-core 1.64 loads browsers.json through a computed path the file
   // tracer can't follow; without it every route that imports the scanner fails
   // to load on Vercel ("Failed to load external module playwright-…").
@@ -209,6 +230,8 @@ const nextConfig: NextConfig = {
     imageSizes: [384],
   },
   experimental: {
+    // src/app/global-not-found.tsx answers unmatched URLs; the app has two root layouts.
+    globalNotFound: true,
     optimizePackageImports: [
       "lucide-react",
       "recharts",

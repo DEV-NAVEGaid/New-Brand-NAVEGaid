@@ -7,10 +7,10 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
-  // tsconfig keeps jsx "preserve" for Next; tests importing .tsx need it compiled
+  // Tests importing .tsx need JSX compiled with the automatic runtime
   oxc: { jsx: { runtime: "automatic" } },
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "scripts/**/*.test.mjs"],
   },
 });

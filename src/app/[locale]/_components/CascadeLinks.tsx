@@ -78,7 +78,11 @@ function wrapLink(link: HTMLElement): boolean {
   for (const textNode of nodes) {
     const source = document.createElement("span");
     source.className = "cascade-src";
-    textNode.replaceWith(source);
+    // One wrapper per label: directly inside a flex link every word would become its own
+    // flex item, and flex containers drop the spaces between them ("Bookafreecall").
+    const label = document.createElement("span");
+    textNode.replaceWith(label);
+    label.append(source);
     source.append(textNode);
   }
 

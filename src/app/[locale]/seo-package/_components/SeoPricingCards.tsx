@@ -1,12 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { useInView } from "react-intersection-observer";
 import { gsap, offscreen } from "@/lib/utils/animation";
-import { SEO_COMPARISON, SEO_PLANS, type SeoTier } from "@/lib/data/seoPackages";
+import { SEO_COMPARISON, SEO_PLANS, formatSeoPrice, type SeoTier } from "@/lib/data/seoPackages";
 import { SeoAuditModal } from "./SeoAuditModal";
 
 /** Must stay in sync with `scroll-mt-24` on #compare (24 * 4px). */
@@ -33,6 +33,7 @@ function scrollToComparison() {
  */
 export function SeoPricingCards() {
   const t = useTranslations("SeoPackagePage.plans");
+  const locale = useLocale();
   const tHelp = useTranslations("SeoPackagePage.helpBar");
   const tCompare = useTranslations("SeoPackagePage.compare");
   const sectionRef = useRef<HTMLElement>(null);
@@ -114,7 +115,7 @@ export function SeoPricingCards() {
 
                   <p className="mt-3 flex items-baseline gap-1.5">
                     <span className="font-geist text-[44px] leading-none tracking-[-1.6px] lg:text-[48px]">
-                      {plan.price}
+                      {formatSeoPrice(plan.price, locale)}
                     </span>
                     <span className="font-geist text-[15px] text-black/50">{t("period")}</span>
                   </p>

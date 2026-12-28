@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import type { ThemeCategory } from "@/lib/schemas/shopifyTheme";
 import { getPublishedThemes, getThemeCategories } from "@/lib/themes/store";
 import ThemeCard from "../../_components/ThemeCard";
+
+// Rendered per request: a build-time render would keep an empty catalog if Firestore failed.
+export const dynamic = "force-dynamic";
 
 type Params = Promise<{ locale: string; category: string }>;
 
@@ -43,7 +46,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       title: `${title} - NAVEGaid`,
       description,
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}${path}`,

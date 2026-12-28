@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { stableKey } from "../audit/stable-key";
 import type { Category, Finding } from "../audit/types";
-import type { BrowserCapture, BrowserStrategy } from "./browser";
+import type { BrowserCapture } from "./browser";
 
 export const AI_REVIEW_LABEL = "Possible issues, review these";
 /** Claude Haiku 5.5 unless STORE_AUDIT_AI_MODEL names another Claude model. */
@@ -107,4 +107,3 @@ export async function reviewAuditScreenshots(captures: readonly ReviewScreenshot
   }
 }
 
-export type { BrowserStrategy };

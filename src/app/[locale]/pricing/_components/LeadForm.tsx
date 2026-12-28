@@ -3,23 +3,24 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { CheckCircle2, AlertCircle, Loader2, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { ArrowBox, Eyebrow, btnInk, btnPaper, splitStep, stepLabel } from "./ui";
 import { submitPricingLead } from "@/lib/actions/submitPricingLead";
-import {
-  pricingFormSchema,
-  type PricingFormData,
-} from "@/lib/schemas/pricingForm";
+import type { PricingFormData } from "@/lib/schemas/pricingForm";
+import { lazyZodResolver } from "@/lib/utils/lazyZodResolver";
 import type { PlatformId } from "@/lib/data/pricing-wizard";
 import { useRecaptcha } from "@/components/providers/RecaptchaProvider";
 import { useFormErrorText } from "@/lib/hooks/useFormErrorText";
+import { leadOrigin } from "@/lib/utils/leadOrigin";
+
+const resolver = lazyZodResolver<PricingFormData>(() =>
+  import("@/lib/schemas/pricingForm").then((m) => m.pricingFormSchema),
+);
 
 interface AiEstimateForLead {
   lowEstimate: number;
@@ -64,7 +65,6 @@ export function LeadForm({
   const locale = useLocale();
   const errorText = useFormErrorText();
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { execute: executeRecaptcha } = useRecaptcha();
   const containerRef = useRef<HTMLDivElement>(null);
   const [honeypot, setHoneypot] = useState("");
@@ -80,7 +80,7 @@ export function LeadForm({
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<PricingFormData>({
-    resolver: zodResolver(pricingFormSchema),
+    resolver,
     defaultValues: {
       name: "",
       email: "",
@@ -131,12 +131,13 @@ export function LeadForm({
       },
       honeypot,
       recaptchaToken ?? undefined,
+      leadOrigin(),
     );
 
     if (result.success) {
       setSubmitted({ name: data.name, email: data.email });
       const source =
-        searchParams.get("from") === "chatbot"
+        new URLSearchParams(window.location.search).get("from") === "chatbot"
           ? "pricing-leadform-chatbot"
           : "pricing-leadform";
       router.push(`/booking?source=${source}&type=form`);

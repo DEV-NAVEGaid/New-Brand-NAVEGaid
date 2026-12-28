@@ -2,12 +2,14 @@
 
 import type { Brevo } from "@getbrevo/brevo";
 import { getTransactionalEmailsAPI } from "@/lib/brevo/client";
+import { BREVO_CONFIG } from "@/lib/brevo/config";
+import { addContactToBrevo } from "@/lib/actions/addContact";
 import { initFirebaseAdmin } from "@/lib/firebase/admin";
 import { validateServerEnv, getEnvErrorMessage } from "@/lib/utils/validateEnv";
 import { headers } from "next/headers";
 import crypto from "crypto";
 import { createLogger } from "@/lib/monitoring/logger";
-import { addBreadcrumb, startTransaction } from "@/lib/monitoring/sentry";
+import { addBreadcrumb } from "@/lib/monitoring/sentry";
 import {
   ValidationError,
   RateLimitError,
@@ -26,6 +28,7 @@ import { extractNameFromEmail } from "@/lib/utils/extractNameFromEmail";
 import { retryAsync } from "@/lib/utils/retryAsync";
 import { verifyRecaptcha } from "@/lib/utils/recaptcha";
 import { sanitizeEmail } from "@/lib/utils/sanitize";
+import { originField } from "@/lib/utils/leadOrigin";
 import { heroFormTemplate } from "@/lib/email-templates/heroFormTemplate";
 import { EMAIL_SUBJECTS, EMAIL_CONFIG } from "@/lib/config/email";
 
@@ -53,8 +56,9 @@ export async function submitRequest(
   honeypot?: string,
   recaptchaToken?: string,
   locale?: string,
+  /** leadOrigin() from the browser. */
+  origin?: unknown,
 ) {
-  const transaction = startTransaction("submitRequest", "http.server");
   const timer = Date.now();
 
   // Generate submission ID for tracking
@@ -145,36 +149,42 @@ export async function submitRequest(
 
     // 4. RATE LIMITING CHECKS
     addBreadcrumb("Checking rate limits");
-    let db;
+    let db: ReturnType<typeof initFirebaseAdmin> | null = null;
     const now = new Date();
 
     try {
       db = initFirebaseAdmin();
     } catch (firebaseError) {
-      logger.error("Firebase initialization failed", firebaseError);
-      // Graceful degradation: if Firebase is down, use queue only
-      throw new ServiceError(
-        "Database temporarily unavailable",
-        "Firebase",
-        true,
-      );
+      logger.warn("Firebase initialization failed — degrading to Brevo-only", {
+        error: firebaseError,
+      });
     }
 
-    // 4a. Check duplicate email (last 10 minutes)
-    const tenMinutesAgo = new Date(now.getTime() - 10 * 60 * 1000);
-    const recentEmailSubmissions = await db
-      .collection("email_submissions")
-      .where("email", "==", cleanEmail)
-      .where("timestamp", ">=", tenMinutesAgo)
-      .limit(1)
-      .get();
+    // 4a. Check duplicate email (last 10 minutes) when Firestore is available
+    if (db) {
+      try {
+        const tenMinutesAgo = new Date(now.getTime() - 10 * 60 * 1000);
+        const recentEmailSubmissions = await db
+          .collection("email_submissions")
+          .where("email", "==", cleanEmail)
+          .where("timestamp", ">=", tenMinutesAgo)
+          .limit(1)
+          .get();
 
-    if (!recentEmailSubmissions.empty) {
-      logger.warn("Duplicate email detected");
-      throw new DuplicateSubmissionError(600);
+        if (!recentEmailSubmissions.empty) {
+          logger.warn("Duplicate email detected");
+          throw new DuplicateSubmissionError(600);
+        }
+      } catch (dupError) {
+        if (dupError instanceof DuplicateSubmissionError) throw dupError;
+        logger.warn("Firestore duplicate check failed — degrading to Brevo-only", {
+          error: dupError,
+        });
+        db = null;
+      }
     }
 
-    // 4b. IP rate limit (max 5 submissions per hour), atomic across instances
+    // 4b. IP rate limit (max 5 submissions per hour), fails open to memory when Firestore is unavailable
     if (!(await consume(`form:hero_form:${ipHash}`, 5, 3600))) {
       logger.warn("IP rate limit exceeded");
       throw new RateLimitError("IP rate limit exceeded", 3600);
@@ -184,63 +194,61 @@ export async function submitRequest(
     // Without a reCAPTCHA token the address is unverified: store the lead,
     // but never queue or send it an email.
     addBreadcrumb("Saving to Firebase and queueing email");
-    let docRef;
+    let docRef: { id: string; update: (data: Record<string, unknown>) => Promise<unknown> } | undefined;
     let queueId: string | undefined;
 
-    try {
-      [docRef, queueId] = await Promise.all([
-        db.collection("email_submissions").add({
-          email: cleanEmail,
-          name: extractedName,
-          timestamp: now,
-          ipHash: ipHash,
-          userAgent: userAgent,
-          status: "queued",
-          source: "hero_form",
-          submissionId: submissionId,
-          locale: locale || "en",
-          ...(recaptchaVerified ? {} : { recaptcha: recaptchaToken ? ("failed" as const) : ("missing" as const) }),
-        }),
-        recaptchaVerified
-          ? queueEmail(cleanEmail, {
-              source: "hero_form",
-              ipHash,
-              userAgent,
-              locale: locale || "en",
-              personalization: {
-                formType: "hero",
-                recipientName: extractedName, // From email prefix if parseable
-              },
-            })
-          : undefined,
-      ]);
+    if (db) {
+      try {
+        [docRef, queueId] = await Promise.all([
+          db.collection("email_submissions").add({
+            email: cleanEmail,
+            name: extractedName,
+            timestamp: now,
+            ipHash: ipHash,
+            userAgent: userAgent,
+            status: "queued",
+            source: "hero_form",
+            submissionId: submissionId,
+            locale: locale || "en",
+            ...originField(origin),
+            ...(recaptchaVerified ? {} : { recaptcha: recaptchaToken ? ("failed" as const) : ("missing" as const) }),
+          }),
+          recaptchaVerified
+            ? queueEmail(cleanEmail, {
+                source: "hero_form",
+                ipHash,
+                userAgent,
+                locale: locale || "en",
+                personalization: {
+                  formType: "hero",
+                  recipientName: extractedName, // From email prefix if parseable
+                },
+              })
+            : undefined,
+        ]);
 
-      logger.success("Saved to Firebase and queued email", {
-        docId: docRef.id,
-        queueId,
-      });
-    } catch (error) {
-      if (
-        error &&
-        typeof error === "object" &&
-        "message" in error &&
-        (error as Error).message.includes("queue")
-      ) {
-        logger.error("Failed to queue email", error);
-        throw new ServiceError(
-          "Failed to queue email for delivery",
-          "Email queue",
-          true,
-        );
+        logger.success("Saved to Firebase and queued email", {
+          docId: docRef.id,
+          queueId,
+        });
+      } catch (error) {
+        logger.warn("Firestore save/queue failed — degrading to Brevo-only", {
+          error,
+        });
+        docRef = undefined;
+        queueId = undefined;
       }
-      throw error;
     }
 
     // The hero form's only email goes to the submitter, so an unverified
-    // lead ends here: stored, same success response, nothing sent.
+    // lead ends here: stored (when Firestore is up), same success response, nothing sent.
     if (!recaptchaVerified) {
-      if (transaction) {
-        transaction.finish();
+      if (!docRef) {
+        throw new ServiceError(
+          "Database temporarily unavailable",
+          "Firebase",
+          true,
+        );
       }
       logger.success("Submission stored without email (no reCAPTCHA token)", {
         docId: docRef.id,
@@ -252,7 +260,6 @@ export async function submitRequest(
     // 7. ATTEMPT IMMEDIATE SEND (with graceful degradation)
     addBreadcrumb("Attempting immediate email send");
     let messageId: string | undefined;
-    let brevoContactId: number | undefined;
     let immediateSuccess = false;
 
     try {
@@ -306,26 +313,51 @@ export async function submitRequest(
         throw sendError; // Let outer catch block handle it
       }
 
-      // 7b. ADD CONTACT TO BREVO LIST (deferred - non-critical operation)
-      // Note: Contact addition is now handled by the queue processor
-      // This reduces user-facing latency by ~500-1000ms
-      addBreadcrumb("Contact addition deferred to queue processor");
+      // 7b. ADD CONTACT TO BREVO LIST
+      // Normally deferred to the queue processor; when Firestore is unavailable, save directly to Brevo so the lead isn't lost.
+      if (!docRef) {
+        try {
+          await addContactToBrevo({
+            email: cleanEmail,
+            listIds: [BREVO_CONFIG.lists.leads],
+            attributes: {
+              ...(extractedName ? { FIRSTNAME: extractedName } : {}),
+              SOURCE: "hero_form",
+              SIGNUP_DATE: now.toISOString(),
+            },
+            updateEnabled: true,
+          });
+        } catch (contactError) {
+          logger.warn("Failed to add contact to Brevo in fallback mode (non-critical)", {
+            error: contactError,
+          });
+        }
+      } else {
+        addBreadcrumb("Contact addition deferred to queue processor");
+      }
 
       // Update Firebase with success status
-      try {
-        await docRef.update({
-          status: "sent",
-          brevoMessageId: messageId,
-          queueId,
-          // Note: brevoContactId will be added by queue processor
-        });
-        await markQueuedEmailsSent([queueId]);
-      } catch (updateError) {
-        logger.warn("Failed to update Firebase doc (non-critical)", {
-          error: updateError,
-        });
+      if (docRef) {
+        try {
+          await docRef.update({
+            status: "sent",
+            brevoMessageId: messageId,
+            queueId,
+            // Note: brevoContactId will be added by queue processor
+          });
+          if (queueId) await markQueuedEmailsSent([queueId]);
+        } catch (updateError) {
+          logger.warn("Failed to update Firebase doc (non-critical)", {
+            error: updateError,
+          });
+        }
       }
     } catch (emailError) {
+      if (!queueId) {
+        throw emailError instanceof ServiceError
+          ? emailError
+          : new ServiceError("Could not deliver your request right now. Please try again.", "Brevo", true);
+      }
       // GRACEFUL DEGRADATION: Email send failed, but it's queued
       logger.warn("Immediate email send failed, will be processed by queue", {
         error: emailError,
@@ -335,19 +367,21 @@ export async function submitRequest(
       });
 
       // Update Firebase with queued status
-      try {
-        await docRef.update({
-          status: "queued_for_retry",
-          immediateError:
-            emailError instanceof Error
-              ? emailError.message
-              : String(emailError),
-          queueId,
-        });
-      } catch (updateError) {
-        logger.warn("Failed to update Firebase with queue status", {
-          error: updateError,
-        });
+      if (docRef) {
+        try {
+          await docRef.update({
+            status: "queued_for_retry",
+            immediateError:
+              emailError instanceof Error
+                ? emailError.message
+                : String(emailError),
+            queueId,
+          });
+        } catch (updateError) {
+          logger.warn("Failed to update Firebase with queue status", {
+            error: updateError,
+          });
+        }
       }
 
       // Don't throw - we still return success because it's queued
@@ -355,10 +389,6 @@ export async function submitRequest(
 
     // Record duration for logging
     const duration = Date.now() - timer;
-
-    if (transaction) {
-      transaction.finish();
-    }
 
     logger.success("Submission completed", {
       duration,
@@ -370,7 +400,6 @@ export async function submitRequest(
     return {
       success: true,
       messageId: messageId,
-      contactId: brevoContactId,
       queued: !immediateSuccess,
       submissionId,
     };
@@ -386,10 +415,6 @@ export async function submitRequest(
       isRetryable: submissionError.isRetryable,
       duration,
     });
-
-    if (transaction) {
-      transaction.finish();
-    }
 
     return {
       success: false,

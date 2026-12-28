@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { CircleCheck } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 
 const plans = [
   {
@@ -17,7 +17,7 @@ const plans = [
       "Unlimited submissions",
       "Metafield integration",
     ],
-    cta: "Get Started Free",
+    cta: "Get started free",
     featured: false,
   },
   {
@@ -31,7 +31,7 @@ const plans = [
       "Advanced metafield integration",
       "Priority support",
     ],
-    cta: "Start Free Trial",
+    cta: "Start free trial",
     featured: true,
   },
 ];

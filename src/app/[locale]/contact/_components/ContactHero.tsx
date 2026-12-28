@@ -20,6 +20,7 @@ const SLIDES = [
 export default function ContactHero() {
   const t = useTranslations("ContactPage.hero");
   const tStats = useTranslations("ContactPage.stats");
+  const tQuotes = useTranslations("TestimonialsPage.quotes");
   const locale = useLocale();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -87,7 +88,7 @@ export default function ContactHero() {
           <div className="grid gap-4 sm:grid-cols-[1fr_190px]">
             <figure key={`q-${active}`} className="contact-fade flex flex-col justify-between">
               <blockquote className="font-geist text-[15px] leading-relaxed text-white/85 line-clamp-5">
-                &ldquo;{slide.testimonial.quote}&rdquo;
+                &ldquo;{tQuotes(String(slide.testimonial.id))}&rdquo;
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
                 {slide.testimonial.avatarImage ? (

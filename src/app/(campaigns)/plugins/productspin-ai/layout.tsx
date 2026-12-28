@@ -5,7 +5,7 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 export const metadata: Metadata = {
   title: "ProductSpin AI: 360° Product Spins for Shopify",
   description:
-    "Turn product photos into stunning AI images and interactive 360° spin views that convert more visitors into buyers. Install free on Shopify.",
+    "Turn product photos into AI product images and interactive 360° spin views that convert more visitors into buyers. Install free on Shopify.",
   alternates: {
     canonical: "/plugins/productspin-ai",
   },
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
     url: "/plugins/productspin-ai",
     locale: "en_US",
     siteName: "NAVEGaid",
-    title: "ProductSpin AI — AI Product Images & 360° Spins for Shopify",
+    title: "ProductSpin AI: AI product images & 360° spins for Shopify",
     description:
-      "Turn product photos into stunning AI images and interactive 360° spin views that convert more visitors into buyers.",
+      "Turn product photos into AI product images and interactive 360° spin views that convert more visitors into buyers.",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },

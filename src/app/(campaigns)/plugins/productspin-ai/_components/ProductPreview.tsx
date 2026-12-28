@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 import TextHighlight from "@/components/ui/TextHighlight";
 import { useHighlightScrollTrigger } from "../_lib/useHighlightScrollTrigger";
 
@@ -56,7 +56,7 @@ export default function ProdspinProductPreview() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            Turn One Photo Into More Sales
+            Turn one photo into more sales
           </h2>
           <p
             className="section-desc text-gray-600 max-w-xl mx-auto font-geist"
@@ -65,11 +65,11 @@ export default function ProdspinProductPreview() {
             Every photo you upload is a revenue opportunity. Brands using
             360° product views see up to{" "}
             <TextHighlight color="#99f6e4" bold>
-              35% higher add-to-cart rates
+              *35% higher add-to-cart rates
             </TextHighlight>{" "}
             and{" "}
             <TextHighlight color="#99f6e4" bold>
-              25% fewer returns
+              *25% fewer returns
             </TextHighlight>
             .
           </p>
@@ -78,7 +78,7 @@ export default function ProdspinProductPreview() {
         {/* Cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
           <PreviewCard
-            badge="360° Spin Viewer"
+            badge="360° spin viewer"
             badgeColor="#6366f1"
             title="Manage 360° spins across your whole catalog"
             description="Browse your product list, filter what you need, and add or manage a 360° spin in one click."
@@ -87,9 +87,9 @@ export default function ProdspinProductPreview() {
           </PreviewCard>
 
           <PreviewCard
-            badge="AI Image Generation"
+            badge="AI image generation"
             badgeColor="#0d9488"
-            title="Create Stunning 360° Product Views Instantly"
+            title="Create 360° product views in minutes"
             description="Upload a single source image and ProductSpin AI generates all 16 frames automatically — ready to publish straight to your product page."
           >
             <AIGenerationIllustration />
@@ -104,6 +104,13 @@ export default function ProdspinProductPreview() {
             <AnalyticsIllustration />
           </PreviewCard>
         </div>
+
+        <p
+          className="mt-8 text-xs text-gray-400 font-geist"
+          style={{ fontWeight: 400 }}
+        >
+          *Shopify / Business Dasher, 2025
+        </p>
       </div>
     </section>
   );
@@ -367,8 +374,8 @@ function SpinViewerIllustration() {
             Add 360° spin to your product
           </div>
           <div style={{ fontSize: 6.5, color: "#9ca3af", marginTop: 1 }}>
-            By using ProductSpin AI, make your product looks cool and engaging
-            to customers.
+            Use ProductSpin AI to make your products more engaging for
+            customers.
           </div>
         </div>
 

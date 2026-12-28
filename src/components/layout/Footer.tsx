@@ -4,13 +4,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
-import {
-  ArrowRight,
-  Code2,
-  TrendingUp,
-  Palette,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Bot, Code2, TrendingUp, Palette, type LucideIcon, Users, ArrowRightLeft, ScanSearch } from "lucide-react";
 
 // Name the site explicitly so each assistant searches the web instead of answering from memory.
 const ASK_AI_PROMPT = encodeURIComponent(
@@ -20,7 +14,7 @@ const askAiLinks = [
   { name: "ChatGPT", icon: "/ai-logos/chatgpt.svg", href: `https://chatgpt.com/?hints=search&q=${ASK_AI_PROMPT}` },
   { name: "Claude", icon: "/ai-logos/claude.svg", href: `https://claude.ai/new?q=${ASK_AI_PROMPT}` },
   // gemini.google.com ignores query params; Google AI Mode (udm=50) is Gemini-powered and accepts a prompt.
-  { name: "Gemini", icon: "/ai-logos/gemini.svg", href: `https://www.google.com/search?udm=50&q=${ASK_AI_PROMPT}` },
+  { name: "Google AI", icon: "/ai-logos/gemini.svg", href: `https://www.google.com/search?udm=50&q=${ASK_AI_PROMPT}` },
   { name: "Perplexity", icon: "/ai-logos/perplexity.svg", href: `https://www.perplexity.ai/search?q=${ASK_AI_PROMPT}` },
   { name: "Grok", icon: "/ai-logos/grok.svg", href: `https://grok.com/?q=${ASK_AI_PROMPT}` },
 ];
@@ -53,8 +47,12 @@ const footerColumns: FooterColumn[] = [
   {
     titleKey: "sections.services",
     links: [
+      { labelKey: "links.aiAgents", href: "/booking?source=footer&type=ai-ops", icon: Bot },
       { labelKey: "links.development", href: "/pricing", icon: Code2 },
+      { labelKey: "links.hireDevelopers", href: "/services/hire-shopify-developers", icon: Users },
+      { labelKey: "links.shopifyMigration", href: "/services/shopify-migration", icon: ArrowRightLeft },
       { labelKey: "links.growthSeo", href: "/seo-package", icon: TrendingUp },
+      { labelKey: "links.aiReadiness", href: "/services/ai-readiness-check", icon: ScanSearch },
       { labelKey: "links.themes", href: "/our-shopify-themes/fluid-beauty", icon: Palette },
     ],
   },
@@ -71,6 +69,8 @@ const footerColumns: FooterColumn[] = [
     links: [
       { labelKey: "links.aboutUs", href: "/about" },
       { labelKey: "links.testimonials", href: "/testimonials" },
+      { labelKey: "links.caseAutomotive", href: "/case-studies/diagnostic-tools-store-seo" },
+      { labelKey: "links.caseFashion", href: "/case-studies/fashion-boutique-seo" },
       { labelKey: "links.pricing", href: "/pricing" },
       { labelKey: "links.career", href: CAREER_HREF, isExternal: true },
     ],

@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function ScrollToTop() {
+  const tA = useTranslations("A11y");
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -24,7 +26,7 @@ export default function ScrollToTop() {
   return (
     <button
       onClick={scrollToTop}
-      aria-label="Scroll to top"
+      aria-label={tA("scrollToTop")}
       className="fixed bottom-24 right-6 z-50 w-11 h-11 rounded-full bg-accentBlue text-white shadow-lg flex items-center justify-center hover:bg-accentBlue/90 transition-all duration-200 hover:scale-105"
     >
       <ArrowUp className="w-5 h-5" />

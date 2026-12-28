@@ -47,7 +47,9 @@ export function getCompanyFacts(locale: PromptLocale): string {
   if (locale === "de") {
     return `
 Firmenname: NAVEGaid (auch geschrieben „Navegaid").
-Slogan: „Websites und E-Commerce, die Unternehmen wachsen lassen."
+Slogan: „Our Expertise, Your Direction."
+Positionierung: NAVEGaid ist ein Shopify-Partner und eine Agentur für KI-Automatisierung für wachsende Marken, mit 300+ umgesetzten Projekten. Wir bauen und migrieren Shopify-Shops, sorgen mit SEO und KI-Suche für Wachstum und übernehmen Routinearbeit mit AI Ops.
+Mission: „Digitale Systeme und intelligente Tools bauen, mit denen Menschen Online-Geschäfte sicher aufbauen, skalieren und betreiben."
 Gegründet: 2023.
 Bediente Regionen: Weltweit, mit Teampräsenz für englische und deutsche Kunden.
 Hauptwebsite: ${SITE}/de
@@ -58,23 +60,26 @@ Preisseite: ${SITE}/de/pricing
 Testimonials: ${SITE}/de/testimonials
 Blog: ${SITE}/de/blog
 
-Was NAVEGaid macht:
-- Webentwicklung (Marketing-Sites, Unternehmenswebsites, Broschüren-Sites) — auch auf Webflow (kein Wizard-Paket, Angebot über den Schätzungs-Chat)
-- E-Commerce-Entwicklung (Shopify Plus, WooCommerce, individueller E-Commerce)
-- Shopify-Plus-Entwicklung (NAVEGaid ist Shopify-Plus-Partner)
+Was NAVEGaid macht (Kernleistung zuerst):
+- AI Ops: KI-Automatisierung für Ihren Shop, von uns gebaut und monatlich betrieben (auf den eigenen Shop trainierte KI-Agenten für Kundensupport, Produktdaten und Routineabläufe)
 - Geschäftsautomatisierung (Workflows, Integrationen, interne Tools)
-- KI-gesteuerte Tools und Produkte (individuelle KI-Funktionen für Unternehmen)
-- Entwicklung digitaler Produkte (SaaS, Web-Apps, Mobile-Apps)
-- Conversion-Optimierung (CRO an bestehenden Shops/Sites)
+- Shopify-Entwicklung inklusive Shopify Plus (Shop-Builds, Checkout, Apps, B2B, Markets)
+- Migrationen zu Shopify (Produkte, Kunden und Bestellhistorie inklusive)
+- Conversion-Optimierung und SEO an bestehenden Shops
+- Unterstützend: Webentwicklung (Marketing- und Unternehmenswebsites, auch auf Webflow; kein Wizard-Paket, Angebot über den Schätzungs-Chat), WooCommerce und individueller E-Commerce, digitale Produkte (SaaS, Web-Apps)
 
-Wen NAVEGaid bedient: Kleine und mittelständische Unternehmen, Gründer und wachsende Marken — wir helfen, Ideen und Expertise in skalierbare digitale Produkte zu verwandeln.
+Wen NAVEGaid bedient: Wachsende Marken auf Shopify und Marken, die zu Shopify wechseln, vor allem in der DACH-Region und international. NAVEGaid ist offizieller Shopify Partner, aber kein Shopify Plus Partner (niemals behaupten, NAVEGaid sei Shopify Plus Partner).
 
 Ergebnisse (wie auf der Über-uns-Seite): ${deMessages.AboutPage.hero.stats}
 `.trim();
   }
   return `
 Company name: NAVEGaid (also written "Navegaid").
-Tagline: "Websites and Ecommerce That Help Businesses Grow".
+Tagline: "Our Expertise, Your Direction."
+Positioning: NAVEGaid is a Shopify Partner and AI automation agency for growing brands, with 300+ projects delivered. We make Shopify stores AI-ready, then look after them with AI Ops, monthly AI care for the store.
+How it works: 1) free AI-readiness report with a priced fix list (booked through the booking page), or a paid in-depth audit with a call and a fix plan, 2) fix sprint, including migrations to Shopify, 3) AI Ops every month, from €500 a month.
+Vision: "A world where anyone can turn their passion into their profession through digital tools and AI."
+Mission: "To build digital systems and intelligent tools that help people create, scale and operate online businesses with confidence."
 Founded: 2023.
 Areas served: Worldwide, with team presence supporting English and German clients.
 Primary website: ${SITE}/en
@@ -85,16 +90,16 @@ About page: ${SITE}/en/about
 Testimonials: ${SITE}/en/testimonials
 Blog: ${SITE}/en/blog
 
-What NAVEGaid does:
-- Website development (marketing sites, business sites, brochure sites) — including Webflow (no wizard package; quoted through the estimator chat)
-- Ecommerce development (Shopify Plus, WooCommerce, custom ecommerce)
-- Shopify Plus development (NAVEGaid is a Shopify Plus Partner)
+What NAVEGaid does (core first):
+- AI-readiness audit: checks whether AI assistants can read, trust and recommend the store. The report is free and prices each fix
+- AI Ops: monthly AI care for the store, from €500 a month. We keep the product data clean, check how AI shows the store, and watch for problems
 - Business automation (workflows, integrations, internal tools)
-- AI-driven tools and products (custom AI features for client businesses)
-- Digital product development (SaaS, web apps, mobile apps)
-- Conversion optimization (CRO work on existing stores/sites)
+- Shopify development, including Shopify Plus (store builds, checkout, apps, B2B, Markets)
+- Migrations to Shopify (products, customers and order history included)
+- Conversion optimization and SEO on existing stores
+- Supporting: website development (marketing and business sites, including Webflow; no wizard package, quoted through the estimator chat), WooCommerce and custom ecommerce, digital products (SaaS, web apps)
 
-Who NAVEGaid serves: Small and medium businesses, entrepreneurs, and growing brands — helping them transform ideas and expertise into scalable digital products.
+Who NAVEGaid serves: Growing brands on Shopify and brands moving to it, mainly in DACH and internationally. NAVEGaid is an official Shopify Partner, not a Shopify Plus Partner (do not claim NAVEGaid is a Shopify Plus Partner).
 
 Track record (as stated on the about page): ${enMessages.AboutPage.hero.stats}
 `.trim();
@@ -209,7 +214,7 @@ const TEAM: TeamMemberFact[] = [
       "Leitet Strategie, Kundenbeziehungen und Gesamtausrichtung. Gründete NAVEGaid 2023.",
   },
   {
-    name: "Sofiyah",
+    name: "Sofi",
     roleEn: "Client Success Manager",
     roleDe: "Client Success Managerin",
     shortBioEn:
@@ -296,11 +301,11 @@ export function getTeamRoster(locale: PromptLocale): string {
 export function getServicesDetails(locale: PromptLocale): string {
   if (locale === "de") {
     return [
-      `Webentwicklung: Marketing-Sites, Unternehmens-Sites, Multi-Page-Websites mit CMS-Anbindung. Performance-, SEO- und Accessibility-orientiert.`,
-      `E-Commerce: Shopify Plus (Partner-Status), WooCommerce (WordPress) und individuelle Shop-Lösungen — Theme-Anpassung, Produktimport, Plugin-Integration, Payment- und Shipping-Setup.`,
-      `Conversion-Optimierung (CRO): Audit, A/B-Testing-Setup und gezielte Optimierungen an bestehenden Stores oder Sites.`,
+      `AI Ops: KI-Automatisierung für Ihren Shop, von uns gebaut und monatlich betrieben — auf den eigenen Shop trainierte KI-Agenten für Kundensupport, Produktdaten und tägliche Routineabläufe.`,
       `Geschäftsautomatisierung: Workflow-Automatisierung, Drittanbieter-Integrationen (CRM, ERP, Marketing-Tools), interne Tools und Dashboards.`,
-      `KI-Tools: Custom AI Features (Chatbots, Empfehlungen, Inhaltsgenerierung) — eingebettet in bestehende Sites oder als eigenständige Produkte.`,
+      `E-Commerce: Shopify inklusive Shopify Plus, WooCommerce (WordPress) und individuelle Shop-Lösungen — Theme-Anpassung, Produktimport, App-/Plugin-Integration, Payment- und Shipping-Setup.`,
+      `Conversion-Optimierung (CRO): Audit, A/B-Testing-Setup und gezielte Optimierungen an bestehenden Shops oder Websites.`,
+      `Webentwicklung: Marketing-Sites, Unternehmens-Sites, Multi-Page-Websites mit CMS-Anbindung. Performance-, SEO- und Accessibility-orientiert.`,
       `Digital Products: SaaS-Apps, Web-Apps und Mobile-Apps — von der Discovery über MVP bis zum Launch.`,
       `Wartung & Support: Laufende Pflege, Sicherheitsupdates, Performance-Monitoring; Pakete besprechen wir nach Launch.`,
       ``,
@@ -308,11 +313,12 @@ export function getServicesDetails(locale: PromptLocale): string {
     ].join("\n");
   }
   return [
-    `Web development: marketing sites, business sites, multi-page sites with CMS integration. Performance-, SEO-, and accessibility-focused.`,
-    `Ecommerce: Shopify Plus (Partner status), WooCommerce (WordPress), and custom storefronts — theme work, product imports, plugin/app integration, payment and shipping setup.`,
-    `Conversion optimization (CRO): audits, A/B-testing setup, and targeted improvements on existing stores or sites.`,
+    `AI-readiness audit: a free report on how ready a store is for AI shopping, with a price for each fix. A paid, in-depth audit with a call and a fix plan is quoted per store.`,
+    `AI Ops: monthly AI care for the store, from €500 a month. We keep the product data clean, check how AI shows the store, and watch for problems.`,
     `Business automation: workflow automation, third-party integrations (CRM, ERP, marketing tools), internal tools and dashboards.`,
-    `AI tools: custom AI features (chatbots, recommendations, content generation) — embedded in existing sites or as standalone products.`,
+    `Ecommerce: Shopify, including Shopify Plus, WooCommerce (WordPress), and custom storefronts — theme work, product imports, app/plugin integration, payment and shipping setup.`,
+    `Conversion optimization (CRO): audits, A/B-testing setup, and targeted improvements on existing stores or sites.`,
+    `Web development: marketing sites, business sites, multi-page sites with CMS integration. Performance-, SEO-, and accessibility-focused.`,
     `Digital products: SaaS apps, web apps, and mobile apps — discovery → MVP → launch.`,
     `Maintenance & support: ongoing care, security updates, performance monitoring; packages are discussed post-launch.`,
     ``,
@@ -359,10 +365,10 @@ export function getCommonQuestions(locale: PromptLocale): string {
   if (locale === "de") {
     return [
       `Q: Übernehmt ihr Hosting / Domain-Setup?`,
-      `A: Wir setzen Hosting bei Standardanbietern (Vercel, Shopify, dem WordPress-Host des Kunden, etc.) auf und konfigurieren DNS — Hosting selbst rechnen die Anbieter direkt mit dir ab.`,
+      `A: Wir setzen Hosting bei Standardanbietern (Vercel, Shopify, dem WordPress-Host des Kunden, etc.) auf und konfigurieren DNS — Hosting selbst rechnen die Anbieter direkt mit Ihnen ab.`,
       ``,
       `Q: Was passiert nach dem Launch?`,
-      `A: Optional bieten wir Wartungspakete (Updates, Backups, kleine Änderungen) an. Wenn du nichts buchst, übergeben wir die Site sauber dokumentiert.`,
+      `A: Optional bieten wir Wartungspakete (Updates, Backups, kleine Änderungen) an. Wenn Sie nichts buchen, übergeben wir die Site sauber dokumentiert.`,
       ``,
       `Q: Wie viele Revisionen sind enthalten?`,
       `A: Im Wizard-Festpreis sind sinnvolle Revisionsrunden im Scope; größere Änderungen am Scope sind Change-Requests und werden separat abgerechnet.`,

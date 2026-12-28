@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
@@ -26,8 +27,6 @@ const isConfigured = !!SITE_KEY && SITE_KEY !== PLACEHOLDER;
 interface RecaptchaCtxValue {
   /** Force the reCAPTCHA script to start loading (safe to call repeatedly). */
   prime: () => void;
-  /** True once the script tag has been rendered into the DOM. */
-  isPrimed: boolean;
 }
 
 const RecaptchaCtx = createContext<RecaptchaCtxValue | null>(null);
@@ -63,12 +62,16 @@ export function RecaptchaProvider({ children }: { children: ReactNode }) {
     };
   }, [isPrimed]);
 
+  // Never changes: a new value here would make React drop the home sections it has not
+  // hydrated yet (see HomeLate.tsx).
+  const value = useMemo(() => ({ prime }), [prime]);
+
   if (!isConfigured) {
     return <>{children}</>;
   }
 
   return (
-    <RecaptchaCtx.Provider value={{ prime, isPrimed }}>
+    <RecaptchaCtx.Provider value={value}>
       {isPrimed && (
         <Script
           src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`}
@@ -111,7 +114,6 @@ function waitForGrecaptchaReady(timeoutMs = 3000): Promise<boolean> {
  */
 export function useRecaptcha(): {
   execute: (action: string) => Promise<string | null>;
-  isPrimed: boolean;
 } {
   const ctx = useContext(RecaptchaCtx);
 
@@ -131,8 +133,5 @@ export function useRecaptcha(): {
     [ctx],
   );
 
-  return {
-    execute,
-    isPrimed: ctx?.isPrimed ?? false,
-  };
+  return { execute };
 }

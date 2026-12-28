@@ -8,7 +8,6 @@ interface ClientLogo {
   id: string;
   name: string;
   logo: string;
-  about: string;
   url?: string;
   /** Artwork has an opaque white background, so it needs a blend instead of a filter. */
   opaque?: boolean;
@@ -20,21 +19,18 @@ const logos: ClientLogo[] = [
     id: "house-of-geve",
     name: "House of G.EVE",
     logo: "/website-logo/house-of-geve-shopify-client-logo.webp",
-    about: "Fashion label — Shopify storefront and custom theme.",
     url: "https://houseofgeve.com/",
   },
   {
     id: "galeri-labs",
     name: "Galeri Labs",
     logo: "/website-logo/galeri-labs-ecommerce-client-logo.webp",
-    about: "Tech studio — marketing site and ecommerce build.",
     url: "https://galeri.world/",
   },
   {
     id: "mr-zeitarbeit",
     name: "MR Zeitarbeit",
     logo: "/website-logo/mister-zeitarbeit-client-logo.webp",
-    about: "Recruitment agency — multilingual website and applicant flow.",
     url: "https://misterzeitarbeit.de/",
     opaque: true,
   },
@@ -42,28 +38,24 @@ const logos: ClientLogo[] = [
     id: "premlist",
     name: "Premlist",
     logo: "/website-logo/premlist-ecommerce-client-logo.webp",
-    about: "Real estate platform — property listings and lead capture.",
     url: "https://www.premlist.com/",
   },
   {
     id: "atelier-of-faith",
     name: "Atelier of Faith",
     logo: "/website-logo/atelier-of-faith-ecommerce-client-logo.webp",
-    about: "Creative studio — portfolio site and online store.",
     url: "https://www.atelieroffaith.com/",
   },
   {
     id: "morgenfreude",
     name: "MORGENFREUDE",
     logo: "/website-logo/morgenfreude-ecommerce-client-logo.avif",
-    about: "Lifestyle brand — Shopify storefront and brand site.",
     url: "https://morgenfreude.com/",
   },
   {
     id: "sol",
     name: "SOL",
     logo: "/website-logo/sol-eyewear-shopify-client-logo.avif",
-    about: "Eyewear label — Shopify store and product experience.",
     url: "https://mysolstyle.com/",
     opaque: true,
   },
@@ -71,68 +63,58 @@ const logos: ClientLogo[] = [
     id: "hair-deux",
     name: "Hair Deux",
     logo: "/website-logo/hair-deux-ecommerce-client-logo.webp",
-    about: "Beauty salon — booking-led website and online shop.",
     url: "https://usehairdeux.com/",
   },
   {
     id: "lieferbiene",
     name: "Lieferbiene",
     logo: "/website-logo/lieferbiene-ecommerce-client-logo.avif",
-    about: "Delivery service — ordering website and storefront.",
     url: "https://lieferbiene.com/",
   },
   {
     id: "anime-pass",
     name: "Anime Pass",
     logo: "/prodspin-pictures/anime-pass-ecommerce-client-logo.webp",
-    about: "Anime merch store — ecommerce storefront.",
   },
   {
     id: "distylled",
     name: "Distylled",
     logo: "/prodspin-pictures/distylled-ecommerce-client-logo.webp",
-    about: "Spirits brand — ecommerce storefront.",
   },
   {
     id: "zyndicat",
     name: "Zyndicat",
     logo: "/prodspin-pictures/zyndicat-ecommerce-client-logo.webp",
-    about: "Media brand — website and digital storefront.",
   },
   {
     id: "prodspin",
     name: "ProdSpin",
     logo: "/prodspin-pictures/prodspin-logo.webp",
-    about: "Product video tool — marketing site and app landing page.",
     opaque: true,
   },
   {
     id: "shopify",
     name: "Shopify Partner",
     logo: "/logos/shopify-partner-web-development-logo.svg",
-    about: "Commerce platform — custom themes and Shopify Plus builds.",
   },
   {
     id: "webflow",
     name: "Webflow",
     logo: "/logos/webflow-web-development-platform-logo.svg",
-    about: "No-code platform — marketing sites built in Webflow.",
   },
   {
     id: "wix",
     name: "Wix",
     logo: "/logos/wix-web-development-platform-logo.svg",
-    about: "Website platform — Wix builds for small businesses.",
   },
   {
     id: "wordpress",
     name: "WordPress",
     logo: "/logos/wordpress-ecommerce-web-development-logo.svg",
-    about: "CMS platform — WordPress and WooCommerce builds.",
   },
 ];
 
-function LogoCell({ client }: { client: ClientLogo }) {
+function LogoCell({ client, t }: { client: ClientLogo; t: (key: string, values?: Record<string, string>) => string }) {
   const logo = (
     <span className="relative block h-7 w-20 opacity-50 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 sm:h-10 sm:w-40">
       <Image
@@ -156,7 +138,7 @@ function LogoCell({ client }: { client: ClientLogo }) {
           href={client.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Visit ${client.name} website`}
+          aria-label={t("visit", { name: client.name })}
           className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bgDark/60"
         >
           {logo}
@@ -175,7 +157,7 @@ function LogoCell({ client }: { client: ClientLogo }) {
 
       <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-2 text-center opacity-0 sm:px-4 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
         <p className="font-outfit text-sm text-bgDark sm:text-base">{client.name}</p>
-        <p className="mt-1 max-w-[16rem] font-geist text-xs leading-4 text-bgDark/60 sm:text-sm">{client.about}</p>
+        <p className="mt-1 max-w-[16rem] font-geist text-xs leading-4 text-bgDark/60 sm:text-sm">{t(`about.${client.id}`)}</p>
       </div>
     </div>
   );
@@ -196,7 +178,7 @@ export default function TrustedBy() {
             the 18 cells already fill 3-column rows) */}
         <div className="grid grid-cols-3 gap-px bg-bgDark/10 lg:grid-cols-5">
           {logos.map((client) => (
-            <LogoCell key={client.id} client={client} />
+            <LogoCell key={client.id} client={client} t={t} />
           ))}
 
           <div className="flex min-h-[96px] items-center justify-center bg-white px-2 sm:min-h-[132px] sm:px-4">

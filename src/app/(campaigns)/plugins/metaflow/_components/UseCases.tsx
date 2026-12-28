@@ -4,31 +4,31 @@ import { useRef } from "react";
 import { Package, Building2, Briefcase, ShoppingCart } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 
 const useCases = [
   {
     icon: Package,
-    title: "Custom Product Sellers",
+    title: "Custom product sellers",
     description: "Collect customer personalization inputs and uploads.",
     gradient: "linear-gradient(135deg, #10b981, #14b8a6)",
   },
   {
     icon: Building2,
-    title: "B2B & Wholesale",
+    title: "B2B & wholesale",
     description: "Create wholesale order forms and onboarding flows.",
     gradient: "linear-gradient(135deg, #3b82f6, #06b6d4)",
   },
   {
     icon: Briefcase,
-    title: "Service Providers",
+    title: "Service providers",
     description: "Capture booking information and structured requests.",
     gradient: "linear-gradient(135deg, #8b5cf6, #a855f7)",
   },
   {
     icon: ShoppingCart,
-    title: "Any Shopify Store",
-    description: "Replace basic contact forms with powerful custom forms.",
+    title: "Any Shopify store",
+    description: "Replace basic contact forms with forms that collect exactly what you need.",
     gradient: "linear-gradient(135deg, #f97316, #ef4444)",
   },
 ];

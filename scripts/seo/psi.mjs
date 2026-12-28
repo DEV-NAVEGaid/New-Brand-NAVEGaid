@@ -376,8 +376,6 @@ async function main() {
   console.log(`Wrote ${CRUX_FILE} (${cruxRows.length} rows, ${noFieldData} without field data)`);
 }
 
-export { psiRow, cruxRow, psiErrorRow, cruxStatusRow, PSI_HEADER, CRUX_HEADER };
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
     console.error(err);

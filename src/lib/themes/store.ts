@@ -6,8 +6,9 @@ import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { FieldValue, Timestamp, type DocumentData, type DocumentSnapshot } from "firebase-admin/firestore";
 import type { z } from "zod";
 import { initFirebaseAdmin } from "@/lib/firebase/admin";
-import { deletePrivate } from "@/lib/firebase/storage";
+import { deletePrivate, deletePrivatePrefix } from "@/lib/firebase/storage";
 import { storagePathFromSrc } from "@/lib/themes/images";
+import { themeDownloadPrefix } from "@/lib/themes/downloads";
 import { imageSrcs, nextPreviousSlugs, sameText, unusedImages } from "@/lib/themes/rules";
 import { createLogger } from "@/lib/monitoring/logger";
 import {
@@ -114,7 +115,7 @@ const cachedPublishedThemes = unstable_cache(
   },
   // Bump the version when the theme schema gains fields, so copies cached by the previous
   // deploy (which lack them) are never served to the new code.
-  ["published-shopify-themes", "v3"],
+  ["published-shopify-themes", "v4"],
   { tags: [THEMES_TAG], revalidate: 3600 },
 );
 
@@ -164,7 +165,9 @@ export async function getThemeForPreview(slug: string): Promise<ShopifyTheme | u
 
 /** Public pages read through the cache; refresh it after every change. */
 function refreshPublicPages() {
-  revalidateTag(THEMES_TAG, "max");
+  // Expire now, not "max": with stale-while-revalidate the revalidatePath re-renders below
+  // would read the old cached data and keep it for up to an hour.
+  revalidateTag(THEMES_TAG, { expire: 0 });
   revalidatePath("/[locale]/our-shopify-themes", "layout");
   // The homepage showcase reads the same data.
   revalidatePath("/[locale]", "page");
@@ -225,6 +228,22 @@ async function removeUnusedImages(candidates: string[], keep: string[] = []) {
     if (paths.length) await deletePrivate(...paths);
   } catch (error) {
     logger.warn("Theme image cleanup failed", { candidates: uploaded, error: String(error) });
+  }
+}
+
+/**
+ * Deletes the ZIPs of themes that are gone. A replaced ZIP is kept: saved versions still point
+ * at it, so restoring one brings a working download back.
+ */
+async function removeUnusedDownloads(candidates: unknown[]) {
+  const ids = [...new Set(candidates.filter((id): id is string => typeof id === "string"))];
+  if (!ids.length) return;
+  try {
+    const snapshot = await themes().select("download").get();
+    const inUse = new Set(snapshot.docs.map((doc) => doc.get("download")?.id).filter(isPresent));
+    for (const id of ids) if (!inUse.has(id)) await deletePrivatePrefix(themeDownloadPrefix(id));
+  } catch (error) {
+    logger.warn("Theme ZIP cleanup failed", { candidates: ids, error: String(error) });
   }
 }
 
@@ -377,6 +396,7 @@ async function deleteThemes(ids: string[]): Promise<DocumentSnapshot[]> {
         ),
       );
       await removeUnusedImages([...deleted.flatMap((snap) => imageSrcs(snap.data())), ...historySrcs.flat()]);
+      await removeUnusedDownloads(deleted.map((snap) => snap.get("download")?.id));
       refreshPublicPages();
     }
   }

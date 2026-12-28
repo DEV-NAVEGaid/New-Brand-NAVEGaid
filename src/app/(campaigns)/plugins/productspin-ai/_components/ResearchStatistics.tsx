@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 
 const stats = [
   {
@@ -140,7 +140,7 @@ export default function ProdspinResearchStatistics() {
             data-stats-heading
             className="section-title text-white"
           >
-            The Numbers Behind Better Product Pages
+            The numbers behind better product pages
           </h2>
         </div>
 

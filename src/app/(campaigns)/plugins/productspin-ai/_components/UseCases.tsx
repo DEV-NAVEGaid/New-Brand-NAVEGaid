@@ -4,32 +4,32 @@ import { useRef } from "react";
 import { Shirt, Sofa, Watch, Gem } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 import TextHighlight from "@/components/ui/TextHighlight";
 import { useHighlightScrollTrigger } from "../_lib/useHighlightScrollTrigger";
 
 const useCases = [
   {
     icon: Shirt,
-    title: "Fashion & Apparel",
+    title: "Fashion & apparel",
     description: "Let shoppers spin garments 360° to see fit and detail from every angle.",
     gradient: "linear-gradient(135deg, #10b981, #14b8a6)",
   },
   {
     icon: Sofa,
-    title: "Furniture & Home Goods",
+    title: "Furniture & home goods",
     description: "Show scale and craftsmanship with interactive spins instead of static photos.",
     gradient: "linear-gradient(135deg, #3b82f6, #06b6d4)",
   },
   {
     icon: Watch,
-    title: "Electronics & Gadgets",
+    title: "Electronics & gadgets",
     description: "Highlight ports, buttons, and design details customers care about.",
     gradient: "linear-gradient(135deg, #6366f1, #8b5cf6)",
   },
   {
     icon: Gem,
-    title: "Jewelry & Accessories",
+    title: "Jewelry & accessories",
     description: "Generate polished AI product shots without a professional photo studio.",
     gradient: "linear-gradient(135deg, #f97316, #ef4444)",
   },

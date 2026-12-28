@@ -73,6 +73,8 @@ export interface StoreAuditJobRecord {
   readonly error?: string;
   readonly unlocked: boolean;
   readonly emailDigest?: string;
+  /** The visitor asked for a fix quote; the team alert goes out once per audit. */
+  readonly quoteRequestedAt?: Date;
   readonly createdAt: Date;
   readonly updatedAt: Date;
   readonly finishedAt?: Date;

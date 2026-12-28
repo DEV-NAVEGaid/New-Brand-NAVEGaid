@@ -48,10 +48,9 @@ export interface UseAccordionReturn {
   };
   contentProps: {
     "aria-hidden": boolean;
+    inert: boolean;
     style: React.CSSProperties;
   };
-  iconRotation: string;
-  recalculateHeight: () => void;
 }
 
 export function useAccordion({
@@ -122,6 +121,8 @@ export function useAccordion({
   // Content props with inline styles for CSS transitions
   const contentProps = {
     "aria-hidden": !isOpen,
+    // Closed content is hidden from assistive tech, so links inside it must not take focus either.
+    inert: !isOpen,
     style: {
       maxHeight: isOpen ? `${contentHeight}px` : "0px",
       transition: `max-height ${Math.min(duration, Math.max(100, contentHeight * 1.5))}ms ${easing}`,
@@ -130,15 +131,9 @@ export function useAccordion({
     },
   };
 
-  // Icon rotation value (for CSS transform)
-  // Common patterns: 90deg for right chevron, 180deg for down chevron
-  const iconRotation = isOpen ? "rotate(90deg)" : "rotate(0deg)";
-
   return {
     contentRef,
     buttonProps,
     contentProps,
-    iconRotation,
-    recalculateHeight,
   };
 }

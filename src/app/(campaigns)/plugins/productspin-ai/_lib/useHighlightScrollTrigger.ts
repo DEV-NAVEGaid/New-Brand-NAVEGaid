@@ -25,13 +25,7 @@ export function useHighlightScrollTrigger(
               ease: "power3.out",
             });
           },
-          onLeaveBack: () => {
-            gsap.to(highlight, {
-              backgroundSize: "0% 100%",
-              duration: 0.6,
-              ease: "power3.out",
-            });
-          },
+          once: true,
         });
       });
     },

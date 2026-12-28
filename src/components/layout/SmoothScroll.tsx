@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import type Lenis from "lenis";
-import { usePerformanceModeContext } from "@/contexts/PerformanceModeContext";
+import { usePerformanceMode } from "@/lib/hooks/usePerformanceMode";
 
 export default function SmoothScroll({
   children,
@@ -11,7 +11,7 @@ export default function SmoothScroll({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const { isLiteMode } = usePerformanceModeContext();
+  const isLiteMode = usePerformanceMode();
 
   useEffect(() => {
     // Check if mobile/touch device

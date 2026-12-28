@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 import Image from "next/image";
 
 const NAV_LINKS = [
-  { href: "#how-it-works", label: "How it Works" },
+  { href: "#how-it-works", label: "How it works" },
   { href: "#features", label: "Features" },
   { href: "#preview", label: "Product" },
   { href: "#pricing", label: "Pricing" },

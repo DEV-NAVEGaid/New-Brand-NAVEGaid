@@ -24,6 +24,10 @@ export const btnPaper =
 export const btnGhostDark =
   "group inline-flex items-center justify-center gap-3 h-12 px-6 border border-white/20 text-[#FAFAFA] font-geist text-sm tracking-tight transition-colors duration-200 hover:border-white/60 cursor-pointer";
 
+/** Square outline button (light surface). */
+export const btnGhost =
+  "group inline-flex items-center justify-center gap-3 h-12 px-6 border border-black/15 text-[#171719] font-geist text-sm tracking-tight transition-colors duration-200 hover:border-black/40 cursor-pointer";
+
 /** Small square arrow block that sits at the end of a button. */
 export function ArrowBox({ dark = false }: { dark?: boolean }) {
   return (

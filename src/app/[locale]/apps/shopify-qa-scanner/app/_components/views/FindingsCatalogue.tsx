@@ -112,7 +112,7 @@ export function FindingsCatalogue({ findings, report, onOpen }: {
       <header className={styles.pageHead}>
         <div>
           <h1 className={styles.pageTitle}>Findings</h1>
-          <p className={styles.pageIntro}>Review verified findings by category, severity and lifecycle. AI-assisted observations stay in their own clearly labelled group.</p>
+          <p className={styles.pageIntro}>Review verified findings by category, severity and lifecycle. AI-assisted observations stay in their own clearly labeled group.</p>
         </div>
         <button type="button" className={ws.btn} onClick={exportCsv} disabled={rows.length === 0}><Download aria-hidden="true" />Export filtered results</button>
       </header>

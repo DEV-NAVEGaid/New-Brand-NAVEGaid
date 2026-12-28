@@ -3,6 +3,9 @@ import en from "../../../messages/en.json";
 import de from "../../../messages/de.json";
 import { ADDON_OPTIONS, CALCULATOR_CONFIG, WIX_TIERS } from "./pricing-wizard";
 import { SEO_PLANS } from "./seoPackages";
+import { readFileSync } from "node:fs";
+import { PUBLIC_BUDGET } from "@/lib/audit/runner";
+import { ANONYMOUS_SAMPLE_PRODUCTS } from "@/lib/product-optimizer/types";
 
 // The pricing FAQ is hand-written copy that quotes calculator prices. These checks fail
 // if a price in the copy stops matching what the calculator actually charges.
@@ -52,6 +55,36 @@ describe("answer-first copy", () => {
       expect(en.PricingHero.subtitle).toContain(`$${price}`);
       expect(de.PricingHero.subtitle).toMatch(new RegExp(`${price}\\s\\$`));
     }
+  });
+
+  it("home FAQ and llms.txt quote the real prices and tool limits", () => {
+    const homeEn = en.HomeFAQ.items.map((i) => i.answer).join("\n");
+    const homeDe = de.HomeFAQ.items.map((i) => i.answer).join("\n");
+    const llms = readFileSync("public/llms.txt", "utf8");
+    for (const price of basePrices) {
+      expect(homeEn).toContain(`$${price}`);
+      expect(homeDe).toMatch(new RegExp(`${price}\\s\\$`));
+      expect(llms).toContain(`$${price}`);
+    }
+    for (const price of seoPrices) {
+      expect(homeEn).toContain(`€${price}`);
+      expect(homeDe).toMatch(new RegExp(`${price}\\s€`));
+      expect(llms).toContain(`€${price}`);
+    }
+    for (const text of [homeEn, homeDe, llms]) {
+      expect(text).toContain(`${PUBLIC_BUDGET.maxPages} `);
+      expect(text).toContain(`${ANONYMOUS_SAMPLE_PRODUCTS} `);
+    }
+  });
+
+  it("service pages and blog boxes quote only real prices", () => {
+    const text = (m: typeof en | typeof de) => JSON.stringify([m.ServicePages, m.BlogPost.next]);
+    const found = (m: typeof en | typeof de, pattern: RegExp) => [...text(m).matchAll(pattern)].map((x) => toNumber(x[1]));
+    const usd = [found(en, /\$(\d[\d,]*)/g), found(de, /(\d[\d.]*)\s\$/g)];
+    const eur = [found(en, /€(\d[\d,]*)/g), found(de, /(\d[\d.]*)\s€/g)];
+    for (const list of [...usd, ...eur]) expect(list.length).toBeGreaterThan(0);
+    expect(usd.flat().filter((n) => !realUsd.has(n))).toEqual([]);
+    expect(eur.flat().filter((n) => !seoPrices.includes(String(n)))).toEqual([]);
   });
 
   it("SEO hero and cost answer quote every package price", () => {

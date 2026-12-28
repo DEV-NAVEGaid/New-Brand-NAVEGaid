@@ -1,0 +1,67 @@
+# Searches to check the preview photo sources with: npm run outreach:images
+# One per line, written the way the site engine writes them: 2-4 words, the thing itself last.
+# Add "| horizontal" or "| vertical" for an orientation; without one, any orientation.
+# Add a block for each new niche before its prospects go out.
+
+# Florist (rosen-atelier-wien)
+florist rose bouquet | horizontal
+flower shop interior | horizontal
+florist arranging flowers
+wedding bouquet bride | vertical
+
+# Physiotherapy (northgate-physio-leeds)
+physiotherapist treatment knee | horizontal
+physiotherapy clinic room | horizontal
+knee rehabilitation exercise
+massage therapist back
+
+# Dentist
+dentist patient checkup | horizontal
+dental clinic interior | horizontal
+smiling teeth closeup
+
+# Cafe and bakery
+barista coffee pouring | horizontal
+cafe interior wooden | horizontal
+bakery fresh bread
+croissant pastry plate | vertical
+
+# Restaurant
+restaurant dining table | horizontal
+chef plating dish
+wine glass dinner | vertical
+
+# Hair and beauty
+hair salon interior | horizontal
+barber cutting hair
+nail salon manicure
+spa massage stones | horizontal
+
+# Trades
+plumber fixing sink | horizontal
+electrician wiring panel
+roofer roof repair
+painter decorating wall
+garden landscaping lawn | horizontal
+
+# Fitness
+yoga studio class | horizontal
+personal trainer gym
+pilates reformer studio
+
+# Professional services
+accountant office desk | horizontal
+lawyer meeting client
+architect drawing plans
+house exterior modern | horizontal
+
+# Pets
+veterinarian dog checkup | horizontal
+dog grooming salon
+
+# People and places (every niche uses these)
+smiling woman portrait | vertical
+man portrait smiling | vertical
+senior woman portrait | vertical
+team meeting office | horizontal
+city street morning | horizontal

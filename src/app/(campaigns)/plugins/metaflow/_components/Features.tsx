@@ -4,37 +4,37 @@ import { useRef } from "react";
 import { Sparkles, GitBranch, Database, MapPin, BarChart3, Palette } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 
 const features = [
   {
     icon: Sparkles,
-    title: "Easy Form Builder",
-    description: "Drag and drop interface to create forms in minutes without any technical knowledge.",
+    title: "Easy form builder",
+    description: "Build forms in minutes with drag and drop. No technical knowledge needed.",
   },
   {
     icon: GitBranch,
-    title: "Conditional Logic",
-    description: "Show or hide fields based on customer responses for dynamic form experiences.",
+    title: "Conditional logic",
+    description: "Show or hide fields based on each customer's answers.",
   },
   {
     icon: Database,
-    title: "Metafield Integration",
-    description: "Automatically save form data to Shopify metafields for seamless data management.",
+    title: "Metafield integration",
+    description: "Form data is saved to Shopify metafields automatically, right next to your orders and customers.",
   },
   {
     icon: MapPin,
-    title: "Place Anywhere",
-    description: "Embed forms on any page - product pages, checkout, contact pages, or custom locations.",
+    title: "Place anywhere",
+    description: "Embed forms on any page: product pages, checkout, contact pages or custom locations.",
   },
   {
     icon: BarChart3,
-    title: "Submission Dashboard",
-    description: "View and manage all form submissions in one centralized, easy-to-use dashboard.",
+    title: "Submission dashboard",
+    description: "View and manage every form submission in one dashboard.",
   },
   {
     icon: Palette,
-    title: "Fully Customizable",
+    title: "Fully customizable",
     description: "Match your brand with custom styling, colors, fonts, and layout options.",
   },
 ];

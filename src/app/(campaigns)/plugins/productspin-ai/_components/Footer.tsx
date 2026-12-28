@@ -11,12 +11,12 @@ const navigation = {
   ],
   resources: [
     { name: "Documentation", href: "https://doc.navegaid.com/productspin-ai-360", external: true },
-    { name: "Contact Us", href: "https://www.navegaid.com/en/contact", external: true },
+    { name: "Contact us", href: "https://www.navegaid.com/en/contact", external: true },
     { name: "NAVEGaid", href: "https://www.navegaid.com/en", external: true },
   ],
   legal: [
-    { name: "Privacy Policy", href: "https://www.navegaid.com/en/productspin-ai/privacy-policy", external: true },
-    { name: "Terms of Service", href: "https://www.navegaid.com/en/terms", external: true },
+    { name: "Privacy policy", href: "https://www.navegaid.com/en/productspin-ai/privacy-policy", external: true },
+    { name: "Terms of service", href: "https://www.navegaid.com/en/terms", external: true },
   ],
 };
 

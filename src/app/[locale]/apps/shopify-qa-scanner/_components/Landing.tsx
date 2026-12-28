@@ -52,9 +52,9 @@ export interface LandingProps {
   readonly resume: { readonly host: string; readonly onOpen: () => void; readonly onForget: () => void } | null;
 }
 
-function SectionLabel({ index, label, light = false }: { index: string; label: string; light?: boolean }) {
+function SectionLabel({ index, label }: { index: string; label: string }) {
   return (
-    <p className={`${styles.sectionLabel} ${light ? styles.sectionLabelLight : ""}`}>
+    <p className={styles.sectionLabel}>
       <span>{index}</span>
       <i aria-hidden="true" />
       {label}
@@ -110,7 +110,8 @@ function Hero({ copy, domain, onDomainChange, onSubmit, submitting, formError, i
       <div className={styles.heroBackdrop} aria-hidden="true" />
       <div className={styles.heroInner}>
         <h1 id="sqa-hero-title" className={styles.heroTitle}>
-          {copy.heroTitle[0]}
+          {/* Real space before the break so crawlers and screen readers don't join the two sentences. */}
+          {copy.heroTitle[0]}{" "}
           <br />
           {copy.heroTitle[1]}
         </h1>
@@ -301,7 +302,7 @@ function Ai({ copy }: { copy: LandingCopy }) {
       <div className={`${styles.blueInner} ${styles.split}`}>
         <div data-reveal>
           <p className={styles.aiLabel}><Sparkles aria-hidden="true" />{ai.label}</p>
-          <h2 id="sqa-ai" className={styles.h2}>{ai.title[0]}<br />{ai.title[1]}</h2>
+          <h2 id="sqa-ai" className={styles.h2}>{ai.title[0]}{" "}<br />{ai.title[1]}</h2>
           <p className={styles.leadBlue}>{ai.description}</p>
           <span className={styles.blueBadge}>{ai.badge}</span>
         </div>

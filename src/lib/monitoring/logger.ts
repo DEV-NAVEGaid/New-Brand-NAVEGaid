@@ -5,8 +5,6 @@
 
 import { captureError, addBreadcrumb } from "./sentry";
 
-export type LogLevel = "debug" | "info" | "warn" | "error";
-
 interface LogContext {
   submissionId?: string;
   emailHash?: string;
@@ -25,22 +23,6 @@ export class Logger {
 
   constructor(context: LogContext = {}) {
     this.context = context;
-  }
-
-  /**
-   * Create a child logger with additional context
-   */
-  child(additionalContext: LogContext): Logger {
-    return new Logger({ ...this.context, ...additionalContext });
-  }
-
-  /**
-   * Log debug message (development only)
-   */
-  debug(message: string, data?: Record<string, unknown>) {
-    if (process.env.NODE_ENV !== "production") {
-      console.debug(`[DEBUG] ${message}`, { ...this.context, ...data });
-    }
   }
 
   /**
@@ -99,9 +81,4 @@ export class Logger {
 export function createLogger(context?: LogContext): Logger {
   return new Logger(context);
 }
-
-/**
- * Default logger instance
- */
-export const logger = new Logger();
 

@@ -21,12 +21,12 @@ const SCOPES: readonly { value: number | null; label: string }[] = [
   { value: 250, label: "Up to 250 pages" },
   { value: 500, label: "Up to 500 pages" },
   { value: 1000, label: "Up to 1,000 pages" },
-  { value: null, label: "Full catalogue" },
+  { value: null, label: "Full catalog" },
 ];
 
 /** Rough guide only: real duration depends on response times and robots crawl delays. */
 function estimate(limit: number | null): string {
-  if (limit === null) return "Estimated duration: depends on catalogue size; large stores can take an hour or more";
+  if (limit === null) return "Estimated duration: depends on catalog size; large stores can take an hour or more";
   const low = Math.max(2, Math.round((limit * 0.9) / 60));
   const high = Math.max(low + 2, Math.round((limit * 1.8) / 60));
   return `Estimated duration: ${low}–${high} minutes`;
@@ -58,7 +58,7 @@ export function ScanSetup({ profile, billing, themes, initial, busy, onStart, on
   const unpublished = themes.filter((theme) => theme.role !== "MAIN");
   const remaining = billing && !billing.paidTier1Unlimited ? billing.freeScanLimit - billing.scansUsed : null;
   const outOfScans = remaining !== null && remaining <= 0;
-  const scopeLabel = SCOPES.find((scope) => scope.value === pageLimit)?.label ?? "Full catalogue";
+  const scopeLabel = SCOPES.find((scope) => scope.value === pageLimit)?.label ?? "Full catalog";
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -194,7 +194,7 @@ export function ScanSetup({ profile, billing, themes, initial, busy, onStart, on
           <small style={{ color: "#66736d", fontSize: 12 }}>{estimate(pageLimit)}</small>
           <ul className={styles.scopeList}>
             <li><SquareCheckBig aria-hidden="true" />Homepage and navigation<span>Always</span></li>
-            <li><SquareCheckBig aria-hidden="true" />Products and collections<span>From the catalogue</span></li>
+            <li><SquareCheckBig aria-hidden="true" />Products and collections<span>From the catalog</span></li>
             <li><SquareCheckBig aria-hidden="true" />Pages, blog and policies<span>From links and sitemap</span></li>
             <li><SquareCheckBig aria-hidden="true" />Locale variants<span>When published</span></li>
           </ul>

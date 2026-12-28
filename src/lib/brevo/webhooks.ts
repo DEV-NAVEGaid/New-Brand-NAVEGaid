@@ -33,6 +33,12 @@ export function verifyWebhookSecret(providedSecret?: string): boolean {
   const expectedSecret = process.env.BREVO_WEBHOOK_SECRET;
   
   if (!expectedSecret) {
+    if (process.env.NODE_ENV === "production") {
+      // Fail closed like requireAdmin/isCronAuthorized: without this a
+      // production deploy silently accepts forged lead-status updates.
+      logger.error("BREVO_WEBHOOK_SECRET not configured - rejecting webhook");
+      return false;
+    }
     logger.warn("BREVO_WEBHOOK_SECRET not configured - webhook verification disabled");
     return true; // Allow if not configured (development mode)
   }

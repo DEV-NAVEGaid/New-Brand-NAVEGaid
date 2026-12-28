@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
 import ContactHero from "./_components/ContactHero";
 import ContactFormSection from "./_components/ContactFormSection";
@@ -31,7 +31,7 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/contact`,
@@ -52,12 +52,13 @@ export default async function ContactPage({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "ContactPage.faq" });
 
-  const faqItems = Array.from({ length: 9 }, (_, i) => ({
+  const rawItems = t.raw("items") as Array<{ question: string; answer: string; jsonLdAnswer?: string }>;
+  const faqItems = rawItems.map((item) => ({
     "@type": "Question" as const,
-    name: t(`items.${i}.question`),
+    name: item.question,
     acceptedAnswer: {
       "@type": "Answer" as const,
-      text: t(`items.${i}.answer`),
+      text: (item.jsonLdAnswer ?? item.answer).replace(/\[(.+?)\]\(.+?\)/g, "$1"),
     },
   }));
 

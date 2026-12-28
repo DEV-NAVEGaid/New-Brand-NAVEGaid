@@ -33,13 +33,14 @@ import {
 } from "@/lib/product-optimizer/types";
 import { type OptimizerCopy, type OptimizerFeature, type OptimizerLocale } from "../copy";
 import { enter } from "@/lib/utils/enter";
+import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import styles from "./ProductOptimizer.module.css";
 
 type View = "idle" | "overLimit" | "processing" | "results" | "error";
 type Phase = "uploading" | "parsing" | "optimizing" | "done";
 type Session = { id: string; token: string };
 type Notice = "daily" | "burst" | "size" | "invalid" | null;
-type ApiError = { error?: string; code?: string; count?: number };
+type ApiError = { error?: string; code?: string };
 type OverLimit = { file: File; count: number };
 type Quota = { runsLeft: number; runsPerDay: number };
 type StoredRun = Session & { file: string; savedAt: number; email?: string };
@@ -701,6 +702,12 @@ export function ProductOptimizer({
         <OverLimitPanel copy={copy} locale={locale} overLimit={overLimit} onTry={() => void optimizeFirst()} />
       )}
       {isLanding && <FeatureGrid copy={copy} locale={locale} afterPanel={view === "overLimit"} />}
+      {isLanding && (
+        <section className={styles.features} aria-labelledby="optimizer-faq">
+          <h2 id="optimizer-faq" className={styles.featuresTitle}>{copy.faq.title}</h2>
+          <FAQAccordion items={copy.faq.items} className="mt-6 max-w-3xl" />
+        </section>
+      )}
       {modalOpen && session && (
         <UnlockGate
           copy={copy}

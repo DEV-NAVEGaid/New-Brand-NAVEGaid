@@ -2,7 +2,9 @@
  * Platform type definitions for Calendly routing
  */
 
-export type PlatformId = "shopify" | "wordpress" | "wix" | "webflow" | "custom";
+import type { LucideIcon } from "lucide-react";
+
+export type PlatformId = "ai-ops" | "shopify" | "wordpress" | "wix" | "webflow" | "custom";
 
 export interface Platform {
   id: PlatformId;
@@ -10,6 +12,7 @@ export interface Platform {
   logo?: string;
   logoWidth?: number;
   logoHeight?: number;
-  isIcon?: boolean;
+  /** Drawn instead of a logo. */
+  icon?: LucideIcon;
   calendlyUrl: string;
 }

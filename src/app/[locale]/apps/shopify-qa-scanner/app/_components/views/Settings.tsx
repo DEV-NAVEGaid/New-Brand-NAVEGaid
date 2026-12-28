@@ -84,7 +84,7 @@ export function Settings({ profile, billing, saved, onUpgrade, onClearSetup }: {
               <dl className={styles.dl}>
                 <div><dt>Tier</dt><dd>{saved.tier === "visual" ? "Tier 2 · Visual" : "Tier 1 · Automated"}</dd></div>
                 <div><dt>Target</dt><dd>{saved.target === "preview" ? "Theme preview" : "Live storefront"}</dd></div>
-                <div><dt>Crawl scope</dt><dd>{saved.pageLimit ? `Up to ${saved.pageLimit} pages` : "Full catalogue"}</dd></div>
+                <div><dt>Crawl scope</dt><dd>{saved.pageLimit ? `Up to ${saved.pageLimit} pages` : "Full catalog"}</dd></div>
               </dl>
               <button type="button" className={ws.btn} style={{ marginTop: 14 }} onClick={onClearSetup}>Clear saved setup</button>
             </>

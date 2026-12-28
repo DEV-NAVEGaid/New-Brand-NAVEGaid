@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
 import AboutIntro from "./_components/AboutIntro";
 import WhyWeExist from "./_components/WhyWeExist";
@@ -24,7 +24,7 @@ export async function generateMetadata({
     description: t("description"),
     keywords: [
       "about NAVEGaid",
-      "Shopify Plus Partner team",
+      "Shopify Partner and AI automation team",
       "e-commerce development team",
       "web development agency",
       "Shopify experts",
@@ -36,7 +36,7 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage(locale)],
     },
     alternates: {
       canonical: `/${locale}/about`,

@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
@@ -23,22 +23,23 @@ export default function BlogGrid() {
   const t = useTranslations("BlogPage");
   const locale = useLocale();
   const blogPosts = useMemo(() => getPostsForLocale(locale), [locale]);
-  const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
-  const categoryParam = searchParams.get("category") as BlogCategory | null;
-  const initialCategory =
-    categoryParam && categories.includes(categoryParam) ? categoryParam : "all";
-
-  const [activeCategory, setActiveCategory] = useState<BlogCategory>(initialCategory);
+  const [activeCategory, setActiveCategory] = useState<BlogCategory>("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [sort, setSort] = useState<"newest" | "oldest">("newest");
+
+  // Read after loading, not with useSearchParams: the page is prebuilt with every post in its HTML.
+  useEffect(() => {
+    const category = new URLSearchParams(window.location.search).get("category") as BlogCategory | null;
+    if (category && categories.includes(category)) setActiveCategory(category);
+  }, []);
 
   const handleCategoryChange = useCallback(
     (cat: BlogCategory) => {
       setActiveCategory(cat);
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(window.location.search);
       if (cat === "all") {
         params.delete("category");
       } else {
@@ -47,7 +48,7 @@ export default function BlogGrid() {
       const query = params.toString();
       router.replace(`${pathname}${query ? `?${query}` : ""}`, { scroll: false });
     },
-    [searchParams, router, pathname]
+    [router, pathname]
   );
 
   const gridRef = useRef<HTMLDivElement>(null);

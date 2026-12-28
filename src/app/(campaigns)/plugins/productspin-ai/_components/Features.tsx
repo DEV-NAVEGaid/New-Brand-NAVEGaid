@@ -4,14 +4,14 @@ import { useRef } from "react";
 import { ImageIcon, RotateCw, Layers, BarChart3, Puzzle, Coins } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "react-intersection-observer";
+import { useInView } from "@/lib/hooks/useInView";
 import TextHighlight from "@/components/ui/TextHighlight";
 import { useHighlightScrollTrigger } from "../_lib/useHighlightScrollTrigger";
 
 const features = [
   {
     icon: ImageIcon,
-    title: "AI Image Generation",
+    title: "AI image generation",
     description: (
       <>
         AI-enhanced product images drive{" "}
@@ -24,17 +24,17 @@ const features = [
   },
   {
     icon: RotateCw,
-    title: "360° Product Spin",
+    title: "360° product spin",
     description: "Upload your product images and create interactive 360° spin views in minutes.",
   },
   {
     icon: Layers,
-    title: "Unlimited Products",
+    title: "Unlimited products",
     description: "Add 360° spins and AI-generated images to as many products as you need.",
   },
   {
     icon: BarChart3,
-    title: "Analytics Dashboard",
+    title: "Analytics dashboard",
     description: (
       <>
         <TextHighlight color="#99f6e4" bold>
@@ -46,12 +46,12 @@ const features = [
   },
   {
     icon: Puzzle,
-    title: "Easy Theme Integration",
+    title: "Easy theme integration",
     description: "Enable ProductSpin AI as an app embed in your Online Store 2.0 theme — no code required.",
   },
   {
     icon: Coins,
-    title: "Flexible Tokens",
+    title: "Flexible tokens",
     description: "Top up anytime with token add-on packs when you need more AI generations.",
   },
 ];

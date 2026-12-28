@@ -1,18 +1,12 @@
 "use client";
 
-import { useMemo, type ReactNode } from "react";
-import dynamic from "next/dynamic";
+import type { ReactNode } from "react";
+import Image from "next/image";
 import { ArrowRightLeft, Blocks, Bot, LayoutTemplate, Search, ShoppingBag, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import type { CurveFlowItem } from "@/components/backgrounds/CurveFlowCarousel";
-
-// WebGL gallery, client-only and split out of the page bundle. The placeholder holds roughly
-// the gallery's height (card row plus the curve at the edges) so nothing shifts when it loads.
-const CurveFlowCarousel = dynamic(() => import("@/components/backgrounds/CurveFlowCarousel"), {
-  ssr: false,
-  loading: () => <div className="h-[calc(72vw*1.48+40px)] md:h-[calc(42vw*1.48+40px)] min-[1200px]:h-[calc(30vw*1.48+40px)]" />,
-});
+import LoopRail, { RAIL_EASE } from "@/components/ui/LoopRail";
+import { cn } from "@/lib/utils/cn";
 
 const BG = "#ffffff";
 
@@ -23,6 +17,60 @@ const RESULTS = [
   { key: "satisfaction", image: "/desktop-web-screenshots-resized/aboutalexa-desktop-website-design.webp" },
   { key: "retention", image: "/desktop-web-screenshots-resized/atelier-of-faith-desktop-store-design.webp" },
 ] as const;
+
+type ResultKey = (typeof RESULTS)[number]["key"];
+
+/** Same card as the "What we do" rail: screenshot and figure on top, caption panel rising in below. */
+function ResultCard({
+  resultKey,
+  image,
+  active,
+  onSelect,
+}: {
+  resultKey: ResultKey;
+  image: string;
+  active: boolean;
+  onSelect: () => void;
+}) {
+  const t = useTranslations("WhoWeAre");
+
+  return (
+    <article
+      aria-hidden={!active}
+      onClick={active ? undefined : onSelect}
+      className={cn(
+        "relative w-[300px] shrink-0 transition-opacity duration-[550ms] ease-out sm:w-[340px] lg:w-[380px]",
+        active ? "opacity-100" : "cursor-pointer opacity-45",
+      )}
+    >
+      <div className="relative transition-transform duration-[450ms] hover:translate-y-1.5">
+        {/* The 11:10 frame plus 130px of extra height. */}
+        <div className="relative h-[calc(300px*10/11+130px)] overflow-hidden rounded-xs bg-white sm:h-[calc(340px*10/11+130px)] lg:h-[calc(380px*10/11+130px)]">
+          <Image
+            src={image}
+            alt={t(`results.items.${resultKey}.alt`)}
+            fill
+            sizes="(min-width: 1024px) 380px, (min-width: 640px) 340px, 300px"
+            className="pointer-events-none object-cover object-top"
+            draggable={false}
+          />
+        </div>
+
+        <div
+          className={cn(
+            "mt-3 transition-[opacity,transform] duration-[550ms]",
+            active ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
+          )}
+          style={{ transitionTimingFunction: `ease, ${RAIL_EASE}` }}
+        >
+          <p className="font-geist text-sm font-medium leading-[1.4] text-gray-900">
+            {t(`results.items.${resultKey}.caption`)}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 /** Inline tag in the introduction: icon plus words in a light box, linking to that service. */
 function Chip({ icon: Icon, href, children }: { icon: LucideIcon; href: string; children: ReactNode }) {
@@ -39,21 +87,10 @@ function Chip({ icon: Icon, href, children }: { icon: LucideIcon; href: string; 
 
 /**
  * "Who we are": a centred introduction with inline tags for what we do, then a gallery of
- * results on a row that curves away at the edges.
+ * results on the same looped rail as "What we do".
  */
 export default function WhoWeAre() {
   const t = useTranslations("WhoWeAre");
-
-  const results = useMemo<CurveFlowItem[]>(
-    () =>
-      RESULTS.map(({ key, image }) => ({
-        image,
-        figure: t(`results.items.${key}.figure`),
-        caption: t(`results.items.${key}.caption`),
-        alt: t(`results.items.${key}.alt`),
-      })),
-    [t],
-  );
 
   return (
     <section id="who-we-are" className="scroll-mt-24 pb-16 md:pb-24" style={{ backgroundColor: BG }}>
@@ -111,7 +148,21 @@ export default function WhoWeAre() {
             {t("results.title")}
           </h3>
         </div>
-        <CurveFlowCarousel items={results} background={BG} label={t("results.title")} className="mt-6 md:mt-8" />
+        <LoopRail
+          count={RESULTS.length}
+          label={t("results.title")}
+          headerLabel={t("results.railLabel")}
+          liveText={(i) => t(`results.items.${RESULTS[i].key}.caption`)}
+          className="pt-6 md:pt-8"
+          renderSlide={({ index, active, onSelect }) => (
+            <ResultCard
+              resultKey={RESULTS[index].key}
+              image={RESULTS[index].image}
+              active={active}
+              onSelect={onSelect}
+            />
+          )}
+        />
       </div>
     </section>
   );
