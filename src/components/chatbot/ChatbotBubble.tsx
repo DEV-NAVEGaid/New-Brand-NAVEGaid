@@ -103,6 +103,16 @@ export function ChatbotBubble() {
     return () => window.removeEventListener(LIVE_CHAT_EVENT, handler);
   }, []);
 
+  // On phones the bubble stays away from the first screen, where it covered the hero's own
+  // button at some screen heights. It appears once the visitor scrolls.
+  const [hasScrolled, setHasScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setHasScrolled(window.scrollY > window.innerHeight * 0.4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // A visitor who already talked to the team gets Chatwoot loaded (hidden) on
   // every page, so an agent's reply still surfaces after a reload instead of
   // waiting until they click "Connect with team" again.
@@ -161,7 +171,9 @@ export function ChatbotBubble() {
         className={`fixed bottom-6 max-md:bottom-20 right-6 z-overlay w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-200 ${
           isLiveChatOpen
             ? "opacity-0 pointer-events-none scale-90"
-            : "opacity-100 scale-100"
+            : hasScrolled || isOpen
+              ? "opacity-100 scale-100"
+              : "opacity-100 scale-100 max-md:invisible max-md:opacity-0 max-md:scale-90"
         } ${
           isOpen
             ? "bg-gray-800 hover:bg-gray-700"
