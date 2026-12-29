@@ -6,11 +6,13 @@ import type { PlatformId } from "./pricing-wizard";
 import {
   PLATFORMS,
   WIX_TIERS,
+  ADDON_OPTIONS,
   CALCULATOR_CONFIG,
   getStartingPrice,
 } from "./pricing-wizard";
 
 import { SEO_PLANS } from "./seoPackages";
+import { formatEuro } from "@/lib/currency/convert";
 import {
   ANONYMOUS_SAMPLE_PRODUCTS,
   EMAIL_UNLOCK_MAX_PRODUCTS,
@@ -48,7 +50,9 @@ export function getCompanyFacts(locale: PromptLocale): string {
     return `
 Firmenname: NAVEGaid (auch geschrieben „Navegaid").
 Slogan: „Our Expertise, Your Direction."
-Positionierung: NAVEGaid ist ein Shopify-Partner und eine Agentur für KI-Automatisierung für wachsende Marken, mit 300+ umgesetzten Projekten. Wir bauen und migrieren Shopify-Shops, sorgen mit SEO und KI-Suche für Wachstum und übernehmen Routinearbeit mit AI Ops.
+Positionierung: NAVEGaid ist ein Shopify-Partner und eine Agentur für KI-Automatisierung für wachsende Marken, mit 300+ umgesetzten Projekten. Wir machen Shopify-Shops bereit für KI und betreuen sie danach mit AI Ops, der monatlichen KI-Betreuung für den Shop.
+So läuft es ab: 1) kostenloser KI-Bericht mit Preisen für jede Korrektur (über die Buchungsseite), oder ein bezahltes, ausführliches Audit mit Gespräch und Maßnahmenplan, 2) Korrektur-Sprint, bei Bedarf mit Migration, 3) AI Ops jeden Monat, ab 500 € im Monat.
+Vision: „Eine Welt, in der jeder Mensch seine Leidenschaft mit digitalen Werkzeugen und KI zum Beruf machen kann."
 Mission: „Digitale Systeme und intelligente Tools bauen, mit denen Menschen Online-Geschäfte sicher aufbauen, skalieren und betreiben."
 Gegründet: 2023.
 Bediente Regionen: Weltweit, mit Teampräsenz für englische und deutsche Kunden.
@@ -61,10 +65,11 @@ Testimonials: ${SITE}/de/testimonials
 Blog: ${SITE}/de/blog
 
 Was NAVEGaid macht (Kernleistung zuerst):
-- AI Ops: KI-Automatisierung für Ihren Shop, von uns gebaut und monatlich betrieben (auf den eigenen Shop trainierte KI-Agenten für Kundensupport, Produktdaten und Routineabläufe)
+- KI-Audit: prüft, ob KI-Assistenten den Shop lesen, ihm vertrauen und ihn empfehlen können. Der Bericht ist kostenlos und nennt einen Preis für jede Korrektur
+- AI Ops: monatliche KI-Betreuung für Ihren Shop, ab 500 € im Monat. Wir halten die Produktdaten sauber, prüfen, wie KI den Shop darstellt, und behalten Probleme im Blick
 - Geschäftsautomatisierung (Workflows, Integrationen, interne Tools)
 - Shopify-Entwicklung inklusive Shopify Plus (Shop-Builds, Checkout, Apps, B2B, Markets)
-- Migrationen zu Shopify (Produkte, Kunden und Bestellhistorie inklusive)
+- Migrationen zwischen Shopify, WooCommerce, Wix und anderen Plattformen, in jede Richtung (Produkte, Kunden, Inhalte und Weiterleitungen; alte Bestellungen brauchen eine eigene App und ein separates Angebot)
 - Conversion-Optimierung und SEO an bestehenden Shops
 - Unterstützend: Webentwicklung (Marketing- und Unternehmenswebsites, auch auf Webflow; kein Wizard-Paket, Angebot über den Schätzungs-Chat), WooCommerce und individueller E-Commerce, digitale Produkte (SaaS, Web-Apps)
 
@@ -77,7 +82,7 @@ Ergebnisse (wie auf der Über-uns-Seite): ${deMessages.AboutPage.hero.stats}
 Company name: NAVEGaid (also written "Navegaid").
 Tagline: "Our Expertise, Your Direction."
 Positioning: NAVEGaid is a Shopify Partner and AI automation agency for growing brands, with 300+ projects delivered. We make Shopify stores AI-ready, then look after them with AI Ops, monthly AI care for the store.
-How it works: 1) free AI-readiness report with a priced fix list (booked through the booking page), or a paid in-depth audit with a call and a fix plan, 2) fix sprint, including migrations to Shopify, 3) AI Ops every month, from €500 a month.
+How it works: 1) free AI-readiness report with a priced fix list (booked through the booking page), or a paid in-depth audit with a call and a fix plan, 2) fix sprint, with a migration if needed, 3) AI Ops every month, from €500 a month.
 Vision: "A world where anyone can turn their passion into their profession through digital tools and AI."
 Mission: "To build digital systems and intelligent tools that help people create, scale and operate online businesses with confidence."
 Founded: 2023.
@@ -95,7 +100,7 @@ What NAVEGaid does (core first):
 - AI Ops: monthly AI care for the store, from €500 a month. We keep the product data clean, check how AI shows the store, and watch for problems
 - Business automation (workflows, integrations, internal tools)
 - Shopify development, including Shopify Plus (store builds, checkout, apps, B2B, Markets)
-- Migrations to Shopify (products, customers and order history included)
+- Migrations between Shopify, WooCommerce, Wix and other platforms, in either direction (products, customers, content and redirects; old orders need a separate app and quote)
 - Conversion optimization and SEO on existing stores
 - Supporting: website development (marketing and business sites, including Webflow; no wizard package, quoted through the estimator chat), WooCommerce and custom ecommerce, digital products (SaaS, web apps)
 
@@ -110,7 +115,8 @@ export function getPlatformOfferings(locale: PromptLocale): string {
     const desc =
       locale === "de" ? PLATFORM_DESCRIPTIONS_DE[p.id] : p.description;
     const link = getPricingDeepLink(p.id, locale);
-    const start = getStartingPrice(p.id);
+    const startingPrice = getStartingPrice(p.id);
+    const start = startingPrice && formatEuro(startingPrice, locale);
     if (locale === "de") {
       const startStr = start ? ` Ab ${start}.` : "";
       return `- ${p.name}: ${desc}.${startStr} Wizard: ${link}`;
@@ -124,50 +130,54 @@ export function getStarterPackages(locale: PromptLocale): string {
   const [wixBasic, wixStandard, wixPremium] = WIX_TIERS;
   const sho = CALCULATOR_CONFIG.shopify;
   const wp = CALCULATOR_CONFIG.wordpress;
+  const eur = (amount: number) => formatEuro(amount, locale);
+  const [shoImportLow, shoImportHigh] = [sho.productImportTiers[0], sho.productImportTiers.at(-1)!].map((tier) => eur(tier.price));
+  const [wpImportLow, wpImportHigh] = [wp.productImportTiers[0], wp.productImportTiers.at(-1)!].map((tier) => eur(tier.price));
+  const addon = Object.fromEntries(ADDON_OPTIONS.map((a) => [a.id, eur(a.price)]));
 
   if (locale === "de") {
     return [
       `Wix-Tiers (Festpreis, schnelle Lieferung):`,
-      `  - Basic: ${wixBasic.price} $ — 5 Seiten, Lieferung 2–3 Tage`,
-      `  - Standard: ${wixStandard.price} $ — 6–10 Seiten, UI/UX-Verbesserungen, CMS-Integration, Lieferung 5–7 Tage`,
-      `  - Premium: ${wixPremium.price} $ — Standard plus Automatisierungs-Setup und individueller Code, Lieferung 7–10 Tage`,
+      `  - Basic: ${eur(wixBasic.price)} — 5 Seiten, Lieferung 2–3 Tage`,
+      `  - Standard: ${eur(wixStandard.price)} — 6–10 Seiten, UI/UX-Verbesserungen, CMS-Integration, Lieferung 5–7 Tage`,
+      `  - Premium: ${eur(wixPremium.price)} — Standard plus Automatisierungs-Setup und individueller Code, Lieferung 7–10 Tage`,
       ``,
-      `Shopify (ab ${sho.basePrice} $ Basispreis):`,
-      `  - Zusätzliche Seiten: ${sho.additionalPagePrice} $ pro Seite`,
-      `  - Plugin-Setup: ${sho.pluginPrice} $ pro Plugin`,
-      `  - Produktimport: ab 50 $ (1–100 Produkte) bis 200 $ (1.000+)`,
-      `  - Add-ons: SEO-Setup 150 $, Speed 100 $, Analytics 75 $, App-Integrationen 125 $`,
+      `Shopify (ab ${eur(sho.basePrice)} Basispreis):`,
+      `  - Zusätzliche Seiten: ${eur(sho.additionalPagePrice)} pro Seite`,
+      `  - Plugin-Setup: ${eur(sho.pluginPrice)} pro Plugin`,
+      `  - Produktimport: ab ${shoImportLow} (1–100 Produkte) bis ${shoImportHigh} (1.000+)`,
+      `  - Add-ons: SEO-Setup ${addon.seo}, Speed ${addon.speed}, Analytics ${addon.analytics}, App-Integrationen ${addon.integrations}`,
       ``,
-      `WordPress mit WooCommerce (ab ${wp.basePrice} $ Basispreis):`,
-      `  - Zusätzliche Seiten: ${wp.additionalPagePrice} $ pro Seite`,
-      `  - Plugin-Setup: ${wp.pluginPrice} $ pro Plugin`,
-      `  - Produktimport: ab 70 $ (1–100 Produkte) bis 300 $ (1.000+)`,
-      `  - Add-ons: SEO-Setup 150 $, Speed 100 $, Analytics 75 $, App-Integrationen 125 $`,
+      `WordPress mit WooCommerce (ab ${eur(wp.basePrice)} Basispreis):`,
+      `  - Zusätzliche Seiten: ${eur(wp.additionalPagePrice)} pro Seite`,
+      `  - Plugin-Setup: ${eur(wp.pluginPrice)} pro Plugin`,
+      `  - Produktimport: ab ${wpImportLow} (1–100 Produkte) bis ${wpImportHigh} (1.000+)`,
+      `  - Add-ons: SEO-Setup ${addon.seo}, Speed ${addon.speed}, Analytics ${addon.analytics}, App-Integrationen ${addon.integrations}`,
       ``,
       `Custom Code:`,
-      `  - Kein fester Wizard-Preis. Verwende den Schätzungs-Chat (Custom-Tier 400 $ – 12.000 $).`,
+      `  - Kein fester Wizard-Preis. Verwende den Schätzungs-Chat (Custom-Tier 370–11.200 €).`,
     ].join("\n");
   }
   return [
     `Wix tiers (fixed-price, fast delivery):`,
-    `  - Basic: $${wixBasic.price} — 5 pages, delivered in 2–3 days`,
-    `  - Standard: $${wixStandard.price} — 6–10 pages, UI/UX improvements, CMS integration, delivered in 5–7 days`,
-    `  - Premium: $${wixPremium.price} — Standard plus automation setup and custom code, delivered in 7–10 days`,
+    `  - Basic: ${eur(wixBasic.price)} — 5 pages, delivered in 2–3 days`,
+    `  - Standard: ${eur(wixStandard.price)} — 6–10 pages, UI/UX improvements, CMS integration, delivered in 5–7 days`,
+    `  - Premium: ${eur(wixPremium.price)} — Standard plus automation setup and custom code, delivered in 7–10 days`,
     ``,
-    `Shopify (from $${sho.basePrice} base):`,
-    `  - Additional pages: $${sho.additionalPagePrice} each`,
-    `  - Plugin setup: $${sho.pluginPrice} per plugin`,
-    `  - Product import: from $50 (1–100 products) up to $200 (1,000+)`,
-    `  - Add-ons: SEO setup $150, speed $100, analytics $75, app integrations $125`,
+    `Shopify (from ${eur(sho.basePrice)} base):`,
+    `  - Additional pages: ${eur(sho.additionalPagePrice)} each`,
+    `  - Plugin setup: ${eur(sho.pluginPrice)} per plugin`,
+    `  - Product import: from ${shoImportLow} (1–100 products) up to ${shoImportHigh} (1,000+)`,
+    `  - Add-ons: SEO setup ${addon.seo}, speed ${addon.speed}, analytics ${addon.analytics}, app integrations ${addon.integrations}`,
     ``,
-    `WordPress with WooCommerce (from $${wp.basePrice} base):`,
-    `  - Additional pages: $${wp.additionalPagePrice} each`,
-    `  - Plugin setup: $${wp.pluginPrice} per plugin`,
-    `  - Product import: from $70 (1–100 products) up to $300 (1,000+)`,
-    `  - Add-ons: SEO setup $150, speed $100, analytics $75, app integrations $125`,
+    `WordPress with WooCommerce (from ${eur(wp.basePrice)} base):`,
+    `  - Additional pages: ${eur(wp.additionalPagePrice)} each`,
+    `  - Plugin setup: ${eur(wp.pluginPrice)} per plugin`,
+    `  - Product import: from ${wpImportLow} (1–100 products) up to ${wpImportHigh} (1,000+)`,
+    `  - Add-ons: SEO setup ${addon.seo}, speed ${addon.speed}, analytics ${addon.analytics}, app integrations ${addon.integrations}`,
     ``,
     `Custom Code:`,
-    `  - No fixed wizard pricing. Use the estimator chat (custom tier $400–$12,000).`,
+    `  - No fixed wizard pricing. Use the estimator chat (custom tier €370–€11,200).`,
   ].join("\n");
 }
 
@@ -267,6 +277,20 @@ const TEAM: TeamMemberFact[] = [
     shortBioDe:
       "Gestaltet UI und conversion-optimierte Flows für Kundenprojekte.",
   },
+  {
+    name: "Michael",
+    roleEn: "Backend Developer",
+    roleDe: "Backend-Entwicklung",
+    shortBioEn: "Builds the server side of NAVEGaid's stores and apps.",
+    shortBioDe: "Entwickelt die Serverseite von Shops und Apps.",
+  },
+  {
+    name: "Faiz",
+    roleEn: "UI/UX Designer & Frontend Developer",
+    roleDe: "UI/UX-Design & Frontend-Entwicklung",
+    shortBioEn: "Designs interfaces and builds them in code.",
+    shortBioDe: "Gestaltet Oberflächen und setzt sie in Code um.",
+  },
 ];
 
 export function getTeamRoster(locale: PromptLocale): string {
@@ -301,7 +325,8 @@ export function getTeamRoster(locale: PromptLocale): string {
 export function getServicesDetails(locale: PromptLocale): string {
   if (locale === "de") {
     return [
-      `AI Ops: KI-Automatisierung für Ihren Shop, von uns gebaut und monatlich betrieben — auf den eigenen Shop trainierte KI-Agenten für Kundensupport, Produktdaten und tägliche Routineabläufe.`,
+      `KI-Audit: ein kostenloser Bericht, wie bereit ein Shop für KI ist, mit einem Preis für jede Korrektur. Ein bezahltes, ausführliches Audit mit Gespräch und Maßnahmenplan bieten wir pro Shop an.`,
+      `AI Ops: monatliche KI-Betreuung für Ihren Shop, ab 500 € im Monat. Wir halten die Produktdaten sauber, prüfen, wie KI den Shop darstellt, und behalten Probleme im Blick.`,
       `Geschäftsautomatisierung: Workflow-Automatisierung, Drittanbieter-Integrationen (CRM, ERP, Marketing-Tools), interne Tools und Dashboards.`,
       `E-Commerce: Shopify inklusive Shopify Plus, WooCommerce (WordPress) und individuelle Shop-Lösungen — Theme-Anpassung, Produktimport, App-/Plugin-Integration, Payment- und Shipping-Setup.`,
       `Conversion-Optimierung (CRO): Audit, A/B-Testing-Setup und gezielte Optimierungen an bestehenden Shops oder Websites.`,
@@ -337,9 +362,9 @@ export function getHowWeWork(locale: PromptLocale): string {
       `3. Angebot: Festpreis (Wizard) oder individuelles Angebot mit Aufschlüsselung (Custom).`,
       `4. Build: Wöchentliche Updates, Staging-Umgebung zum Review, klare Abnahme-Phasen.`,
       `5. Launch: Deployment, QA, Go-Live-Checks.`,
-      `6. Support: Optionaler Wartungsplan oder Stundenkontingent.`,
+      `6. Support: Optionales Wartungspaket oder Stundenkontingent.`,
       ``,
-      `Antwortzeit: Innerhalb von 24–48 Stunden an Werktagen.`,
+      `Antwortzeit: Innerhalb von 48 Stunden.`,
       `Sprachen: Englisch und Deutsch (für deutschsprachige Kunden).`,
       `Zusammenarbeit: Asynchron via E-Mail/Slack plus geplante Calls; Zeitzonen werden flexibel gehandhabt.`,
     ].join("\n");
@@ -353,7 +378,7 @@ export function getHowWeWork(locale: PromptLocale): string {
     `5. Launch: deployment, QA, go-live checks.`,
     `6. Support: optional maintenance plan or hourly retainer.`,
     ``,
-    `Response time: within 24–48 hours on business days.`,
+    `Response time: within 48 hours.`,
     `Languages: English and German (for German-speaking clients).`,
     `Collaboration: async via email/Slack plus scheduled calls; flexible across time zones.`,
   ].join("\n");
@@ -374,10 +399,10 @@ export function getCommonQuestions(locale: PromptLocale): string {
       `A: Im Wizard-Festpreis sind sinnvolle Revisionsrunden im Scope; größere Änderungen am Scope sind Change-Requests und werden separat abgerechnet.`,
       ``,
       `Q: Wem gehört der Code / die Site?`,
-      `A: Dem Kunden — nach Bezahlung gehören Code, Design und alle Assets dem Kunden. NAVEGaid behält keine Eigentumsrechte.`,
+      `A: Dem Kunden — nach Bezahlung gehören Code, Design und alle Assets, die wir für das Projekt erstellt haben, dem Kunden. Unsere eigenen Tools und Apps bleiben bei NAVEGaid, der Kunde darf sie im Shop weiter nutzen.`,
       ``,
       `Q: Arbeitet ihr international?`,
-      `A: Ja — Kunden in Europa, Nordamerika und darüber hinaus; das Team arbeitet remote und über Zeitzonen hinweg.`,
+      `A: Ja — Kunden in Europa, Nordamerika und darüber hinaus; das Team arbeitet hybrid, im Büro und remote.`,
     ].join("\n");
   }
   return [
@@ -391,10 +416,10 @@ export function getCommonQuestions(locale: PromptLocale): string {
     `A: Wizard fixed-price scopes include reasonable revision rounds; bigger scope changes are change-requests and billed separately.`,
     ``,
     `Q: Who owns the code / site?`,
-    `A: The client. Once paid, code, design, and assets belong to the client. NAVEGaid retains no ownership.`,
+    `A: The client. Once paid, the code, design and assets made for the project belong to the client. NAVEGaid keeps the rights to its own tools and apps, which the client may keep using in the store.`,
     ``,
     `Q: Do you work internationally?`,
-    `A: Yes — clients in Europe, North America, and beyond; the team is remote-first across time zones.`,
+    `A: Yes — clients in Europe, North America, and beyond; the team works hybrid, from the office and remotely.`,
   ].join("\n");
 }
 
@@ -406,7 +431,7 @@ export function getSeoAndApps(locale: PromptLocale): string {
   const seo = (locale === "de" ? deMessages : enMessages).SeoPackagePage;
   const plans = SEO_PLANS.map((plan) => {
     const copy = seo.plans[plan.id];
-    return `  - ${copy.name}: ${plan.price}/${locale === "de" ? "Monat" : "month"}, ${plan.hours} h — ${copy.features.join("; ")}`;
+    return `  - ${copy.name}: ${formatEuro(plan.price, locale)}/${locale === "de" ? "Monat" : "month"}, ${plan.hours} h — ${copy.features.join("; ")}`;
   });
   const seoUrl = `${SITE}/${locale}/seo-package`;
   const optimizerUrl = `${SITE}/${locale}/apps/product-optimizer`;

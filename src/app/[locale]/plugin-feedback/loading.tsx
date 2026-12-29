@@ -1,3 +1,5 @@
+// Only on the few routes rendered per request. Not at [locale]: it would start the response
+// before a page can call notFound(), so missing themes answered 200 instead of 404.
 // Suspense fallback while a page streams in. It sits in normal flow and fills the
 // viewport so the footer (rendered outside this boundary) starts below the fold:
 // a fixed overlay took no space, the footer painted at the top of the screen and

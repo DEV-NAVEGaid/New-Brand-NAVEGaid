@@ -271,7 +271,7 @@ export function PricingWizard() {
 
     if (wizard.selectedPlatform === "wix") {
       const tier = WIX_TIERS.find((option) => option.id === wizard.wixTier);
-      if (tier) parts.push(`Wix Tier: ${tier.name} ($${tier.price})`);
+      if (tier) parts.push(`Wix Tier: ${tier.name} (€${tier.price})`);
     }
 
     if (
@@ -279,7 +279,7 @@ export function PricingWizard() {
       wizard.selectedPlatform === "wordpress"
     ) {
       const config = CALCULATOR_CONFIG[wizard.selectedPlatform];
-      parts.push(`Base Package: $${config.basePrice}`);
+      parts.push(`Base Package: €${config.basePrice}`);
 
       if (wizard.additionalPages.length > 0) {
         const pageLabels = wizard.additionalPages
@@ -308,7 +308,7 @@ export function PricingWizard() {
     }
 
     if (wizard.estimatedPrice > 0) {
-      parts.push(`Estimated Total: $${wizard.estimatedPrice}`);
+      parts.push(`Estimated Total: €${wizard.estimatedPrice}`);
     }
 
     return parts.join("\n");

@@ -44,13 +44,14 @@ const FACTS = ["platform", "catalogue", "languages", "engagement"] as const;
 function formatStat(value: number, kind: (typeof STATS)[number]["kind"], locale: string) {
   switch (kind) {
     case "compact":
-      return new Intl.NumberFormat(locale === "de" ? "en" : locale, {
-        notation: "compact",
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1,
-      })
-        .format(value)
-        .replace(".", locale === "de" ? "," : ".");
+      // Intl leaves German thousands uncompacted ("25.400"), so they are shortened here.
+      return locale === "de"
+        ? `${new Intl.NumberFormat("de", { maximumFractionDigits: 1 }).format(value / 1000)} Tsd.`
+        : new Intl.NumberFormat(locale, {
+            notation: "compact",
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+          }).format(value);
     case "percent":
       return new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(value);
     case "decimal":

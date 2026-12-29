@@ -9,6 +9,8 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { CheckCircle2, AlertCircle, Loader2, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
+import { Price } from "@/components/currency/Price";
+import { formatEuro } from "@/lib/currency/convert";
 import { ArrowBox, Eyebrow, btnInk, btnPaper, splitStep, stepLabel } from "./ui";
 import { submitPricingLead } from "@/lib/actions/submitPricingLead";
 import type { PricingFormData } from "@/lib/schemas/pricingForm";
@@ -204,7 +206,7 @@ export function LeadForm({
             <div className={cn("mt-12 hidden border-t pt-6 md:block", c.rule)}>
               <p className={cn("font-geist text-[11px] uppercase tracking-[0.12em]", c.muted)}>{t("estimatedPrice")}</p>
               <p className="mt-2 font-outfit text-[72px] font-light leading-none tracking-[-0.04em] tabular-nums">
-                ${estimatedPrice}
+                <Price>{formatEuro(estimatedPrice, locale)}</Price>
               </p>
             </div>
           )}

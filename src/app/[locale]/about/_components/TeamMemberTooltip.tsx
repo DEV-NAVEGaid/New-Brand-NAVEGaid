@@ -13,7 +13,7 @@ interface TeamMember {
   name: string;
   role: string;
   bio: string;
-  image: string;
+  image?: string;
   socials: {
     linkedin?: string;
     twitter?: string;
@@ -184,13 +184,15 @@ export default function TeamMemberTooltip({
           {/* Member Image */}
           <div className="mb-4">
             <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-borderGray mx-auto shadow-md">
-              <Image
-                src={member.image}
-                alt={member.name}
-                width={80}
-                height={80}
-                className="object-cover w-full h-full"
-              />
+              {member.image && (
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  width={80}
+                  height={80}
+                  className="object-cover w-full h-full"
+                />
+              )}
             </div>
           </div>
 
@@ -288,13 +290,15 @@ export default function TeamMemberTooltip({
           {/* Member Image */}
           <div className="mb-6">
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-borderGray mx-auto shadow-lg">
-              <Image
-                src={member.image}
-                alt={member.name}
-                width={96}
-                height={96}
-                className="object-cover w-full h-full"
-              />
+              {member.image && (
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  width={96}
+                  height={96}
+                  className="object-cover w-full h-full"
+                />
+              )}
             </div>
           </div>
 

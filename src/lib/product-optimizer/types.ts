@@ -61,6 +61,13 @@ export interface OptimizerJobPublic {
   results?: OptimizerProductResult[];
   error?: string;
   unlocked?: boolean;
+  /** Visitor opted in to .99 prices. Missing on jobs from before the option, which means off. */
+  roundPrices?: boolean;
+}
+
+/** The `roundPrices` upload field. It rewrites prices, so anything but an explicit "true" is off. */
+export function parseRoundPrices(value: unknown): boolean {
+  return value === "true";
 }
 
 export interface OptimizerJobRecord extends Omit<OptimizerJobPublic, "id" | "results"> {

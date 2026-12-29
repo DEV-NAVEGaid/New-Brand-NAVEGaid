@@ -6,7 +6,10 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { useInView } from "react-intersection-observer";
 import { gsap, offscreen } from "@/lib/utils/animation";
-import { SEO_COMPARISON, SEO_PLANS, formatSeoPrice, type SeoTier } from "@/lib/data/seoPackages";
+import CurrencySwitcher from "@/components/currency/CurrencySwitcher";
+import { Price } from "@/components/currency/Price";
+import { formatEuro } from "@/lib/currency/convert";
+import { SEO_COMPARISON, SEO_PLANS, type SeoTier } from "@/lib/data/seoPackages";
 import { SeoAuditModal } from "./SeoAuditModal";
 
 /** Must stay in sync with `scroll-mt-24` on #compare (24 * 4px). */
@@ -87,6 +90,7 @@ export function SeoPricingCards() {
           <h2 className="section-title max-w-[20ch] tracking-[-1.2px] text-titleInk md:tracking-[-2px]">
             {t("title")}
           </h2>
+          <CurrencySwitcher className="mt-4 [&>p]:mx-auto" />
         </div>
 
         <div className="mx-auto mt-12 grid max-w-[1180px] gap-6 md:mt-16 md:grid-cols-3 md:gap-5">
@@ -109,13 +113,13 @@ export function SeoPricingCards() {
                 )}
 
                 <div className="relative flex flex-1 flex-col">
-                  <h3 className="font-geist text-[20px] font-normal tracking-[-0.4px] text-black/70">
+                  <h3 className="font-outfit text-[20px] font-normal tracking-[-0.4px] text-black/70">
                     {t(`${plan.id}.name`)}
                   </h3>
 
                   <p className="mt-3 flex items-baseline gap-1.5">
                     <span className="font-geist text-[44px] leading-none tracking-[-1.6px] lg:text-[48px]">
-                      {formatSeoPrice(plan.price, locale)}
+                      <Price>{formatEuro(plan.price, locale)}</Price>
                     </span>
                     <span className="font-geist text-[15px] text-black/50">{t("period")}</span>
                   </p>
@@ -146,7 +150,7 @@ export function SeoPricingCards() {
                     <button
                       type="button"
                       onClick={() => setAuditPlan(plan.id)}
-                      className="group/btn flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#2B2B2B] to-black font-geist text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] transition-[filter] hover:brightness-125"
+                      className="group/btn flex h-12 w-full items-center justify-center gap-2 rounded-xs bg-bgDark font-geist text-[14px] font-medium text-white transition-colors hover:bg-bgDark/85"
                     >
                       {t("cta")}
                       <ArrowUpRight
@@ -187,7 +191,7 @@ export function SeoPricingCards() {
           <button
             type="button"
             onClick={scrollToComparison}
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-black/15 bg-white px-5 py-2.5 font-geist text-[14px] font-medium text-[#171719] transition-colors hover:border-black/40 md:w-auto"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-xs border border-black/15 bg-white px-5 py-2.5 font-geist text-[14px] font-medium text-[#171719] transition-colors hover:border-black/40 md:w-auto"
           >
             <span className="md:hidden">{tHelp("ctaShort")}</span>
             <span className="hidden md:inline">{tHelp("cta")}</span>

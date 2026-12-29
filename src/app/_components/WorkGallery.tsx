@@ -162,8 +162,8 @@ export default function WorkGallery({ featured, byCategory, className }: WorkGal
                 aria-controls="work-gallery-panel"
                 onClick={() => setTab(key)}
                 className={cn(
-                  "shrink-0 rounded-full px-4 py-2 font-geist text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentBlue",
-                  active ? "bg-[#111] text-white" : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200",
+                  "shrink-0 rounded-xs px-4 py-2 font-geist text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentBlue",
+                  active ? "bg-bgDark text-white" : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200",
                 )}
               >
                 {key === "featured" ? t("featured") : tCat(key)}

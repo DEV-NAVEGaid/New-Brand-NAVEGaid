@@ -350,6 +350,13 @@ export function isGiftCardProduct(catalog: ShopifyCsvCatalog, productIndex: numb
 // The columns of an image-only row, the shape Shopify exports extra images in.
 const IMAGE_ROW_COLUMNS = new Set(["Handle", "Image Src", "Image Position", "Image Alt Text"]);
 
+export interface DeterministicEditOptions {
+  /** Shopify's current Standard Product Taxonomy leaf names. */
+  validCategories?: Set<string>;
+  /** Rewrite variant prices to end in .99. Changes what customers pay, so off unless asked for. */
+  roundPrices?: boolean;
+}
+
 /**
  * Deterministic cell edits. `validCategories` optionally carries Shopify's
  * current Standard Product Taxonomy leaf names: any `Product Category` value
@@ -360,7 +367,7 @@ const IMAGE_ROW_COLUMNS = new Set(["Handle", "Image Src", "Image Position", "Ima
  */
 export function buildDeterministicEdits(
   catalog: ShopifyCsvCatalog,
-  validCategories?: Set<string>,
+  { validCategories, roundPrices = false }: DeterministicEditOptions = {},
 ): ShopifyCsvEdits {
   const updates = new Map<string, ShopifyCsvCellUpdate>();
   const removedRows: number[] = [];
@@ -428,7 +435,7 @@ export function buildDeterministicEdits(
         addUpdate(rowIndex, `Option${targetOption} Value`, "");
       }
 
-      const rawPrice = catalog.rows[rowIndex]?.[priceIndex]?.trim();
+      const rawPrice = roundPrices && catalog.rows[rowIndex]?.[priceIndex]?.trim();
       // Gift card values are functional (the balance a customer buys); never
       // re-price them.
       if (rawPrice && !giftCard) {

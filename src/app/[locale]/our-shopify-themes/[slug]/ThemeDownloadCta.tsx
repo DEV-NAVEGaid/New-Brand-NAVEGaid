@@ -57,7 +57,7 @@ function CardDots() {
 const heading = "m-0 max-w-[18ch] font-outfit text-[clamp(26px,3.6vw,44px)] font-semibold capitalize leading-[1.1] tracking-[-0.02em] text-white";
 const body = "m-0 max-w-[46ch] text-[15px] leading-normal text-white/85";
 const pill =
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#2563eb] px-4 font-geist text-[13px] font-semibold leading-none text-white transition-colors hover:bg-[#1d4ed8] disabled:cursor-progress disabled:opacity-70 sm:px-[26px] sm:text-[15px]";
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-xs bg-bgDark px-4 font-geist text-[13px] font-semibold leading-none text-white transition-colors hover:bg-bgDark/85 disabled:cursor-progress disabled:opacity-70 sm:px-[26px] sm:text-[15px]";
 
 type Props = { slug: string; themeName: string };
 
@@ -123,7 +123,7 @@ export function ThemeDownloadSection({ slug, themeName }: Props) {
 
         <form onSubmit={handleSubmit} noValidate className="mt-2 flex w-full max-w-[460px] flex-col gap-2.5">
           {/* The button sits inside the field, a few pixels from its edge. */}
-          <div className="flex h-[52px] items-stretch gap-1 rounded-full border border-white/20 bg-white p-1 focus-within:ring-2 focus-within:ring-[#2563eb]/50">
+          <div className="flex h-[52px] items-stretch gap-1 rounded-xs border border-white/20 bg-white p-1 focus-within:ring-2 focus-within:ring-[#2563eb]/50">
             <label className="flex min-w-0 flex-1">
               <span className="sr-only">{t("emailLabel")}</span>
               <input
@@ -134,7 +134,7 @@ export function ThemeDownloadSection({ slug, themeName }: Props) {
                 id={EMAIL_INPUT_ID}
                 placeholder={t("placeholder")}
                 aria-describedby={noteId}
-                className="w-full min-w-0 rounded-full bg-transparent pl-4 pr-2 text-[15px] text-[#111] outline-none placeholder:text-[#666662] sm:pl-5"
+                className="w-full min-w-0 rounded-xs bg-transparent pl-4 pr-2 text-[15px] text-[#111] outline-none placeholder:text-[#666662] sm:pl-5"
               />
             </label>
             <button type="submit" disabled={status.type === "sending"} className={pill}>

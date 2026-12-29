@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import { Link } from "@/i18n/routing";
+import { Price } from "@/components/currency/Price";
 import { ADDON_OPTIONS, CALCULATOR_CONFIG, WIX_TIERS } from "@/lib/data/pricing-wizard";
 import { Eyebrow } from "./ui";
 
@@ -11,44 +12,44 @@ type ItemKey = (typeof ITEM_KEYS)[number];
 export default async function PricingFactors() {
   const locale = await getLocale();
   const t = await getTranslations("PricingFactors");
-  // Intl handles locale order and spacing: "$200" / "200 $" (no-break space), "$100 – $120" / "100–120 $".
-  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  // Intl handles locale order and spacing: "€200" / "200 €" (no-break space), "€100 – €120" / "100–120 €".
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
   const num = (n: number) => n.toLocaleString(locale);
-  const usd = (n: number) => money.format(n);
+  const eur = (n: number) => money.format(n);
   const range = (prices: number[]) => money.formatRange(Math.min(...prices), Math.max(...prices));
 
   const { shopify: sh, wordpress: wp } = CALCULATOR_CONFIG;
   const [s1, s2, s3] = sh.productImportTiers;
   const [w1, w2, w3] = wp.productImportTiers;
-  const addon = Object.fromEntries(ADDON_OPTIONS.map((a) => [a.id, usd(a.price)]));
+  const addon = Object.fromEntries(ADDON_OPTIONS.map((a) => [a.id, eur(a.price)]));
 
   const values: Record<ItemKey, Record<string, string>> = {
     platform: {
-      price: usd(Math.min(sh.basePrice, wp.basePrice, ...WIX_TIERS.map((w) => w.price))),
-      shopify: usd(sh.basePrice),
-      wordpress: usd(wp.basePrice),
-      wixTiers: new Intl.ListFormat(locale, { type: "disjunction" }).format(WIX_TIERS.map((w) => usd(w.price))),
+      price: eur(Math.min(sh.basePrice, wp.basePrice, ...WIX_TIERS.map((w) => w.price))),
+      shopify: eur(sh.basePrice),
+      wordpress: eur(wp.basePrice),
+      wixTiers: new Intl.ListFormat(locale, { type: "disjunction" }).format(WIX_TIERS.map((w) => eur(w.price))),
     },
     pages: {
       range: range([sh.additionalPagePrice, wp.additionalPagePrice]),
-      shopify: usd(sh.additionalPagePrice),
-      wordpress: usd(wp.additionalPagePrice),
+      shopify: eur(sh.additionalPagePrice),
+      wordpress: eur(wp.additionalPagePrice),
     },
     products: {
       range: range([s1, s2, s3, w1, w2, w3].map((tier) => tier.price)),
-      s1: usd(s1.price),
-      s2: usd(s2.price),
-      s3: usd(s3.price),
-      w1: usd(w1.price),
-      w2: usd(w2.price),
-      w3: usd(w3.price),
+      s1: eur(s1.price),
+      s2: eur(s2.price),
+      s3: eur(s3.price),
+      w1: eur(w1.price),
+      w2: eur(w2.price),
+      w3: eur(w3.price),
       n1: num(s1.maxProducts),
       n2: num(s2.maxProducts),
     },
     apps: {
       range: range([sh.pluginPrice, wp.pluginPrice]),
-      shopify: usd(sh.pluginPrice),
-      wordpress: usd(wp.pluginPrice),
+      shopify: eur(sh.pluginPrice),
+      wordpress: eur(wp.pluginPrice),
     },
     addons: { range: range(ADDON_OPTIONS.map((a) => a.price)), ...addon },
     custom: {},
@@ -86,11 +87,11 @@ export default async function PricingFactors() {
                   <span className="text-xs tabular-nums text-white/40">01</span>
                 </div>
                 <p className="relative mt-10 font-outfit text-[52px] font-medium leading-none tracking-[-0.04em] tabular-nums md:text-[64px]">
-                  {t(`items.${lead}.figure`, values[lead])}
+                  <Price>{t(`items.${lead}.figure`, values[lead])}</Price>
                 </p>
                 <p className="relative mt-3 font-geist text-sm text-emerald">{t(`items.${lead}.unit`)}</p>
                 <p className="relative mt-8 border-t border-white/10 pt-8 font-geist text-[15px] leading-relaxed text-white/75">
-                  {t(`items.${lead}.text`, values[lead])}
+                  <Price>{t(`items.${lead}.text`, values[lead])}</Price>
                 </p>
                 <div className="relative mt-10 flex flex-col items-start gap-5" data-no-cascade>
                   <a
@@ -132,12 +133,12 @@ export default async function PricingFactors() {
                         </span>
                       </dt>
                       <dd className="mt-2.5 max-w-[52ch] font-geist text-sm leading-relaxed text-black/55">
-                        {t(`items.${key}.text`, values[key])}
+                        <Price>{t(`items.${key}.text`, values[key])}</Price>
                       </dd>
                     </div>
                     <dd className="sm:text-right">
                       <span className="block whitespace-nowrap font-outfit text-[28px] font-medium leading-none tracking-[-0.03em] tabular-nums md:text-[32px]">
-                        {t(`items.${key}.figure`, values[key])}
+                        <Price>{t(`items.${key}.figure`, values[key])}</Price>
                       </span>
                       <span className="mt-2 block font-geist text-[13px] text-black/45">{t(`items.${key}.unit`)}</span>
                     </dd>

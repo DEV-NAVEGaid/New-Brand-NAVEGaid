@@ -65,7 +65,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const { theme } = await loadTheme(slug);
-  if (!theme) return {};
+  // Metadata is awaited before the first byte, so this sends a real 404 status.
+  if (!theme) notFound();
   const description = theme.description[locale === "de" ? "de" : "en"];
 
   const t = await getTranslations({ locale, namespace: "OurShopifyThemes.detail" });
@@ -255,7 +256,7 @@ export default async function ShopifyThemeDetailPage({
         </nav>
 
         <div className="mx-auto mt-8 flex max-w-[1440px] flex-col gap-6 px-3 sm:px-5 lg:mt-10 lg:flex-row lg:items-center lg:gap-10 lg:px-16">
-          <h1 className="font-geist text-[28px] font-medium leading-tight lg:w-[420px] lg:shrink-0 lg:text-[32px]">
+          <h1 className="font-outfit text-[28px] font-medium leading-tight lg:w-[420px] lg:shrink-0 lg:text-[32px]">
             {fullName}
           </h1>
           <span aria-hidden className="hidden h-[72px] w-px shrink-0 bg-white/15 lg:block" />

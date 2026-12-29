@@ -66,9 +66,17 @@ describe("Shopify CSV adapter", () => {
     });
   });
 
-  it("rounds prices and removes Ships From without deleting Shopify's default variant", () => {
+  it("leaves every price alone unless rounding is asked for", () => {
     const catalog = parseShopifyCsv(SHOPIFY_CSV);
-    const output = serializeShopifyCsv(catalog, buildDeterministicEdits(catalog));
+    for (const options of [undefined, {}, { roundPrices: false }]) {
+      const cleaned = parseShopifyCsv(serializeShopifyCsv(catalog, buildDeterministicEdits(catalog, options)));
+      expect(cleaned.rows.map((row) => row[11])).toEqual(catalog.rows.map((row) => row[11]));
+    }
+  });
+
+  it("rounds prices when asked and removes Ships From without deleting Shopify's default variant", () => {
+    const catalog = parseShopifyCsv(SHOPIFY_CSV);
+    const output = serializeShopifyCsv(catalog, buildDeterministicEdits(catalog, { roundPrices: true }));
     const cleaned = parseShopifyCsv(output);
 
     expect(cleaned.rows[0][8]).toBe("");
@@ -172,7 +180,7 @@ describe("Shopify CSV adapter", () => {
       "Health & Beauty > Personal Care > Cosmetics > Skin Care > Facial Cleansers",
     ]);
 
-    const output = serializeShopifyCsv(catalog, buildDeterministicEdits(catalog, valid));
+    const output = serializeShopifyCsv(catalog, buildDeterministicEdits(catalog, { validCategories: valid }));
     const reparsed = parseShopifyCsv(output);
     const categoryIndex = reparsed.headers.indexOf("Product Category");
     expect(reparsed.rows[0][categoryIndex]).toBe(
@@ -180,14 +188,8 @@ describe("Shopify CSV adapter", () => {
     );
     expect(reparsed.rows[1][categoryIndex]).toBe("");
 
-    // Without a valid set the categories are untouched (price rounding still
-    // applies, matching the standard deterministic pass).
-    const untouched = serializeShopifyCsv(catalog, buildDeterministicEdits(catalog));
-    expect(untouched).toBe(
-      withCategory
-        .replace("Facial Cleanser,35.00", "Facial Cleanser,34.99")
-        .replace("Face Toner,21.50", "Face Toner,21.99"),
-    );
+    // Without a valid set the categories are untouched.
+    expect(serializeShopifyCsv(catalog, buildDeterministicEdits(catalog))).toBe(withCategory);
   });
 
   it("never re-prices gift cards", () => {
@@ -197,7 +199,7 @@ describe("Shopify CSV adapter", () => {
       "cleanser,Face Wash,,Facial Cleanser,35.00\n";
     const catalog = parseShopifyCsv(withGiftCard);
 
-    const output = serializeShopifyCsv(catalog, buildDeterministicEdits(catalog));
+    const output = serializeShopifyCsv(catalog, buildDeterministicEdits(catalog, { roundPrices: true }));
     expect(output).toContain("TRUE,Gift Card,25.00");
     expect(output).toContain("Facial Cleanser,34.99");
   });

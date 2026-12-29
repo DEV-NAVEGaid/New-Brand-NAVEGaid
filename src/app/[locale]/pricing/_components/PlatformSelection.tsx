@@ -6,6 +6,8 @@ import gsap from "gsap";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils/cn";
+import { Price } from "@/components/currency/Price";
+import { formatEuro } from "@/lib/currency/convert";
 import {
   CALCULATOR_CONFIG,
   PLATFORMS,
@@ -36,7 +38,6 @@ export const PlatformSelection = memo(function PlatformSelection({
   const tPlatforms = useTranslations("PricingWizard.platforms");
   const tHero = useTranslations("PricingHero");
   const gridRef = useRef<HTMLDivElement>(null);
-  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const { text } = splitStep(t("title"));
 
   useGSAP(
@@ -153,7 +154,7 @@ export const PlatformSelection = memo(function PlatformSelection({
                     {price !== null ? tHero("from") : tHero("perProject")}
                   </span>
                   <span className="mt-0.5 block font-outfit text-xl font-light tabular-nums">
-                    {price !== null ? money.format(price) : tHero("quote")}
+                    {price !== null ? <Price>{formatEuro(price, locale)}</Price> : tHero("quote")}
                   </span>
                 </div>
                 <span

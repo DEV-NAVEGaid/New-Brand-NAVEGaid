@@ -7,10 +7,13 @@ import { testimonials } from "@/lib/data/testimonials";
 import { gsap, easeOut, offscreen, prefersReducedMotion, revealLines } from "./motion";
 import { SectionalTestimonialSlider, type SliderReview } from "./SectionalTestimonialSlider";
 
-/** The five distinct clients; ids above 6 are repeats used by the marquee elsewhere. */
-export const uniqueTestimonials = testimonials.filter(
+/** The five distinct clients; ids above 6 repeat their quotes. */
+const uniqueTestimonials = testimonials.filter(
   (item) => typeof item.id === "number" && item.id <= 6,
 );
+// Slider and written cards share the quotes, so none shows twice on a page with both.
+const sliderTestimonials = uniqueTestimonials.slice(0, 3);
+export const momentTestimonials = uniqueTestimonials.slice(3);
 
 export default function StoriesSlider() {
   const t = useTranslations("TestimonialsPage.stories");
@@ -19,7 +22,7 @@ export default function StoriesSlider() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
-  const reviews: SliderReview[] = uniqueTestimonials.map((item) => ({
+  const reviews: SliderReview[] = sliderTestimonials.map((item) => ({
     id: item.id,
     name: item.authorName,
     role: item.authorRole,

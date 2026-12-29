@@ -31,15 +31,17 @@ export async function deliverCleanedCsv(jobId: string): Promise<boolean> {
   const safeBase = record.sourceName.replace(/\.csv$/i, "").replace(/[^a-zA-Z0-9_-]/g, "_");
   const filename = `${safeBase || "products"}-cleaned.csv`;
   const diagnostics = record.diagnostics;
-  const summaryRows = [
+  const summaryRows: [string, number][] = [
     ["Products optimized", record.processedProducts],
     ["Messy variant labels", diagnostics.messyVariantLabels],
     ["'Ships From' options", diagnostics.shipsFromOptions],
     ["Missing SEO descriptions", diagnostics.missingSeoDescriptions],
     ["Unidentified option codes", diagnostics.unidentifiedOptionCodes],
-    ["Unrounded prices", diagnostics.unroundedPrices],
+    // Only an issue for visitors who asked for .99 prices.
+    ...(record.roundPrices ? [["Unrounded prices", diagnostics.unroundedPrices] as [string, number]] : []),
     ["Duplicate variants", diagnostics.duplicateVariants],
-  ]
+  ];
+  const summaryTable = summaryRows
     .map(
       ([label, value]) =>
         `<tr><td style="padding:6px 0;color:#6b7280">${label}</td><td style="padding:6px 0;text-align:right;font-weight:600;color:#0d1f1f">${value}</td></tr>`,
@@ -64,7 +66,7 @@ export async function deliverCleanedCsv(jobId: string): Promise<boolean> {
           `<p><b>Your catalog has ${catalogProducts} products. We've optimized the first ${record.totalProducts}.</b> To get the full catalog done, <a href="${contactUrl}">talk to our team</a>.</p>`,
         ]
       : []),
-    `<table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;min-width:320px">${summaryRows}</table>`,
+    `<table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;min-width:320px">${summaryTable}</table>`,
     `<p>This file is available for 24 hours. Need the whole catalog handled for you? <a href="${contactUrl}">Talk to our team</a>.</p>`,
   ].join("");
   message.textContent = [

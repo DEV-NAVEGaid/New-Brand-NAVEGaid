@@ -6,6 +6,7 @@ import { ArrowUpRight, CalendarCheck, Check, History, Loader, Mail, RefreshCw, X
 import { z } from "zod";
 import type { DetailedCheck } from "@/lib/audit/details";
 import { STORE_AUDIT_TOKEN_HEADER, type StoreAuditJobPublic } from "@/lib/store-audit/types";
+import { MONITORLY_APP_STORE_URL } from "../../links";
 import type { AuditCopy, AuditLocale } from "../copy";
 import type { LandingCopy } from "../landing-copy";
 import { workspaceCopy } from "../_workspace/copy";
@@ -37,7 +38,7 @@ function admissionMessage(data: ApiError, copy: AuditCopy, locale: AuditLocale):
   return copy.errors[data.code ?? "generic"] ?? copy.errors.generic;
 }
 
-const MONITORLY_URL = "https://apps.shopify.com/store-qa-tool?utm_source=navegaid&utm_medium=sqa_report";
+const MONITORLY_URL = `${MONITORLY_APP_STORE_URL}?utm_source=navegaid&utm_medium=sqa_report`;
 const STORAGE_KEY = "navegaid:store-audit:last";
 const POLL_MS = 2000;
 const SESSION_DAYS = 30;

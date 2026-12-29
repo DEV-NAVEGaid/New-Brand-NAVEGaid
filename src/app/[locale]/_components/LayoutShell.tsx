@@ -3,6 +3,7 @@
 import { useSelectedLayoutSegments } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import LanguageBanner from "@/components/layout/LanguageBanner";
 import ProgressiveBlur from "@/components/layout/ProgressiveBlur";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import IntroPreloader from "./IntroPreloader";
@@ -30,6 +31,7 @@ export default function LayoutShell({
       <CascadeLinks />
       <RecaptchaProvider>
         <Header />
+        <LanguageBanner />
         <SmoothScroll>
           {children}
           <Footer />

@@ -4,6 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { useCurrency } from "@/components/currency/useCurrency";
 import {
   gsap,
   easeQuart,
@@ -35,6 +36,7 @@ interface Faq {
  * the answer fades in and rises from 20% after a .1s delay, and reverses on close.
  */
 function FaqItem({ item, open, onToggle, id }: { item: Faq; open: boolean; onToggle: () => void; id: string }) {
+  const { convert } = useCurrency();
   const wrapRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
   const iconRef = useRef<HTMLSpanElement>(null);
@@ -86,7 +88,7 @@ function FaqItem({ item, open, onToggle, id }: { item: Faq; open: boolean; onTog
       </button>
       <div ref={wrapRef} id={id} className="overflow-hidden" style={{ height: 0 }}>
         <p ref={textRef} className="font-geist max-w-[52ch] pt-2 pb-3 text-[14px] leading-relaxed text-black/65 sm:text-[15px]">
-          {renderInlineLinks(item.a)}
+          {renderInlineLinks(convert(item.a))}
         </p>
       </div>
     </div>

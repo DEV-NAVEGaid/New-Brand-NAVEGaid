@@ -5,6 +5,8 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils/cn";
+import { Price } from "@/components/currency/Price";
+import { formatEuro } from "@/lib/currency/convert";
 import type { PlatformId } from "@/lib/data/pricing-wizard";
 import { getFeaturesForPlatform, getStartingPrice } from "@/lib/data/pricing-wizard";
 import { ArrowBox, SectionHead, splitStep, stepLabel } from "./ui";
@@ -31,7 +33,8 @@ export const PlatformFeatures = memo(function PlatformFeatures({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const features = getFeaturesForPlatform(platformId);
-  const price = getStartingPrice(platformId);
+  const startingPrice = getStartingPrice(platformId);
+  const price = startingPrice !== null && <Price>{formatEuro(startingPrice, locale)}</Price>;
   const featureText = (id: string, field: "title" | "description") =>
     t(`features.${platformId}.${id}.${field}`);
   const title = t(`features.title.${platformId}`);

@@ -4,7 +4,17 @@ import {
   CSV_SIZE_LIMIT,
   DPO_BATCH_SIZE,
   EMAIL_UNLOCK_MAX_PRODUCTS,
+  parseRoundPrices,
 } from "./types";
+
+describe("price rounding opt-in", () => {
+  it("is on only for an explicit true", () => {
+    expect(parseRoundPrices("true")).toBe(true);
+    for (const value of [null, undefined, "", "false", "1", "on", "TRUE"]) {
+      expect(parseRoundPrices(value)).toBe(false);
+    }
+  });
+});
 
 describe("product optimizer lead-gen caps", () => {
   it("free anonymous sample covers at most 100 products", () => {

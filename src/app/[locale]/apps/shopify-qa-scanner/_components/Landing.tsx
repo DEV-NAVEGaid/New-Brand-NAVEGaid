@@ -30,6 +30,7 @@ import {
   X,
 } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
+import { MONITORLY_APP_STORE_URL } from "../../links";
 import type { AuditLocale } from "../copy";
 import type { LandingCopy, LandingIcon } from "../landing-copy";
 import styles from "./landing.module.css";
@@ -97,7 +98,7 @@ export function Landing(props: LandingProps) {
       <Catalogue copy={copy} />
       <Ai copy={copy} />
       <Audiences copy={copy} />
-      <Monitoring copy={copy} locale={locale} />
+      <Monitoring copy={copy} />
       <Unlock copy={copy} inputRef={props.inputRef} />
       <Faq copy={copy} locale={locale} />
     </main>
@@ -357,7 +358,7 @@ function Audiences({ copy }: { copy: LandingCopy }) {
   );
 }
 
-function Monitoring({ copy, locale }: { copy: LandingCopy; locale: AuditLocale }) {
+function Monitoring({ copy }: { copy: LandingCopy }) {
   const monitoring = copy.monitoring;
   return (
     <section className={styles.dark} aria-labelledby="sqa-monitoring">
@@ -366,7 +367,12 @@ function Monitoring({ copy, locale }: { copy: LandingCopy; locale: AuditLocale }
           <p className={styles.eyebrowLight}>{monitoring.eyebrow}</p>
           <h2 id="sqa-monitoring" className={`${styles.h2} ${styles.h2Light}`}>{monitoring.title}</h2>
           <p className={styles.leadLight}>{monitoring.description}</p>
-          <a className={styles.blueButtonSquare} href={`/${locale}/contact`}>
+          <a
+            className={styles.blueButtonSquare}
+            href={`${MONITORLY_APP_STORE_URL}?utm_source=navegaid&utm_medium=sqa_landing`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <ArrowRight aria-hidden="true" />
             {monitoring.cta}
           </a>

@@ -184,7 +184,7 @@ function Copy({
         <span className="block text-titleInk">{words(strong, 1)}</span>
       </h2>
       <p
-        className="section-desc mt-4 font-outfit font-normal tracking-[-0.01em] text-[#7a7a7a] md:mt-6"
+        className="section-desc mt-4 font-outfit font-normal tracking-[-0.01em] text-[#6b6b6b] md:mt-6"
       >
         {body}
       </p>

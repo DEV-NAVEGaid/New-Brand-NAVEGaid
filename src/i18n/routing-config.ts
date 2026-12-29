@@ -13,14 +13,13 @@ export const routing = defineRouting({
   // This is optional but recommended for SEO
   localePrefix: 'always',
 
-  // Unprefixed URLs always resolve to /en (never by Accept-Language or cookie),
-  // so the middleware can redirect them permanently and Google consolidates on
-  // the prefixed address instead of indexing the redirecting one.
+  // The proxy sends unprefixed URLs to /de or /en itself, by the remembered choice or the
+  // visitor's country (see lib/utils/localePreference.ts). Prefixed URLs are never redirected.
   localeDetection: false,
 
   // Every public page declares hreflang in its metadata (x-default -> /en/...).
   // The middleware's Link header pointed x-default at the unprefixed URL, which
-  // 308-redirects; the two conflicting sets made Google pick /contact, /blog/...
+  // redirects; the two conflicting sets made Google pick /contact, /blog/...
   // as canonical ("Duplicate without user-selected canonical" in GSC).
   alternateLinks: false
 });

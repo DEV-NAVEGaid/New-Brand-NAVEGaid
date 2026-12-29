@@ -332,7 +332,7 @@ export default function LoopRail({
         <span>{headerLabel}</span>
         <span className="inline-flex items-center gap-1">
           <RollingCount value={realIndex + 1} />
-          <span className="text-gray-900/45">/ {pad(count)}</span>
+          <span className="text-gray-900/65">/ {pad(count)}</span>
         </span>
       </div>
 

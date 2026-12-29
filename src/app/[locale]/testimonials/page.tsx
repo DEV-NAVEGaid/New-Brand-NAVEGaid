@@ -86,7 +86,7 @@ export default async function TestimonialsPage({
       {/* Sectional testimonial slider (replaces the reference's video carousel) */}
       <StoriesSlider />
 
-      {/* Two-column written testimonials with "Load More" */}
+      {/* Two-column written testimonials: the quotes the slider does not show */}
       <StoriesMoments />
 
       {/* FAQ accordion */}

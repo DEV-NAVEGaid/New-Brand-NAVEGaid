@@ -14,6 +14,15 @@ export default function LegalContent() {
             <p className="font-geist text-sm sm:text-base md:text-lg leading-relaxed text-gray-800 mb-1 sm:leading-6 md:leading-7">
               <strong>{t("companyName")}:</strong> NAVEGAID LTD
             </p>
+            <p className="font-geist text-sm sm:text-base md:text-lg leading-relaxed text-gray-800 mb-1 sm:leading-6 md:leading-7">
+              <strong>{t("legalForm")}:</strong> {t("legalFormValue")}
+            </p>
+            <p className="font-geist text-sm sm:text-base md:text-lg leading-relaxed text-gray-800 mb-1 sm:leading-6 md:leading-7">
+              <strong>{t("registrationNumber")}:</strong> {t("registrationNumberValue")}
+            </p>
+            <p className="font-geist text-sm sm:text-base md:text-lg leading-relaxed text-gray-800 mb-1 sm:leading-6 md:leading-7">
+              <strong>{t("register")}:</strong> {t("registerValue")}
+            </p>
             <p className="font-geist text-sm sm:text-base md:text-lg leading-relaxed text-gray-800 mb-4 sm:mb-6 sm:leading-6 md:leading-7">
               <strong>{t("vatId")}:</strong> CY60310073S
             </p>
@@ -29,6 +38,9 @@ export default function LegalContent() {
               <p className="font-semibold mb-2">{t("contact.title")}:</p>
               <p>
                 <strong>Email:</strong> hello@navegaid.com
+              </p>
+              <p>
+                <strong>{t("contact.phone")}:</strong> {t("contact.phoneValue")}
               </p>
               <p>
                 <strong>Website:</strong> www.navegaid.com
@@ -88,16 +100,7 @@ export default function LegalContent() {
               {t("dispute.title")}
             </h2>
             <p className="font-geist text-sm sm:text-base md:text-lg leading-relaxed text-gray-800 mb-4 sm:mb-6 sm:leading-6 md:leading-7">
-              {t("dispute.textParts.intro")}{" "}
-              <a
-                href="https://ec.europa.eu/consumers/odr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-bgDark hover:text-accentBlue underline transition-colors duration-200"
-              >
-                https://ec.europa.eu/consumers/odr
-              </a>
-              {t("dispute.textParts.outro")}
+              {t("dispute.text")}
             </p>
           </div>
 

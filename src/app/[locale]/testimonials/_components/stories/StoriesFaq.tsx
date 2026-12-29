@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { useTranslations } from "next-intl";
 import { gsap, easeQuart, prefersReducedMotion, revealLines } from "./motion";
 import { ArrowButton } from "./ArrowButton";
-import { parseInline } from "@/lib/utils/parseMarkdown";
+import { PriceCopy } from "@/components/currency/Price";
 
 interface Faq {
   q: string;
@@ -68,7 +68,7 @@ function FaqItem({ item, open, onToggle, id }: { item: Faq; open: boolean; onTog
       </button>
       <div ref={wrapRef} id={id} className="overflow-hidden" style={{ height: 0 }}>
         <p ref={textRef} className="font-geist max-w-[52ch] pt-2 pb-3 text-[14px] leading-relaxed text-black/65 sm:text-[15px]">
-          {parseInline(item.a)}
+          <PriceCopy>{item.a}</PriceCopy>
         </p>
       </div>
     </div>

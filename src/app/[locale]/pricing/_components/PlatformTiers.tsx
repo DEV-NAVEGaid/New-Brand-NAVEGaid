@@ -5,6 +5,8 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils/cn";
+import { Price } from "@/components/currency/Price";
+import { formatEuro } from "@/lib/currency/convert";
 import { WIX_TIERS } from "@/lib/data/pricing-wizard";
 import { ArrowBox, SectionHead, btnInk, splitStep, stepLabel } from "./ui";
 import { PlatformLogo } from "./platformTheme";
@@ -23,7 +25,6 @@ export const PlatformTiers = memo(function PlatformTiers({
   const locale = useLocale();
   const t = useTranslations("PricingWizard");
   const containerRef = useRef<HTMLDivElement>(null);
-  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const title = t("wix.title");
 
   useGSAP(
@@ -86,7 +87,7 @@ export const PlatformTiers = memo(function PlatformTiers({
                 )}
               </div>
               <p className="mt-2 font-outfit text-[44px] font-normal leading-none tracking-[-0.03em] tabular-nums text-[#111214]">
-                {money.format(tier.price)}
+                <Price>{formatEuro(tier.price, locale)}</Price>
               </p>
               <p className="mt-2 font-geist text-[12px] text-black/45">{t("wix.billing")}</p>
 
@@ -106,11 +107,11 @@ export const PlatformTiers = memo(function PlatformTiers({
               <div className="mt-auto pt-8">
                 <span
                   className={cn(
-                    "flex h-11 w-full items-center justify-center rounded-full font-geist text-[13.5px] transition-all duration-200",
+                    "flex h-11 w-full items-center justify-center rounded-xs font-geist text-[13.5px] transition-all duration-200",
                     isSelected
                       ? "bg-[var(--pf-accent,#116DFF)] text-white"
                       : tier.isPopular
-                        ? "bg-gradient-to-b from-[#2a2c31] to-[#0b0c0e] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] group-hover:from-[#3a3c42]"
+                        ? "bg-bgDark text-white group-hover:bg-bgDark/85"
                         : "border border-black/15 bg-white text-[#171719] group-hover:border-black/40",
                   )}
                 >
@@ -157,7 +158,7 @@ export const PlatformTiers = memo(function PlatformTiers({
           {t("wix.selectedLabel")}{" "}
           <span className="text-[#171719]">
             {WIX_TIERS.find((w) => w.id === selectedTier)?.name ?? "—"} ·{" "}
-            {money.format(WIX_TIERS.find((w) => w.id === selectedTier)?.price ?? 0)}
+            <Price>{formatEuro(WIX_TIERS.find((w) => w.id === selectedTier)?.price ?? 0, locale)}</Price>
           </span>
         </p>
         <button type="button" onClick={onContinue} className={btnInk}>

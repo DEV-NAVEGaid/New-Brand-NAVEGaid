@@ -142,8 +142,7 @@ export default function RootDocument({
       data-scroll-behavior="smooth"
     >
       <head>
-        {/* DNS only: neither is contacted while the page loads. */}
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        {/* DNS only: not contacted while the page loads. */}
         <link rel="dns-prefetch" href="https://calendar.app.google" />
         <link
           rel="image_src"
@@ -208,7 +207,7 @@ export default function RootDocument({
                   ],
                   description:
                     locale === "de"
-                      ? "NAVEGaid ist ein Shopify-Partner und eine Agentur für KI-Automatisierung, gegründet 2023. Wir bauen und migrieren Shopify-Shops, sorgen mit SEO und KI-Suche für Wachstum und übernehmen Routinearbeit mit AI Ops."
+                      ? "NAVEGaid ist ein Shopify-Partner und eine Agentur für KI-Automatisierung, gegründet 2023. Wir machen Shopify-Shops bereit für KI und betreuen sie danach mit AI Ops, unserer monatlichen KI-Betreuung. Außerdem bauen und migrieren wir Shopify-Shops."
                       : "NAVEGaid is a Shopify Partner and AI automation agency founded in 2023. We make Shopify stores AI-ready, then look after them with AI Ops, our monthly AI care. We also build and migrate Shopify stores.",
                   foundingDate: "2023",
                   // Same address as the footer and the legal notice, so name, address and
@@ -256,7 +255,7 @@ export default function RootDocument({
                         "@type": "Service",
                         name:
                           locale === "de"
-                            ? "AI Ops: AI Automation for Shopify Stores"
+                            ? "AI Ops: monatliche KI-Betreuung für Shopify-Shops"
                             : "AI Ops: Monthly AI Care for Shopify Stores",
                       },
                     },

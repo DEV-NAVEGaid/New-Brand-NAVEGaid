@@ -52,7 +52,7 @@ export default function BlogCard({ post, variant = "default", headingLevel = "h3
           <p className="font-geist text-xs text-textGray mb-1">
             {formattedDate}
           </p>
-          <h3 className="font-geist text-sm font-medium text-bgDark line-clamp-2 group-hover:text-accentBlue transition-colors">
+          <h3 className="font-outfit text-sm font-medium text-bgDark line-clamp-2 group-hover:text-accentBlue transition-colors">
             {t(`posts.${post.slug}.title`)}
           </h3>
         </div>
@@ -110,7 +110,7 @@ export default function BlogCard({ post, variant = "default", headingLevel = "h3
       </p>
 
       <FeaturedHeading
-        className={`mt-2 font-geist font-normal text-bgDark transition-colors duration-300 group-hover:text-accentBlue ${
+        className={`mt-2 font-outfit font-normal text-bgDark transition-colors duration-300 group-hover:text-accentBlue ${
           isFeatured
             ? "text-[28px] leading-[1.15] tracking-[-0.02em] sm:text-4xl lg:text-[40px]"
             : "text-[22px] leading-[1.2] tracking-[-0.01em] line-clamp-2"

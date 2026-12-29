@@ -1,11 +1,12 @@
 # NAVEGaid
 
-> NAVEGaid (NAVEGAID LTD, Nicosia, Cyprus, founded 2023) is a Shopify Partner and AI automation agency for growing brands. With 300+ projects delivered, we build and migrate Shopify stores, grow them with SEO and AI search, and run the busywork with AI Ops — plus WordPress, Wix and custom-code websites. We work in English and German.
+> NAVEGaid (NAVEGAID LTD, Nicosia, Cyprus, founded 2023) is a Shopify Partner and AI automation agency for growing brands, with 300+ projects delivered. We make Shopify stores AI-ready, then look after them with AI Ops, our monthly AI care. We also build and migrate Shopify stores, grow them with SEO, and build WordPress, Wix and custom-code websites. We work in English and German.
 
 ## Key facts
-- AI Ops: AI automation for your store, built and run by us every month (customer support, product data and routine operations).
+- AI Ops: monthly AI care for a store, from €500 a month. We keep the product data clean, check how AI shows the store, and watch for problems.
+- AI-readiness report: free, with a price for each fix.
 - SEO packages: Essential €350, Professional €600 and Enterprise €900 a month, excluding VAT. Essential and Professional run for 3 months, Enterprise for 6.
-- Website builds: a Shopify store starts at $250, a WordPress or WooCommerce site at $200 and a Wix site at $200. Custom code is quoted per project.
+- Website builds: a Shopify store starts at €235, a WordPress or WooCommerce site at €190 and a Wix site at €190. Custom code is quoted per project.
 - Shopify QA Scanner: a free, read-only audit of up to 40 public pages of a store. Nothing to install and no admin access.
 - Product Optimizer: cleans up Shopify product CSV exports. The first 100 products are free.
 
@@ -13,10 +14,10 @@
 - [AI Ops consultation](https://www.navegaid.com/en/booking?source=llms&type=ai-ops): monthly AI care for a store: product data kept clean, regular checks of how AI shows the store, and problems watched for
 - [Pricing / price calculator](https://www.navegaid.com/en/pricing): fixed project prices per platform
 - [SEO packages](https://www.navegaid.com/en/seo-package): Essential, Professional, Enterprise
-- [Shopify migration](https://www.navegaid.com/en/services/shopify-migration): products, pages, images and SEO data moved from WooCommerce, Wix or another platform, with a 301 redirect for every old address
+- [Shopify migration](https://www.navegaid.com/en/services/shopify-migration): products, pages, images and SEO data moved between Shopify, WooCommerce, Wix and other platforms, in either direction, with a 301 redirect for every old address
 - [Hire Shopify developers](https://www.navegaid.com/en/services/hire-shopify-developers): fixed prices for new stores, theme changes, speed, apps and custom code
 - [AI readiness check](https://www.navegaid.com/en/services/ai-readiness-check): free report on whether ChatGPT, Gemini, Perplexity and Google's AI can read and recommend a store
-- [Shopify themes](https://www.navegaid.com/en/our-shopify-themes): waiting list for our first Shopify 2.0 theme
+- [Shopify themes](https://www.navegaid.com/en/our-shopify-themes): our first Shopify 2.0 theme, in development with no launch date yet; leave an email to hear if and when it launches
 - [Free tools & apps](https://www.navegaid.com/en/apps): Shopify QA Scanner, Product Optimizer, Monitorly, ProductSpin AI
 - [Shopify QA Scanner](https://www.navegaid.com/en/apps/shopify-qa-scanner): free store audit for broken links, 404s, speed and SEO
 

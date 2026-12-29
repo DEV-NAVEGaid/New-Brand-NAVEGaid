@@ -1,6 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils/cn";
+import CurrencySwitcher from "@/components/currency/CurrencySwitcher";
+import { Price } from "@/components/currency/Price";
+import { formatEuro } from "@/lib/currency/convert";
 import { enter } from "@/lib/utils/enter";
 import { CALCULATOR_CONFIG, WIX_TIERS, type PlatformId } from "@/lib/data/pricing-wizard";
 import PixelRocket from "@/components/backgrounds/PixelRocket";
@@ -15,13 +18,12 @@ export default async function PricingHero() {
   const locale = await getLocale();
   const t = await getTranslations("PricingHero");
   const tp = await getTranslations("PricingWizard.platforms");
-  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
   // Starting prices come from the calculator data so the hero can't drift from it.
   const price: Record<PlatformId, string | null> = {
-    shopify: money.format(CALCULATOR_CONFIG.shopify.basePrice),
-    wordpress: money.format(CALCULATOR_CONFIG.wordpress.basePrice),
-    wix: money.format(Math.min(...WIX_TIERS.map((w) => w.price))),
+    shopify: formatEuro(CALCULATOR_CONFIG.shopify.basePrice, locale),
+    wordpress: formatEuro(CALCULATOR_CONFIG.wordpress.basePrice, locale),
+    wix: formatEuro(Math.min(...WIX_TIERS.map((w) => w.price)), locale),
     custom: null,
   };
 
@@ -58,7 +60,7 @@ export default async function PricingHero() {
                 {t("title")}
               </h1>
               <p className="enter-up section-desc mt-6 max-w-[38rem] font-geist text-black/55" style={enter(180)}>
-                {t("subtitle")}
+                <Price>{t("subtitle")}</Price>
               </p>
               {/* data-no-cascade: CascadeLinks would otherwise rewrite these before the hero hydrates. */}
               <div className="enter-up mt-8 flex flex-wrap gap-3" style={enter(220)} data-no-cascade>
@@ -79,10 +81,12 @@ export default async function PricingHero() {
             </div>
           </div>
 
+          <CurrencySwitcher className="mt-12 lg:mt-16" />
+
           {/* Plan cards. data-no-cascade: CascadeLinks would otherwise rewrite the buttons before hydration. */}
           <ul
             data-no-cascade
-            className="enter-up mt-16 grid gap-4 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4 lg:items-end"
+            className="enter-up mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
             style={enter(270)}
           >
             {PLANS.map((id) => {
@@ -108,7 +112,7 @@ export default async function PricingHero() {
                         isQuote ? "text-[40px] font-light" : "text-[46px] font-normal",
                       )}
                     >
-                      {price[id] ?? t("quote")}
+                      <Price>{price[id] ?? t("quote")}</Price>
                     </p>
                     <p className="mt-2 font-geist text-[12px] text-black/45">{t(`plans.${id}.billing`)}</p>
                   </div>
@@ -123,7 +127,7 @@ export default async function PricingHero() {
                           className="mt-[5px] size-[7px] shrink-0 rotate-45 rounded-[1px]"
                           style={{ backgroundColor: theme.brand, opacity: 0.75 }}
                         />
-                        {f}
+                        <Price>{f}</Price>
                       </li>
                     ))}
                   </ul>
@@ -132,10 +136,10 @@ export default async function PricingHero() {
                     <HeroPlanButton
                       platform={id}
                       className={cn(
-                        "flex h-11 w-full cursor-pointer items-center justify-center rounded-full font-geist text-[13.5px] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
+                        "flex h-11 w-full cursor-pointer items-center justify-center rounded-xs font-geist text-[13.5px] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
                         isQuote
                           ? "border border-black/15 bg-white text-[#171719] hover:border-black/40"
-                          : "bg-gradient-to-b from-[#2a2c31] to-[#0b0c0e] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] hover:from-[#3a3c42] hover:to-[#16171a]",
+                          : "bg-bgDark text-white hover:bg-bgDark/85",
                       )}
                     >
                       {t(`plans.${id}.cta`)}

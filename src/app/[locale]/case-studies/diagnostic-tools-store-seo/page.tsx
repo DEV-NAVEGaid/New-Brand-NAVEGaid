@@ -492,7 +492,7 @@ export default async function DiagnosticToolsStoreSeoCaseStudy({
               <p className={note}>{t("source")}</p>
               <Link
                 href="/seo-package"
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-bgDark px-4 py-2.5 font-geist text-base font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"
+                className="inline-flex shrink-0 items-center gap-2 rounded-xs bg-bgDark px-4 py-2.5 font-geist text-base font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"
               >
                 {t("seoPackages")}
                 <ArrowRight aria-hidden className="size-4" />

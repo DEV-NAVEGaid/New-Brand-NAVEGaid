@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useState, useRef, useEffect, useLayoutEffect, type CSSProperties, type FocusEvent } from "react";
 import PillCta from "@/components/ui/PillCta";
+import { parseLuminance } from "@/lib/utils/luminance";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ProgressiveBlur from "./ProgressiveBlur";
 import { useTranslations } from "next-intl";
@@ -131,7 +132,7 @@ const navigationItems: NavItem[] = [
       },
       {
         labelKey: "ourThemes",
-        href: "/our-shopify-themes/fluid-beauty",
+        href: "/our-shopify-themes",
         icon: Palette,
         preview: "/our-shopify-themes/home-beauty.jpg",
       },
@@ -351,10 +352,11 @@ const CLOSE_DURATION = 200; // matches navm-sheet-out in globals.css
 // turn solid white while the sheet is open, so bar and sheet read as one surface.
 // Keyframes and timings live in globals.css (.navm-*).
 function DesktopNav({
-  darkInk,
+  linkInk,
   onOpenChange,
 }: {
-  darkInk: boolean;
+  /** Per link, in order: true for dark ink. */
+  linkInk: (index: number) => boolean;
   onOpenChange: (open: boolean) => void;
 }) {
   const t = useTranslations("Navigation");
@@ -487,7 +489,8 @@ function DesktopNav({
               key={item.labelKey}
               href={item.href}
               onMouseEnter={close}
-              className={`${navLinkClass(darkInk)} header-enter`}
+              data-nav-link
+              className={`${navLinkClass(linkInk(index))} header-enter`}
               style={enter}
             >
               {t(item.labelKey)}
@@ -499,7 +502,8 @@ function DesktopNav({
           ref: (el: HTMLElement | null) => {
             triggerRefs.current[index] = el;
           },
-          className: triggerClass(darkInk, isOpen),
+          "data-nav-link": true,
+          className: triggerClass(linkInk(index), isOpen),
           "aria-expanded": isOpen,
           "aria-controls": `nav-menu-${item.labelKey}`,
           onMouseEnter: () => open(index),
@@ -570,19 +574,6 @@ function DesktopNav({
   );
 }
 
-/** Relative luminance (0–1) of an `rgb()`/`rgba()` string, or null if it is see-through. */
-function parseLuminance(color: string): number | null {
-  const m = color.match(/rgba?\(([^)]+)\)/);
-  if (!m) return null;
-  const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
-  if (a < 0.5) return null;
-  const lin = (c: number) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-}
-
 /** Luminance of the first opaque background under a point, skipping the header itself. */
 function backgroundLuminanceAt(x: number, y: number, header: HTMLElement): number | null {
   for (const el of document.elementsFromPoint(x, y)) {
@@ -623,7 +614,12 @@ export default function Header() {
   // The glass is clear, so the ink follows whatever sits behind the bar: dark ink on light
   // sections, white ink on dark ones. An open menu is a light surface, so it takes dark ink.
   const [onDarkSurface, setOnDarkSurface] = useState(false);
+  // The logo and each desktop link are sampled on their own: on split pages (Contact) the bar
+  // runs over a dark half and a light half.
+  const [logoOnDark, setLogoOnDark] = useState(false);
+  const [linksOnDark, setLinksOnDark] = useState<boolean[]>([]);
   const darkInk = desktopMenuOpen || isMobileMenuOpen || !onDarkSurface;
+  const darkLogo = desktopMenuOpen || isMobileMenuOpen || !logoOnDark;
   // Glass that fades out towards the bottom. The tint stays even and the mask does the
   // fading, so the blur fades with it (one fade, not a gradient multiplied by a mask,
   // which would wash out too fast).
@@ -655,13 +651,20 @@ export default function Header() {
       if (!header) return;
       const rect = header.getBoundingClientRect();
       const y = Math.max(1, Math.min(rect.bottom, 64) - 8);
-      const xs = [window.innerWidth * 0.25, window.innerWidth * 0.5, window.innerWidth * 0.75];
-      let dark = 0;
-      for (const x of xs) {
+      const isDark = (x: number) => {
         const lum = backgroundLuminanceAt(x, y, header);
-        if (lum !== null && lum < 0.4) dark++;
-      }
-      setOnDarkSurface(dark >= 2);
+        return lum !== null && lum < 0.4;
+      };
+      // The right of the bar: menu icon, language switcher and call to action.
+      setOnDarkSurface([0.6, 0.75, 0.9].filter((part) => isDark(window.innerWidth * part)).length >= 2);
+      setLogoOnDark(isDark(window.innerWidth * 0.06));
+      const links = [...header.querySelectorAll("[data-nav-link]")].map((link) => {
+        const box = link.getBoundingClientRect();
+        return isDark(box.left + box.width / 2);
+      });
+      setLinksOnDark((prev) =>
+        prev.length === links.length && prev.every((dark, i) => dark === links[i]) ? prev : links,
+      );
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(sample);
@@ -796,7 +799,7 @@ export default function Header() {
             <Link href="/" className="shrink-0">
               <div className="header-enter inline-flex h-[52px] items-center justify-center">
                 <div
-                  className={`relative w-28 lg:w-32 h-10 ${darkInk ? "invert" : ""}`}
+                  className={`relative w-28 lg:w-32 h-10 ${darkLogo ? "invert" : ""}`}
                 >
                   <Image
                     src="/navegaid-ecommerce-agency-white-logo.svg"
@@ -816,7 +819,10 @@ export default function Header() {
                 className="header-enter px-4 h-[52px]"
                 style={{ "--d": "80ms" } as CSSProperties}
               >
-                <DesktopNav darkInk={darkInk} onOpenChange={setDesktopMenuOpen} />
+                <DesktopNav
+                  linkInk={(index) => desktopMenuOpen || !(linksOnDark[index] ?? onDarkSurface)}
+                  onOpenChange={setDesktopMenuOpen}
+                />
               </nav>
               <div className="header-enter" style={{ "--d": "420ms" } as CSSProperties}>
                 <LanguageSwitcher
@@ -832,7 +838,7 @@ export default function Header() {
                 className="header-enter"
                 style={{ "--d": "480ms" } as CSSProperties}
               >
-                <PillCta href={ctaHref} size="sm">
+                <PillCta href={ctaHref} size="sm" inverse={!darkInk}>
                   {t("letsTalk")}
                 </PillCta>
               </div>
@@ -869,7 +875,7 @@ export default function Header() {
                 alt="NAVEGaid"
                 fill
                 sizes="7rem"
-                className={`object-contain object-left transition-[filter] duration-300 ${darkInk ? "invert" : ""}`}
+                className={`object-contain object-left transition-[filter] duration-300 ${darkLogo ? "invert" : ""}`}
                 priority
               />
             </Link>
@@ -1039,7 +1045,7 @@ export default function Header() {
           <Link
             href="/contact"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="flex h-11 items-center justify-center rounded-[18px] bg-black/5 font-outfit text-sm text-bgDark transition-colors duration-200 active:bg-black/10"
+            className="flex h-11 items-center justify-center rounded-xs bg-black/5 font-outfit text-sm text-bgDark transition-colors duration-200 active:bg-black/10"
           >
             <span>{t("contactUs")}</span>
           </Link>

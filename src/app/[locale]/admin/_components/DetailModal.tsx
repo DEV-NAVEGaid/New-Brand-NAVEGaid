@@ -62,6 +62,7 @@ export default function DetailModal({
     brevoAdminMessageId,
     brevoUserMessageId,
   } = submission;
+  const currencySign = submission.currency === "EUR" ? "€" : "$";
   const brevoIds = [
     ["Message", brevoMessageId],
     ["Admin", brevoAdminMessageId],
@@ -156,7 +157,7 @@ export default function DetailModal({
               {typeof submission.estimatedPrice === "number" && (
                 <Field label="Estimated price">
                   <span className="tabular-nums">
-                    ${submission.estimatedPrice.toLocaleString()}
+                    {currencySign}{submission.estimatedPrice.toLocaleString()}
                   </span>
                 </Field>
               )}
@@ -185,7 +186,7 @@ export default function DetailModal({
                 {[
                   [
                     "Range",
-                    `$${aiEstimate.lowEstimate.toLocaleString()}–$${aiEstimate.highEstimate.toLocaleString()}`,
+                    `${currencySign}${aiEstimate.lowEstimate.toLocaleString()}–${currencySign}${aiEstimate.highEstimate.toLocaleString()}`,
                   ],
                   [
                     "Timeline",

@@ -286,7 +286,7 @@ export const landingCopy: Record<AuditLocale, LandingCopy> = {
       cards: [
         { audience: "Händler", title: "Wissen, was vor der nächsten Kampagne zu tun ist.", description: "Ersetzen Sie Rätselraten am Launch-Tag durch einen priorisierten, lesbaren Bericht.", benefits: ["Nach Theme- oder Katalogänderungen prüfen", "Lösungen mit Freelancern teilen", "Shop-Zustand über die Zeit verfolgen"], icon: "store" },
         { audience: "Agenturen", title: "QA vor der Übergabe standardisieren – ohne weitere Tabelle.", description: "Jedes Projekt bekommt dieselben Prüfungen, dasselbe Belegformat und einen kundenfertigen Bericht.", benefits: ["Wiederholbare Abnahmeprüfungen", "Genaue URLs für Tickets", "PDF für die Kundenübergabe"], icon: "panels" },
-        { audience: "Shopify-App-Teams", title: "Nebenwirkungen im Shop erkennen, bevor Händler es tun.", description: "Referenzshops vor dem Release prüfen und den Live-Fußabdruck danach beobachten.", benefits: ["Regressionssignale pro Release", "Konsolenbelege zum Debuggen", "Professional-Plan für mehrere Shops"], icon: "blocks" },
+        { audience: "Shopify-App-Teams", title: "Nebenwirkungen im Shop erkennen, bevor Händler es tun.", description: "Referenzshops vor dem Release prüfen und den Live-Shop danach beobachten.", benefits: ["Regressionssignale pro Release", "Konsolenbelege zum Debuggen", "Professional-Plan für mehrere Shops"], icon: "blocks" },
       ],
     },
     monitoring: {

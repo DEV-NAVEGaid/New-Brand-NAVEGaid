@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "@/i18n/routing";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useTransition } from "react";
+import { rememberLocale } from "@/lib/utils/localePreference";
 
 type Locale = "en" | "de";
 
@@ -35,10 +36,12 @@ export default function LanguageSwitcher({
   const currentLocale = (params.locale as Locale) || "en";
 
   const handleLocaleChange = (newLocale: Locale) => {
-    if (newLocale === currentLocale || isPending) return;
+    if (isPending) return;
+    rememberLocale(newLocale);
+    if (newLocale === currentLocale) return;
 
     startTransition(() => {
-      router.replace(pathname, { locale: newLocale });
+      router.replace(`${pathname}${window.location.search}`, { locale: newLocale });
     });
   };
 

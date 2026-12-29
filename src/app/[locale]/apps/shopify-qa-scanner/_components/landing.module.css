@@ -129,7 +129,7 @@
   width: 100%;
   padding: 4px 4px 4px 18px;
   border: 2px solid rgba(255, 255, 255, 0.85);
-  border-radius: 999px;
+  border-radius: 2px;
   background: #fff;
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
   color: var(--l-ink);
@@ -181,7 +181,7 @@
   .domainField,
   .emailField {
     padding: 6px 6px 6px 16px;
-    border-radius: 26px;
+    border-radius: 2px;
   }
 }
 
@@ -200,8 +200,8 @@
   min-height: 50px;
   padding: 0 22px;
   border: 0;
-  border-radius: 999px;
-  background: var(--l-blue);
+  border-radius: 2px;
+  background: #0d1f1f;
   color: #fff;
   font: 600 15px / 1 var(--font-geist), sans-serif;
   white-space: nowrap;
@@ -212,7 +212,7 @@
 
 .blueButton:hover,
 .blueButtonSquare:hover {
-  background: var(--l-blue-deep);
+  background: #263636;
 }
 
 .blueButton:active,
@@ -233,7 +233,14 @@
 
 .blueButtonSquare {
   justify-self: start;
-  border-radius: 6px;
+  border-radius: 2px;
+  /* White: it sits on the dark monitoring section. */
+  background: #fff;
+  color: #0d1f1f;
+}
+
+.blueButtonSquare:hover {
+  background: #e7eceb;
 }
 
 .heroNotes {

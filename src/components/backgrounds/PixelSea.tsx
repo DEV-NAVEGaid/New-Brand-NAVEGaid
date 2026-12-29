@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { activeMarker } from "./markerTimeline";
 
 /**
  * A lighthouse on a rock above a moving sea, drawn as dithered pixel art on a low-res canvas
@@ -48,10 +49,13 @@ function hash(x: number, y: number) {
 export default function PixelSea({
   labels = [],
   className,
+  onActive,
   pixel = 2.5,
 }: {
   labels?: SeaLabel[];
   className?: string;
+  /** Called with the anchor whose label should be highlighted, as the lamp turns. */
+  onActive?: (anchor: SeaLabel["anchor"]) => void;
   /** CSS pixels per canvas pixel. */
   pixel?: number;
 }) {
@@ -59,8 +63,10 @@ export default function PixelSea({
   const labelRefs = useRef<(HTMLDivElement | null)[]>([]);
   // Read through a ref so new label content (e.g. a highlight) does not restart the scene.
   const labelsRef = useRef(labels);
+  const onActiveRef = useRef(onActive);
   useEffect(() => {
     labelsRef.current = labels;
+    onActiveRef.current = onActive;
   });
   const labelCount = labels.length;
 
@@ -108,6 +114,7 @@ export default function PixelSea({
     let mouse = 0;
     let mouseTarget = 0;
     const start = performance.now();
+    let active: SeaLabel["anchor"] | undefined;
 
     const dither = (lum: number, x: number, y: number) => {
       const q = Math.floor(lum * 4 + BAYER[(x & 3) + ((y & 3) << 2)]);
@@ -134,6 +141,12 @@ export default function PixelSea({
       // Beam: a rotating lamp seen from the side, so it swings left and right and is
       // brightest as it turns towards the viewer.
       const phi = reduce ? 2.4 : t * 0.55 + 2;
+      // The lamp's label is active while it faces the viewer, then each buoy's in turn.
+      const reached = activeMarker((phi / (Math.PI * 2)) % 1, [0.5, 0.75, 0]) as SeaLabel["anchor"];
+      if (reached !== active) {
+        active = reached;
+        onActiveRef.current?.(reached);
+      }
       const bxr = Math.cos(phi);
       const byr = Math.sin(phi) * 0.16;
       const bl = Math.hypot(bxr, byr);

@@ -11,11 +11,12 @@ import {
   SEO_COMPARISON,
   SEO_PLANS,
   SEO_TIERS,
-  formatSeoPrice,
   type ComparisonCell,
   type ComparisonGroup,
   type SeoTier,
 } from "@/lib/data/seoPackages";
+import { Price } from "@/components/currency/Price";
+import { formatEuro } from "@/lib/currency/convert";
 
 type ValueT = ReturnType<typeof useTranslations>;
 
@@ -258,7 +259,7 @@ export function SeoComparison() {
 
               <div className="flex shrink-0 items-baseline gap-1">
                 <span className="font-geist text-xl font-bold tracking-tight text-[#171717]">
-                  {activePlan.price}
+                  <Price>{formatEuro(activePlan.price, locale)}</Price>
                 </span>
                 <span className="font-geist text-xs font-semibold text-mfGray">
                   {t("perMonthShort")}
@@ -334,7 +335,7 @@ export function SeoComparison() {
                             plan.featured ? "text-[#E0E7FF]" : "text-[#374151]"
                           }`}
                         >
-                          {formatSeoPrice(plan.price, locale)}
+                          <Price>{formatEuro(plan.price, locale)}</Price>
                           {t("perMonthShort")}
                         </span>
                         <span

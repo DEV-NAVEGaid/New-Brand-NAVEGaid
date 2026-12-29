@@ -80,7 +80,7 @@ export default async function PricingPage({
     priceSpecification: {
       "@type": "PriceSpecification",
       minPrice: from,
-      priceCurrency: "USD",
+      priceCurrency: "EUR",
     },
   });
   const jsonLd = {
@@ -107,7 +107,7 @@ export default async function PricingPage({
               "@type": "Offer",
               itemOffered: { "@type": "Service", name: `Wix ${tier.name}` },
               price: tier.price,
-              priceCurrency: "USD",
+              priceCurrency: "EUR",
             })),
           ],
         },

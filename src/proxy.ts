@@ -1,12 +1,35 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing-config";
+import { LOCALE_COOKIE, preferredLocale } from "./lib/utils/localePreference";
 import { blogPosts } from "./lib/data/blog";
 
 const intlMiddleware = createMiddleware(routing);
 const BLOG_POSTS = new Map(blogPosts.map((post) => [post.slug, post]));
 
-export default async function proxy(request: NextRequest) {
+export default function proxy(request: NextRequest) {
+  const response = route(request);
+  const host = (request.headers.get("host") ?? request.nextUrl.hostname).replace(/:\d+$/, "");
+  // Preview copies of the site must not compete with www.navegaid.com in search results.
+  if (host.endsWith(".vercel.app")) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return response;
+}
+
+function route(request: NextRequest): NextResponse {
+  // No language in the address: send the visitor to theirs. Temporary, and never cached, because
+  // the answer depends on the visitor. Addresses with /en or /de are left alone.
+  if (!/^\/(de|en)(\/|$)/i.test(request.nextUrl.pathname)) {
+    const locale = preferredLocale(
+      request.cookies.get(LOCALE_COOKIE)?.value,
+      request.headers.get("x-vercel-ip-country"),
+    );
+    const localized = request.nextUrl.clone();
+    localized.pathname = `/${locale}${request.nextUrl.pathname === "/" ? "" : request.nextUrl.pathname}`;
+    const response = NextResponse.redirect(localized, 307);
+    response.headers.set("Cache-Control", "private, no-store");
+    return response;
+  }
+
   // Unknown blog slugs: the page's notFound() runs after [locale]/loading.tsx has started
   // streaming, so they answered 200 (a soft 404 for Google). Rewrite to a path no route
   // matches; Next answers that with the branded app/not-found.tsx and a real 404.
@@ -65,8 +88,7 @@ export default async function proxy(request: NextRequest) {
 
   const response = intlMiddleware(request);
 
-  // next-intl always redirects with 307. With localeDetection off, the target of
-  // an unprefixed URL no longer depends on the visitor, so the move is permanent.
+  // What next-intl still redirects (e.g. /EN to /en) is the same for everyone, so it is permanent.
   const location = response.headers.get("location");
   if (response.status === 307 && location) {
     return NextResponse.redirect(new URL(location, request.url), 308);

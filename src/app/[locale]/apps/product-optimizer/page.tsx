@@ -8,7 +8,7 @@ import { appsBreadcrumb } from "../breadcrumb";
 /** One description for the meta tag and the app schema. */
 const describe = (de: boolean) =>
   de
-    ? "Kostenloses Tool für Shopify-Produktexporte: Lieferantentexte verbessern, fehlende SEO-Titel und Meta-Beschreibungen ergänzen, unsaubere Varianten markieren. Erste 100 Produkte gratis."
+    ? "Shopify-Produktexporte bereinigen: Lieferantentexte verbessern, SEO-Titel und Meta-Beschreibungen ergänzen, Varianten prüfen. Erste 100 Produkte gratis."
     : "Free tool for Shopify product exports: rewrite supplier copy, fill in missing SEO titles and meta descriptions, and flag messy variants. First 100 products free.";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {

@@ -1,0 +1,97 @@
+/* First-paint intro (IntroPreloader.tsx): mark and words arrive together, hold briefly, then the
+   white slats scale shut around their own centre, like venetian blinds opening. 1.5 s in all,
+   on CSS clocks only, so no image, font or script can hold the page back. */
+
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+/* Set by the inline script on the first load of a visit only. */
+.panel[data-play] {
+  display: flex;
+  animation: done 1500ms linear both;
+}
+
+.blinds {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.blind {
+  flex: 1;
+  /* 1px overlap: fractional flex heights round to sub-pixel, which left a hairline of the page
+     between neighbouring slats at first paint. */
+  margin-bottom: -1px;
+  background: #fff;
+  /* The bottom slat goes first; the last of the 15 starts at 1090 ms and ends at 1490 ms. */
+  animation: open 400ms cubic-bezier(0.65, 0, 0.35, 1) calc(880ms + var(--i) * 15ms) both;
+}
+
+.blind:last-child {
+  margin-bottom: 0;
+}
+
+.content {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  animation: leave 200ms cubic-bezier(0.55, 0, 1, 0.45) 750ms both;
+}
+
+.mark {
+  position: relative;
+  width: 6.25rem;
+  aspect-ratio: 2 / 1;
+}
+
+.word {
+  display: inline-block;
+  animation: arrive 300ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--w) * 35ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel[data-play] {
+    display: none;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes open {
+  to {
+    transform: scaleY(0);
+    visibility: hidden;
+  }
+}
+
+@keyframes done {
+  0%,
+  99% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}

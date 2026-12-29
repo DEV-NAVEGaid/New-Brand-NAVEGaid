@@ -59,7 +59,7 @@ export default function BlogPostHero({ post }: BlogPostHeroProps) {
         </div>
 
         <h1
-          className="enter-up mt-8 max-w-4xl font-geist text-[32px] font-normal leading-[1.1] tracking-[-0.03em] text-bgDark text-balance sm:mt-10 sm:text-5xl lg:text-[56px]"
+          className="enter-up mt-8 max-w-4xl font-outfit text-[32px] font-normal leading-[1.1] tracking-[-0.03em] text-bgDark text-balance sm:mt-10 sm:text-5xl lg:text-[56px]"
           style={step(1)}
         >
           {t(`posts.${post.slug}.title`)}

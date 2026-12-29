@@ -7,13 +7,14 @@ import { cn } from "@/lib/utils/cn";
 interface ClientLogo {
   id: string;
   name: string;
-  logo: string;
+  /** Left out when we have no logo file: the name is set as text. */
+  logo?: string;
   url?: string;
   /** Artwork has an opaque white background, so it needs a blend instead of a filter. */
   opaque?: boolean;
 }
 
-// Real client work first, then the platforms we build on; the last cells take the soft-sell CTA.
+// Client work only; the last cell takes the soft-sell CTA.
 const logos: ClientLogo[] = [
   {
     id: "house-of-geve",
@@ -87,35 +88,23 @@ const logos: ClientLogo[] = [
     logo: "/prodspin-pictures/zyndicat-ecommerce-client-logo.webp",
   },
   {
-    id: "prodspin",
-    name: "ProdSpin",
-    logo: "/prodspin-pictures/prodspin-logo.webp",
-    opaque: true,
+    id: "kuvings-ch",
+    name: "Kuvings CH",
+    url: "https://kuvings.ch/",
   },
   {
-    id: "shopify",
-    name: "Shopify Partner",
-    logo: "/logos/shopify-partner-web-development-logo.svg",
-  },
-  {
-    id: "webflow",
-    name: "Webflow",
-    logo: "/logos/webflow-web-development-platform-logo.svg",
-  },
-  {
-    id: "wix",
-    name: "Wix",
-    logo: "/logos/wix-web-development-platform-logo.svg",
-  },
-  {
-    id: "wordpress",
-    name: "WordPress",
-    logo: "/logos/wordpress-ecommerce-web-development-logo.svg",
+    id: "the-mala-market",
+    name: "The Mala Market",
+    url: "https://themalamarket.com/",
   },
 ];
 
 function LogoCell({ client, t }: { client: ClientLogo; t: (key: string, values?: Record<string, string>) => string }) {
-  const logo = (
+  const logo = !client.logo ? (
+    <span className="block text-center font-outfit text-sm font-medium text-bgDark/70 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 sm:text-xl">
+      {client.name}
+    </span>
+  ) : (
     <span className="relative block h-7 w-20 opacity-50 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 sm:h-10 sm:w-40">
       <Image
         src={client.logo}
@@ -157,7 +146,7 @@ function LogoCell({ client, t }: { client: ClientLogo; t: (key: string, values?:
 
       <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-2 text-center opacity-0 sm:px-4 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
         <p className="font-outfit text-sm text-bgDark sm:text-base">{client.name}</p>
-        <p className="mt-1 max-w-[16rem] font-geist text-xs leading-4 text-bgDark/60 sm:text-sm">{t(`about.${client.id}`)}</p>
+        <p className="mt-1 max-w-[16rem] font-geist text-xs leading-4 text-bgDark/70 sm:text-sm">{t(`about.${client.id}`)}</p>
       </div>
     </div>
   );
@@ -174,8 +163,7 @@ export default function TrustedBy() {
           <h2 className="section-title mt-3 text-titleInk">{t("title")}</h2>
         </div>
 
-        {/* 5 x 4: 17 logos, the soft-sell cell, and two closing empties (dropped below lg, where
-            the 18 cells already fill 3-column rows) */}
+        {/* 14 clients and the soft-sell cell: 15 cells fill both the 3- and the 5-column grid. */}
         <div className="grid grid-cols-3 gap-px bg-bgDark/10 lg:grid-cols-5">
           {logos.map((client) => (
             <LogoCell key={client.id} client={client} t={t} />
@@ -190,9 +178,6 @@ export default function TrustedBy() {
               <Sparkles className="hidden size-4 shrink-0 sm:block" aria-hidden="true" />
             </Link>
           </div>
-
-          <div className="hidden min-h-[132px] bg-white lg:block" />
-          <div className="hidden min-h-[132px] bg-white lg:block" />
         </div>
       </div>
     </section>

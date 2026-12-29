@@ -85,7 +85,8 @@ export default async function OurShopifyThemesPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ThemesHero themes={themes} />
-      <ThemeDirectory themes={themes} categories={categories} />
+      {/* No filters or empty list until the first theme is published. */}
+      {themes.length > 0 && <ThemeDirectory themes={themes} categories={categories} />}
       <ThemeUpdatesSignup />
       <WhyOurThemes />
     </main>

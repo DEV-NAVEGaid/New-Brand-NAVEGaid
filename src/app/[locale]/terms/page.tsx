@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
 import TermsHero from "./_components/TermsHero";
-import TermsContent from "./_components/TermsContent";
+import LegalSections from "@/components/shared/LegalSections";
 
 export async function generateMetadata({
   params,
@@ -39,7 +39,7 @@ export default function TermsPage() {
   return (
     <main className="bg-white">
       <TermsHero />
-      <TermsContent />
+      <LegalSections namespace="TermsPage.content" />
     </main>
   );
 }

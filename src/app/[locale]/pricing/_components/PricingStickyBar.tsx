@@ -1,6 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useCurrency } from "@/components/currency/useCurrency";
+import { formatEuro } from "@/lib/currency/convert";
 import type { PlatformId } from "@/lib/data/pricing-wizard";
 import { ADDON_OPTIONS, CALCULATOR_CONFIG, WIX_TIERS } from "@/lib/data/pricing-wizard";
 
@@ -21,13 +23,14 @@ interface PricingStickyBarProps {
 }
 
 function formatTotal(
+  money: (amount: number) => string,
   estimatedPrice: number,
   estimateRange?: { low: number; high: number },
 ): string {
   if (estimateRange && estimateRange.low > 0) {
-    return `$${estimateRange.low.toLocaleString()} – $${estimateRange.high.toLocaleString()}`;
+    return `${money(estimateRange.low)} – ${money(estimateRange.high)}`;
   }
-  return estimatedPrice > 0 ? `$${estimatedPrice.toLocaleString()}` : "—";
+  return estimatedPrice > 0 ? money(estimatedPrice) : "—";
 }
 
 export function PricingStickyBar({
@@ -45,7 +48,10 @@ export function PricingStickyBar({
   estimateRange,
 }: PricingStickyBarProps) {
   const t = useTranslations("PricingWizard");
-  const totalText = formatTotal(estimatedPrice, estimateRange);
+  const locale = useLocale();
+  const { convert } = useCurrency();
+  const money = (amount: number) => convert(formatEuro(amount, locale));
+  const totalText = formatTotal(money, estimatedPrice, estimateRange);
   return (
     // data-no-cascade: CascadeLinks would rewrite this button before it hydrates.
     <div
@@ -72,7 +78,7 @@ export function PricingStickyBar({
                   <>
                     <div className="flex justify-between font-geist text-xs">
                       <span className="text-gray-400">{t("summary.basePackage")}</span>
-                      <span className="text-white">${cfg.basePrice}</span>
+                      <span className="text-white">{money(cfg.basePrice)}</span>
                     </div>
                     {additionalPages.length > 0 && (
                       <div className="flex justify-between font-geist text-xs">
@@ -80,26 +86,26 @@ export function PricingStickyBar({
                           {t("summary.pages", { count: additionalPages.length })}
                         </span>
                         <span className="text-white">
-                          +${additionalPages.length * cfg.additionalPagePrice}
+                          +{money(additionalPages.length * cfg.additionalPagePrice)}
                         </span>
                       </div>
                     )}
                     {productTier && (
                       <div className="flex justify-between font-geist text-xs">
                         <span className="text-gray-400">{t("summary.productImport")}</span>
-                        <span className="text-white">+${productTier.price}</span>
+                        <span className="text-white">+{money(productTier.price)}</span>
                       </div>
                     )}
                     {pluginSetupCount > 0 && (
                       <div className="flex justify-between font-geist text-xs">
                         <span className="text-gray-400">{t("summary.plugins", { count: pluginSetupCount })}</span>
-                        <span className="text-white">+${pluginSetupCount * cfg.pluginPrice}</span>
+                        <span className="text-white">+{money(pluginSetupCount * cfg.pluginPrice)}</span>
                       </div>
                     )}
                     {addonTotal > 0 && (
                       <div className="flex justify-between font-geist text-xs">
                         <span className="text-gray-400">{t("summary.addons")}</span>
-                        <span className="text-white">+${addonTotal}</span>
+                        <span className="text-white">+{money(addonTotal)}</span>
                       </div>
                     )}
                   </>
@@ -111,7 +117,7 @@ export function PricingStickyBar({
                 return tier ? (
                   <div className="flex justify-between font-geist text-xs">
                     <span className="text-gray-400">{t("summary.wixPackage", { tier: tier.name })}</span>
-                    <span className="text-white">${tier.price}</span>
+                    <span className="text-white">{money(tier.price)}</span>
                   </div>
                 ) : null;
               })()}
