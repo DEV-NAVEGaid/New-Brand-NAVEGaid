@@ -173,6 +173,7 @@ export function ProductOptimizer({
   const [view, setView] = useState<View>("idle");
   const [phase, setPhase] = useState<Phase>("uploading");
   const [dragging, setDragging] = useState(false);
+  const [roundPrices, setRoundPrices] = useState(false);
   const [error, setError] = useState("");
   const [limitNotice, setLimitNotice] = useState<Notice>(null);
   const [overLimit, setOverLimit] = useState<OverLimit | null>(null);
@@ -352,6 +353,7 @@ export function ProductOptimizer({
         const form = new FormData();
         form.set("file", file);
         form.set("locale", locale);
+        form.set("roundPrices", String(roundPrices));
         if (catalogProducts) form.set("catalogProducts", String(catalogProducts));
         const createdResponse = await fetch("/api/product-optimizer/jobs", {
           method: "POST",
@@ -390,7 +392,7 @@ export function ProductOptimizer({
         fail(reason);
       }
     },
-    [copy, fail, loadQuota, locale, runTicks],
+    [copy, fail, loadQuota, locale, roundPrices, runTicks],
   );
 
   // Over-limit "try it" path: the first N products become a regular upload,
@@ -581,68 +583,84 @@ export function ProductOptimizer({
           </div>
 
           {!isStatus && (
-            <button
-              className={`enter-up ${styles.dropzone} ${dragging ? styles.dragging : ""}`}
-              style={enter(270)}
-              type="button"
-              onClick={() => inputRef.current?.click()}
-              onDragOver={(event) => {
-                event.preventDefault();
-                setDragging(true);
-              }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={onDrop}
-              aria-label={copy.upload}
-            >
-              <Image
-                className={`${styles.uploadArt} ${styles.artDesktop}`}
-                src="/product-optimizer/upload-desktop.webp"
-                alt=""
-                width={162}
-                height={157}
-                priority
-              />
-              <Image
-                className={`${styles.uploadArt} ${styles.artTablet}`}
-                src="/product-optimizer/upload-tablet.webp"
-                alt=""
-                width={130}
-                height={125}
-                loading="eager"
-              />
-              <Image
-                className={`${styles.uploadArt} ${styles.artMobile}`}
-                src="/product-optimizer/upload.webp"
-                alt=""
-                width={110}
-                height={106}
-                loading="eager"
-              />
-              <b className={styles.uploadTitle}>{copy.upload}</b>
-              <span className={styles.uploadText}>
-                {copy.drop} <em>{copy.select}</em>.<br className={styles.supportBreak} /> {copy.support}
-              </span>
-              <span className={styles.quota}>
-                <span className={styles.quotaTiers}>
-                  <span>
-                    <Check aria-hidden="true" />
-                    {fill(copy.quotaFree, { sample: localeNumber(ANONYMOUS_SAMPLE_PRODUCTS, locale) })}
-                  </span>
-                  <span>
-                    <Lock aria-hidden="true" />
-                    {fill(copy.quotaEmail, { cap: localeNumber(EMAIL_UNLOCK_MAX_PRODUCTS, locale) })}
-                  </span>
+            <div className={styles.uploadColumn}>
+              {/* Before the upload card: a chosen file starts running straight away. */}
+              <label className={`enter-up ${styles.priceOption}`} style={enter(270)}>
+                <input
+                  type="checkbox"
+                  className={styles.checkbox}
+                  checked={roundPrices}
+                  onChange={(event) => setRoundPrices(event.target.checked)}
+                  aria-describedby="round-prices-hint"
+                />
+                <span>
+                  <b>{copy.roundPrices}</b>
+                  <small id="round-prices-hint">{copy.roundPricesHint}</small>
                 </span>
-                {quota && (
-                  <span className={quota.runsLeft > 0 ? styles.quotaRuns : styles.quotaRunsOut}>
-                    <Clock aria-hidden="true" />
-                    {quota.runsLeft > 0
-                      ? fill(copy.quotaRuns, { left: quota.runsLeft, total: quota.runsPerDay })
-                      : fill(copy.quotaRunsOut, { time: untilUtcMidnight() })}
+              </label>
+              <button
+                className={`enter-up ${styles.dropzone} ${dragging ? styles.dragging : ""}`}
+                style={enter(270)}
+                type="button"
+                onClick={() => inputRef.current?.click()}
+                onDragOver={(event) => {
+                  event.preventDefault();
+                  setDragging(true);
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={onDrop}
+                aria-label={copy.upload}
+              >
+                <Image
+                  className={`${styles.uploadArt} ${styles.artDesktop}`}
+                  src="/product-optimizer/upload-desktop.webp"
+                  alt=""
+                  width={162}
+                  height={157}
+                  priority
+                />
+                <Image
+                  className={`${styles.uploadArt} ${styles.artTablet}`}
+                  src="/product-optimizer/upload-tablet.webp"
+                  alt=""
+                  width={130}
+                  height={125}
+                  loading="eager"
+                />
+                <Image
+                  className={`${styles.uploadArt} ${styles.artMobile}`}
+                  src="/product-optimizer/upload.webp"
+                  alt=""
+                  width={110}
+                  height={106}
+                  loading="eager"
+                />
+                <b className={styles.uploadTitle}>{copy.upload}</b>
+                <span className={styles.uploadText}>
+                  {copy.drop} <em>{copy.select}</em>.<br className={styles.supportBreak} /> {copy.support}
+                </span>
+                <span className={styles.quota}>
+                  <span className={styles.quotaTiers}>
+                    <span>
+                      <Check aria-hidden="true" />
+                      {fill(copy.quotaFree, { sample: localeNumber(ANONYMOUS_SAMPLE_PRODUCTS, locale) })}
+                    </span>
+                    <span>
+                      <Lock aria-hidden="true" />
+                      {fill(copy.quotaEmail, { cap: localeNumber(EMAIL_UNLOCK_MAX_PRODUCTS, locale) })}
+                    </span>
                   </span>
-                )}
-              </span>
-            </button>
+                  {quota && (
+                    <span className={quota.runsLeft > 0 ? styles.quotaRuns : styles.quotaRunsOut}>
+                      <Clock aria-hidden="true" />
+                      {quota.runsLeft > 0
+                        ? fill(copy.quotaRuns, { left: quota.runsLeft, total: quota.runsPerDay })
+                        : fill(copy.quotaRunsOut, { time: untilUtcMidnight() })}
+                    </span>
+                  )}
+                </span>
+              </button>
+            </div>
           )}
 
           <input
@@ -1212,14 +1230,15 @@ function Results({
   onUnlock: () => void;
 }) {
   const stats = [
-    job.diagnostics.messyVariantLabels,
-    job.diagnostics.shipsFromOptions,
-    job.diagnostics.missingSeoDescriptions,
-    job.diagnostics.unidentifiedOptionCodes,
-    job.diagnostics.unroundedPrices,
-    job.diagnostics.duplicateVariants,
+    { value: job.diagnostics.messyVariantLabels, label: copy.stats[0] },
+    { value: job.diagnostics.shipsFromOptions, label: copy.stats[1] },
+    { value: job.diagnostics.missingSeoDescriptions, label: copy.stats[2] },
+    { value: job.diagnostics.unidentifiedOptionCodes, label: copy.stats[3] },
+    // Only an issue for visitors who asked for .99 prices.
+    ...(job.roundPrices ? [{ value: job.diagnostics.unroundedPrices, label: copy.stats[4] }] : []),
+    { value: job.diagnostics.duplicateVariants, label: copy.stats[5] },
   ];
-  const issues = stats.reduce((sum, value) => sum + value, 0);
+  const issues = stats.reduce((sum, { value }) => sum + value, 0);
   return (
     <section className={styles.results}>
       <h2 className={styles.resultsHeading}>
@@ -1234,12 +1253,12 @@ function Results({
       <Allowance copy={copy} job={job} locale={locale} deliveredTo={deliveredTo} onUnlock={onUnlock} />
 
       <div className={styles.stats}>
-        {stats.map((value, index) => (
-          <div className={styles.statCell} key={copy.stats[index]}>
+        {stats.map(({ value, label }, index) => (
+          <div className={styles.statCell} key={label}>
             {index > 0 && <span className={styles.statRule} aria-hidden="true" />}
             <article className={styles.stat}>
               <b>{localeNumber(value, locale)}</b>
-              <span>{copy.stats[index]}</span>
+              <span>{label}</span>
             </article>
           </div>
         ))}

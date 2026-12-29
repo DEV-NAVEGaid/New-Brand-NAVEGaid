@@ -54,7 +54,7 @@ function ShopifyIcon({ className, cutout }: { className?: string; cutout: string
       <path d="M13.3094 3.08483C13.3 3.00046 13.225 2.96296 13.1687 2.95358C13.1125 2.94421 11.9781 2.93483 11.9781 2.93483C11.9781 2.93483 11.0219 2.00671 10.9281 1.91296C10.8344 1.81921 10.6531 1.84733 10.5781 1.86608C10.5781 1.86608 10.3969 1.92233 10.0969 2.01608C10.05 1.85671 9.975 1.65671 9.86875 1.45671C9.52812 0.803583 9.0375 0.462958 8.43125 0.462958C8.39375 0.462958 8.34687 0.462958 8.30937 0.472333C8.29062 0.453583 8.27188 0.434833 8.25313 0.406708C7.98125 0.125458 7.65 -0.00891655 7.25313 0.000458451C6.47812 0.0192085 5.70937 0.578583 5.07812 1.58171C4.63437 2.28171 4.30313 3.16296 4.20625 3.84421C3.31563 4.11921 2.69375 4.30671 2.68438 4.31608C2.24063 4.45671 2.22188 4.46608 2.1625 4.89421C2.11562 5.20671 0.940625 14.3005 0.940625 14.3005L10.7906 16.0005L15.0562 14.9411C15.0594 14.9411 13.3187 3.15983 13.3094 3.08483ZM9.6 2.16608C9.37188 2.23171 9.11875 2.31608 8.83438 2.40358C8.825 2.01608 8.77813 1.46608 8.59688 0.994208C9.19063 1.10671 9.475 1.76921 9.6 2.16608ZM8.32187 2.56608C7.8 2.72546 7.24375 2.89733 6.675 3.07546C6.83438 2.46921 7.1375 1.86296 7.50625 1.46608C7.64687 1.31608 7.8375 1.15358 8.06563 1.05983C8.28438 1.50671 8.32187 2.13796 8.32187 2.56608ZM7.2625 0.522334C7.44375 0.522334 7.59375 0.559833 7.725 0.644208C7.51562 0.747333 7.30938 0.909833 7.11875 1.11608C6.62813 1.64733 6.24688 2.45983 6.09688 3.25358C5.625 3.39421 5.16875 3.53796 4.74375 3.66921C5.02813 2.42233 6.06875 0.559834 7.2625 0.522334Z" />
       <path d="M13.1656 2.95358C13.1094 2.94421 11.975 2.93483 11.975 2.93483C11.975 2.93483 11.0188 2.00671 10.925 1.91296C10.8875 1.87546 10.8406 1.85671 10.7937 1.85671V16.0005L15.0594 14.9411C15.0594 14.9411 13.3187 3.17233 13.3094 3.08483C13.2875 3.00046 13.2219 2.96296 13.1656 2.95358Z" />
       <path
-        className={cn("transition-[fill] duration-700", cutout)}
+        className={cn("transition-[fill] duration-300", cutout)}
         d="M8.425 5.14733L7.93437 7.00046C7.93437 7.00046 7.38438 6.74421 6.72188 6.79108C5.75625 6.84733 5.74687 7.45358 5.75625 7.61296C5.8125 8.44421 7.99063 8.62546 8.1125 10.5661C8.20625 12.0973 7.3 13.1411 5.99375 13.2255C4.42188 13.3192 3.5625 12.4036 3.5625 12.4036L3.89375 10.9942C3.89375 10.9942 4.76563 11.6473 5.45625 11.6098C5.90938 11.5817 6.07187 11.213 6.05312 10.9473C5.9875 9.86921 4.20938 9.92546 4.09375 8.15671C4 6.66296 4.98438 5.14733 7.15 5.00671C8 4.93171 8.425 5.14733 8.425 5.14733Z"
       />
     </svg>
@@ -77,8 +77,9 @@ function ServiceIcon({ service, active }: { service: (typeof SERVICES)[number][0
 
 export default function Hero() {
   const t = useTranslations("Hero");
-  // One pill at a time carries the blue glow, like the lighthouse beam passing over it.
-  const [active, setActive] = useState(0);
+  // One pill at a time carries the blue glow: the one whose anchor the scene's pulse reached last.
+  // The scene owns the clock and reports it, so line and pills cannot drift apart.
+  const [activeAnchor, setActiveAnchor] = useState<CompassLabel["anchor"]>(SERVICES[0][1]);
   const [narrow, setNarrow] = useState(false);
 
   useEffect(() => {
@@ -89,15 +90,9 @@ export default function Hero() {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setActive((i) => (i + 1) % SERVICES.length), 3200);
-    return () => window.clearInterval(id);
-  }, []);
-
   const labels = useMemo<CompassLabel[]>(
     () =>
-      SERVICES.map(([key, anchor, lift, side], i) => ({
+      SERVICES.map(([key, anchor, lift, side]) => ({
         anchor,
         lift: narrow ? MOBILE_PLACEMENT[key][0] : lift,
         side: narrow ? MOBILE_PLACEMENT[key][1] : side,
@@ -107,26 +102,26 @@ export default function Hero() {
             href={SERVICE_HREF[key]}
             className={cn(
               // Solid and lifted so the pills stand out over the busy water.
-              "flex items-center hover:border-[#3b82f6] focus-visible:outline-none focus-visible:ring-[#3b82f6]/40 gap-2 whitespace-nowrap rounded-full border bg-white py-1.5 pl-1.5 pr-4 font-geist text-base font-medium text-[#0b2f2c] shadow-[0_8px_24px_-10px_rgba(19,78,74,0.55)] ring-4 transition-[border-color,box-shadow] duration-700 sm:text-lg",
-              i === active
+              "flex items-center hover:border-[#3b82f6] focus-visible:outline-none focus-visible:ring-[#3b82f6]/40 gap-2 whitespace-nowrap rounded-full border bg-white py-1.5 pl-1.5 pr-4 font-geist text-base font-medium text-[#0b2f2c] shadow-[0_8px_24px_-10px_rgba(19,78,74,0.55)] ring-4 transition-[border-color,box-shadow] duration-300 sm:text-lg",
+              anchor === activeAnchor
                 ? "border-[#3b82f6] ring-[#3b82f6]/20 shadow-[0_8px_28px_-8px_rgba(59,130,246,0.7)]"
                 : "border-[#134e4a]/30 ring-white/70",
             )}
           >
             <span
               className={cn(
-                "grid size-6 place-items-center rounded-full transition-colors duration-700",
-                i === active ? "bg-[#3b82f6] text-white" : "bg-[#134e4a] text-white",
+                "grid size-6 place-items-center rounded-full transition-colors duration-300",
+                anchor === activeAnchor ? "bg-[#3b82f6] text-white" : "bg-[#134e4a] text-white",
               )}
               aria-hidden="true"
             >
-              <ServiceIcon service={key} active={i === active} />
+              <ServiceIcon service={key} active={anchor === activeAnchor} />
             </span>
             {t(`labels.${key}`)}
           </Link>
         ),
       })),
-    [active, narrow, t],
+    [activeAnchor, narrow, t],
   );
 
   return (
@@ -134,11 +129,13 @@ export default function Hero() {
     // headline sit bottom-left, the summary and email form bottom-right, like an editorial cover.
     // Capped: Googlebot renders with a viewport stretched to the page height, so a bare
     // min-h-svh hero grew to thousands of px and pushed every other section off its screenshot.
-    <section className="relative flex min-h-[44rem] flex-col overflow-hidden bg-white text-[#18171b] sm:min-h-[min(100svh,60rem)]">
+    // Below lg the scene gets the top 22rem to itself and the copy starts under it.
+    <section className="relative isolate flex min-h-[44rem] flex-col overflow-hidden bg-white pt-[22rem] text-[#18171b] sm:min-h-[min(100svh,60rem)] lg:pt-0">
+      {/* Phones: a fixed scene height, so longer copy (German) doesn't push the pills down into it. */}
       {SCENE === "compass" ? (
-        <PixelCompass labels={labels} className="absolute inset-0" />
+        <PixelCompass labels={labels} onActive={setActiveAnchor} className="absolute inset-0 max-sm:bottom-auto max-sm:h-[56rem]" />
       ) : (
-        <PixelSea labels={labels} className="absolute inset-0" />
+        <PixelSea labels={labels} onActive={setActiveAnchor} className="absolute inset-0 max-sm:bottom-auto max-sm:h-[56rem]" />
       )}
 
       {/* Fade the near water out behind the copy. */}
@@ -148,17 +145,22 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mt-auto grid gap-10 px-page-8 pb-14 pt-[22rem] sm:pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-end lg:gap-16 lg:pt-0">
+      <div className="relative z-10 mt-auto grid gap-10 px-page-8 pb-14 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-end lg:gap-16">
+        {/* Below lg the copy spans the scene's width: solid white behind it, fading in just above. */}
+        <div
+          className="pointer-events-none absolute inset-x-0 -top-10 bottom-0 -z-10 bg-[linear-gradient(to_bottom,rgba(255,255,255,0),#fff_2.25rem)] lg:hidden"
+          aria-hidden="true"
+        />
         <div>
           <p
-            className="enter-up mb-3 font-geist-mono text-xs uppercase tracking-[0.02em] text-[#35333a73] sm:text-sm"
+            className="enter-up mb-3 font-geist-mono text-xs uppercase tracking-[0.02em] text-[#35333a]/80 sm:text-sm"
             style={enter(0)}
           >
             {t("eyebrow")}
           </p>
           {/* A plain space between the lines keeps the crawled text one sentence, matching the
               page's JSON-LD headline. */}
-          <h1 className="font-geist text-[clamp(32px,9.6vw,44px)] font-normal leading-[1.02] tracking-[-0.05em] sm:text-[60px] lg:text-[56px] xl:text-[72px]">
+          <h1 className="font-outfit text-[clamp(32px,9.6vw,44px)] font-normal leading-[1.02] tracking-[-0.05em] sm:text-[60px] lg:text-[56px] xl:text-[72px]">
             <span className="enter-up block text-balance" style={enter(80)}>
               {t("h1.line1")}
             </span>{" "}
@@ -169,7 +171,7 @@ export default function Hero() {
         </div>
 
         <div className="enter-up lg:pb-3" style={enter(280)}>
-          <p className="section-desc max-w-[32rem] font-geist text-[#35333a73]">
+          <p className="section-desc max-w-[32rem] font-geist text-[#35333a]/80">
             {t("description")}
           </p>
           <HeroEmailForm className="mt-8" />

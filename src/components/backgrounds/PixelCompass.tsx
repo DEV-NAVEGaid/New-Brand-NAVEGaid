@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { activeMarker } from "./markerTimeline";
 
 /**
  * A large compass floating on a calm sea, drawn as dithered pixel art on a low-res canvas and
@@ -17,6 +18,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  * pulse running along it.
  *
  * `labels` are pinned to anchors: 0 and 1 are the waypoints, 2 is the top of the compass.
+ * `onActive` reports the anchor the pulse reached last, from the same clock that draws it.
  */
 
 /** `side: "left"` runs the stem sideways, for an anchor too close to the header to stack above;
@@ -49,6 +51,9 @@ const FLASH = new Map<number, number>([
   [TEAL[4] >>> 0, BLUE_DEEP],
 ]);
 const PULSE_SPEED = 0.16; // route lengths per second
+// Longest step the scene clock takes per frame. A hidden tab or a scrolled-away hero stops the
+// frames; on return the scene carries on from where it stopped instead of jumping ahead.
+const MAX_STEP_MS = 100;
 
 // 8x8 ordered-dither thresholds in (0, 1): 64 levels, finer stipple than a 4x4 matrix.
 const BAYER = (() => {
@@ -93,10 +98,12 @@ function angleTo(a: number, b: number) {
 export default function PixelCompass({
   labels = [],
   className,
+  onActive,
   pixel = 2.5,
 }: {
   labels?: CompassLabel[];
   className?: string;
+  onActive?: (anchor: CompassLabel["anchor"]) => void;
   /** CSS pixels per canvas pixel. */
   pixel?: number;
 }) {
@@ -104,8 +111,10 @@ export default function PixelCompass({
   const labelRefs = useRef<(HTMLDivElement | null)[]>([]);
   // Read through a ref so new label content (e.g. a highlight) does not restart the scene.
   const labelsRef = useRef(labels);
+  const onActiveRef = useRef(onActive);
   useEffect(() => {
     labelsRef.current = labels;
+    onActiveRef.current = onActive;
   });
   const labelCount = labels.length;
 
@@ -129,7 +138,10 @@ export default function PixelCompass({
     let R = 0;
     // How much each pixel lies inside the route's channel: 1 open water, fading to 0 at the wake.
     let channel = new Float32Array(0);
+    // Where along the route the pulse first touches the compass rim.
     let hitAt = 1;
+    // The two buoys' places along the route.
+    let waypoints = [0.26, 0.6];
 
     const resize = () => {
       rect = canvas.getBoundingClientRect();
@@ -155,7 +167,6 @@ export default function PixelCompass({
     // the compass's bob is too small to matter.
     const buildChannel = () => {
       channel = new Float32Array(W * H);
-      // Where along the route the pulse first touches the compass rim.
       hitAt = 1;
       for (let s = 0; s <= 1; s += 0.002) {
         const [x, y] = route(s);
@@ -164,6 +175,9 @@ export default function PixelCompass({
           break;
         }
       }
+      // On phones the compass covers the usual second spot: move both buoys back into open water, so
+      // the pulse still reaches them before the compass.
+      waypoints = [Math.min(0.26, hitAt - 0.36), Math.min(0.6, hitAt - 0.16)];
       for (let s = 0; s <= 1; s += 0.002) {
         const [x0, y0] = route(s);
         const hw = R * (0.035 + s * 0.025);
@@ -245,7 +259,8 @@ export default function PixelCompass({
     let target = needle;
     let pointerSeen = false;
     let aimed = false;
-    const start = performance.now();
+    let clock = 0; // scene time in ms; only the loop advances it
+    let active: CompassLabel["anchor"] | undefined;
 
     // Resting direction: the centre of the pill pinned to the top of the compass (anchor 2),
     // measured in the compass's tilted plane. Falls back to the route without such a pill.
@@ -262,9 +277,9 @@ export default function PixelCompass({
       return Math.atan2((py - cy) / TILT, px - cx);
     };
 
-    const render = (now: number) => {
+    const render = () => {
       if (!image || !buf) return;
-      const t = reduce ? 3 : (now - start) / 1000;
+      const t = reduce ? 3 : clock / 1000;
       const intro = reduce ? 1 : smooth(0, 1.4, t);
       drift += (driftTarget - drift) * 0.04;
       // The compass rides the swell.
@@ -334,7 +349,13 @@ export default function PixelCompass({
       }
 
       // Dotted route with a blue pulse running along it and a stippled tail behind the head.
-      const pulse = reduce ? 0.7 : (t * PULSE_SPEED) % 1;
+      // Without motion it rests on the second waypoint, whose label is then the active one.
+      const pulse = reduce ? waypoints[1] : (t * PULSE_SPEED) % 1;
+      const reached = activeMarker(pulse, [...waypoints, hitAt]) as CompassLabel["anchor"];
+      if (reached !== active) {
+        active = reached;
+        onActiveRef.current?.(reached);
+      }
       for (let s = 0; s <= 1; s += 0.0025) {
         const [x, y] = route(s);
         const near = pulse - s;
@@ -353,7 +374,7 @@ export default function PixelCompass({
 
       // Waypoints: buoys bobbing on the swell, each with a ripple ring; anchors for two labels.
       const anchors: [number, number][] = [];
-      [0.26, 0.6].forEach((s, bi) => {
+      waypoints.forEach((s, bi) => {
         const [x0, y0] = route(s);
         const x = x0;
         const y = y0 + (reduce ? 0 : Math.sin(t * 1.6 + bi * 2) * 0.8);
@@ -548,7 +569,7 @@ export default function PixelCompass({
     resize();
     const ro = new ResizeObserver(() => {
       resize();
-      render(performance.now());
+      render();
     });
     ro.observe(canvas);
 
@@ -558,8 +579,9 @@ export default function PixelCompass({
       raf = requestAnimationFrame(loop);
       // ~30 fps is plenty for a slow swing, and halves the work.
       if (now - last < 32) return;
+      clock += Math.min(now - last, MAX_STEP_MS);
       last = now;
-      render(now);
+      render();
     };
 
     const io = new IntersectionObserver(([entry]) => {
@@ -584,7 +606,7 @@ export default function PixelCompass({
       window.addEventListener("pointermove", onMove, { passive: true });
       window.addEventListener("scroll", onScroll, { passive: true });
     }
-    if (reduce) render(performance.now());
+    if (reduce) render();
 
     return () => {
       cancelAnimationFrame(raf);
@@ -604,7 +626,8 @@ export default function PixelCompass({
           ref={(el) => {
             labelRefs.current[idx] = el;
           }}
-          className="absolute left-0 top-0 transition-opacity duration-500 will-change-transform"
+          // z-[5]: above any fade the page lays over the canvas, below its copy.
+          className="absolute left-0 top-0 z-[5] transition-opacity duration-500 will-change-transform"
           style={{ transform: "translate3d(-999px,-999px,0)" }}
         >
           {/* Stem from the anchor to the pill. */}

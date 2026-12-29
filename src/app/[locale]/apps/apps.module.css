@@ -126,7 +126,7 @@
     linear-gradient(180deg, oklch(0.93 0.022 166), oklch(0.89 0.03 180));
 }
 
-/* QA Scanner: CSS illustration, a scan orb with the checks it runs floating around it.
+/* QA Scanner and Monitorly: CSS illustration, a scan orb with the checks it runs floating around it.
    Sizes use cqw so it scales with the card. */
 .scan {
   position: absolute;
@@ -258,6 +258,11 @@
   100% { scale: 1.08; opacity: 0; }
 }
 
+/* ProductSpin AI: sample product photo, edge to edge */
+.spinPhoto {
+  object-fit: cover;
+}
+
 /* Product Optimizer: before/after comparison with the variant cleanup tucked under it */
 .optCompare {
   position: absolute;
@@ -348,8 +353,33 @@
   background: oklch(0.547 0.19 260);
 }
 
-.cardAction {
-  display: none;
+.cardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+/* Sits above the card-wide link. */
+.storeLink {
+  position: relative;
+  z-index: 1;
+  padding: 8px 0;
+  color: oklch(0.48 0.17 260);
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.storeLink:hover {
+  text-decoration: underline;
+}
+
+.storeLink:focus-visible {
+  outline: 3px solid oklch(0.65 0.16 260);
+  outline-offset: 3px;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

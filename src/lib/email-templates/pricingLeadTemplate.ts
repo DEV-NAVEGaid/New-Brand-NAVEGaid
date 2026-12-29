@@ -54,7 +54,7 @@ export function getPricingLeadAdminTemplate(data: PricingLeadData): {
           </h2>
           <div style="margin-bottom: 12px;">
             <strong style="color: #374151; display: block; margin-bottom: 4px;">Cost Range:</strong>
-            <span style="color: #111827; font-size: 18px; font-weight: 600;">$${data.aiEstimate.lowEstimate.toLocaleString("en-US")} – $${data.aiEstimate.highEstimate.toLocaleString("en-US")}</span>
+            <span style="color: #111827; font-size: 18px; font-weight: 600;">€${data.aiEstimate.lowEstimate.toLocaleString("en-US")} – €${data.aiEstimate.highEstimate.toLocaleString("en-US")}</span>
           </div>
           <div style="margin-bottom: 12px;">
             <strong style="color: #374151; display: block; margin-bottom: 4px;">Time Range:</strong>
@@ -150,7 +150,7 @@ export function getPricingLeadAdminTemplate(data: PricingLeadData): {
             data.estimatedPrice > 0
               ? `
           <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #bbf7d0;">
-            <strong style="color: #111827; font-size: 20px;">Estimated: $${data.estimatedPrice}</strong>
+            <strong style="color: #111827; font-size: 20px;">Estimated: €${data.estimatedPrice}</strong>
           </div>
           `
               : ""
@@ -227,7 +227,7 @@ export function getPricingLeadUserTemplate(
             ? `
         <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 24px; margin-bottom: 20px; text-align: center;">
           <p style="margin: 0 0 8px; color: #6b7280; font-size: 14px;">Your Estimated Price</p>
-          <p style="margin: 0; color: #111827; font-size: 32px; font-weight: 700;">$${data.estimatedPrice}</p>
+          <p style="margin: 0; color: #111827; font-size: 32px; font-weight: 700;">€${data.estimatedPrice}</p>
         </div>
         `
             : ""

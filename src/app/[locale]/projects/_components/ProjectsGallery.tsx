@@ -176,7 +176,7 @@ function ProjectCard({
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <h2 className="font-geist text-lg font-medium text-[#111]">{project.client}</h2>
+        <h2 className="font-outfit text-lg font-medium text-[#111]">{project.client}</h2>
         <span className="shrink-0 rounded-xs border border-neutral-200 px-2 py-0.5 font-geist text-[11px] font-medium uppercase tracking-wide text-neutral-600">
           {t(`categories.${project.category}`)}
         </span>
@@ -306,7 +306,7 @@ function ProjectDetail({ project }: { project: ProjectCase }) {
 
         {built.length > 0 && (
           <section className="mt-8">
-            <h3 className="font-geist text-sm font-medium uppercase tracking-wide text-neutral-500">{t("whatWeBuilt")}</h3>
+            <h3 className="font-outfit text-sm font-medium uppercase tracking-wide text-neutral-500">{t("whatWeBuilt")}</h3>
             <ul className="mt-4 space-y-3">
               {built.map((b) => (
                 <li key={b} className="flex gap-3 font-geist text-[15px] leading-relaxed text-neutral-800">

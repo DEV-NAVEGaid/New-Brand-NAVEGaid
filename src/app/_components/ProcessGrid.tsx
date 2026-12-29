@@ -118,7 +118,7 @@ export default function ProcessGrid({
                 <span
                   className={cn(
                     "font-geist-mono text-[11px] tracking-[0.08em] transition-colors duration-500",
-                    lit ? "text-white/70" : "text-accentBlue/70",
+                    lit ? "text-white/70" : "text-blue-600",
                   )}
                 >
                   {`{ ${String(i + 1).padStart(2, "0")} }`}
@@ -142,7 +142,7 @@ export default function ProcessGrid({
                 />
 
                 <div className="mt-auto pt-10">
-                  <h3 className="font-geist text-xl font-medium tracking-[-0.02em]">{t(`steps.${step}.title`)}</h3>
+                  <h3 className="font-outfit text-xl font-medium tracking-[-0.02em]">{t(`steps.${step}.title`)}</h3>
                   <p
                     className={cn(
                       "mt-2 max-w-[30ch] font-geist text-sm leading-[1.45] transition-colors duration-500",

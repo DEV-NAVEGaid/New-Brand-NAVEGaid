@@ -25,7 +25,7 @@
   }
 }
 
-/* Shared section headings: eyebrow Geist Mono 14px (text-eyebrow #35333a73), title Outfit Regular up
+/* Shared section headings: eyebrow Geist Mono 14px (text-eyebrow #5f5d64), title Outfit Regular up
    to 68px (text-titleInk #18171b; scales down on small screens). Colour stays a class so dark
    sections can use text-white instead. */
 @utility section-eyebrow {
@@ -209,7 +209,7 @@
   /* Section titles. */
   --color-titleInk: #18171b;
   /* Section eyebrows. */
-  --color-eyebrow: #35333a73;
+  --color-eyebrow: #5f5d64;
   /* Booking page (Grafit-style monochrome): near-black ground, off-white paper, cool grey text. */
   --color-graphite: #171719;
   --color-graphite-2: #1f1f22;
@@ -727,89 +727,6 @@ textarea {
   }
 }
 
-/* First-paint intro (IntroPreloader.tsx). CSS-only for the same reason as
-   .header-enter: the server-rendered panel is already covering the page at first
-   paint, so nothing flashes before it. Order: the mark fades in and out on its own,
-   then the words (Geist Mono) slide in from the left one after another in the same
-   spot, a hold, then the content fades and the white slats
-   scale shut in Y around their own centre — venetian blinds opening (motion.dev
-   "curtains: blinds") — to uncover the page. The panel ends visibility:hidden so it
-   stops taking input. Hidden entirely under reduced motion, not shortened. */
-@keyframes intro-mark {
-  0% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  40%,
-  72% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
-@keyframes intro-tagline {
-  from {
-    opacity: 0;
-    transform: translateX(-18px);
-  }
-}
-@keyframes intro-content-out {
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
-@keyframes intro-blind-open {
-  to {
-    transform: scaleY(0);
-    visibility: hidden;
-  }
-}
-@keyframes intro-panel-done {
-  0%,
-  99% {
-    visibility: visible;
-  }
-  100% {
-    visibility: hidden;
-  }
-}
-.intro-panel {
-  animation: intro-panel-done 4900ms linear both;
-}
-/* Mark plays alone: in, hold, out (150ms → 1550ms). */
-.intro-mark {
-  animation: intro-mark 1400ms cubic-bezier(0.45, 0, 0.25, 1) 150ms both;
-}
-/* Words start once the mark has gone. */
-.intro-word {
-  display: inline-block;
-  animation: intro-tagline 700ms cubic-bezier(0.22, 1, 0.36, 1)
-    calc(1550ms + var(--w) * 80ms) both;
-}
-.intro-content {
-  animation: intro-content-out 450ms cubic-bezier(0.55, 0, 1, 0.45) 3500ms both;
-}
-.intro-blind {
-  /* 1px overlap: fractional flex heights round to sub-pixel, which left a hairline
-     of the dark page between neighbouring slats at first paint. */
-  margin-bottom: -1px;
-  transform-origin: center;
-  animation: intro-blind-open 600ms cubic-bezier(0.65, 0, 0.35, 1)
-    calc(3750ms + var(--i) * 30ms) both;
-}
-.intro-blind:last-child {
-  margin-bottom: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .intro-panel {
-    display: none;
-  }
-}
-
 /* Route-transition curtain (PageCurtain.tsx), same slats as the intro. A link click
    closes them top to bottom, the committed page opens them bottom to top. Idle keeps
    the whole thing visibility:hidden so it never paints or takes input. Durations must
@@ -838,7 +755,7 @@ textarea {
   visibility: visible;
 }
 .page-curtain-slat {
-  /* Same 1px overlap as .intro-blind: keeps sub-pixel slat seams from showing. */
+  /* 1px overlap keeps sub-pixel slat seams from showing. */
   margin-bottom: -1px;
   transform-origin: center;
 }

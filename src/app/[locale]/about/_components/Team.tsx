@@ -18,14 +18,16 @@ interface TeamMember {
   name: string;
   role: string;
   bio: string;
-  image: string;
+  /** Left out when there is no photo yet: the initial is shown instead. */
+  image?: string;
   socials: {
     linkedin?: string;
     twitter?: string;
     github?: string;
     email?: string;
   };
-  hotspot: {
+  /** Position in the group photo; left out for people who are not in it. */
+  hotspot?: {
     x: number; // Percentage from left (0-100)
     y: number; // Percentage from top (0-100)
   };
@@ -107,7 +109,36 @@ const teamMembers: TeamMember[] = [
     socials: {},
     hotspot: { x: 26, y: 67 },
   },
+  {
+    id: "member-8",
+    name: "Michael",
+    role: "backendDeveloper",
+    bio: "michael",
+    image: "/Pictures/team-photos/navegaid-michael-florentio-profile.webp",
+    socials: {},
+  },
+  {
+    id: "member-9",
+    name: "Faiz",
+    role: "designerFrontend",
+    bio: "faiz",
+    socials: {},
+  },
 ];
+
+const inPhoto = teamMembers.filter((m) => m.hotspot);
+const notInPhoto = teamMembers.filter((m) => !m.hotspot);
+
+function Portrait({ member, sizes }: { member: TeamMember; sizes: string }) {
+  if (member.image) {
+    return <Image src={member.image} alt={member.name} fill className="object-cover" sizes={sizes} />;
+  }
+  return (
+    <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-bgDark font-outfit text-5xl font-light text-white">
+      {member.name[0]}
+    </span>
+  );
+}
 
 // Find Henry's index for carousel starting position
 const HENRY_INDEX = teamMembers.findIndex((m) => m.name === "Henry");
@@ -181,7 +212,7 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
 
   // Hotspot handlers
   const handleHotspotHover = (member: TeamMember) => {
-    if (!imageRef.current) return;
+    if (!imageRef.current || !member.hotspot) return;
 
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
@@ -221,7 +252,7 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
 
-      if (!imageRef.current) return;
+      if (!imageRef.current || !member.hotspot) return;
 
       const rect = imageRef.current.getBoundingClientRect();
       const x = (member.hotspot.x / 100) * rect.width;
@@ -364,7 +395,7 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
             />
 
             <div ref={hotspotsRef} className="absolute inset-0">
-              {teamMembers.map((member) => (
+              {inPhoto.map((member) => (
                 <button
                   key={member.id}
                   type="button"
@@ -373,8 +404,8 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
                   onKeyDown={(e) => handleHotspotKeyDown(e, member)}
                   className="team-hotspot absolute group cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-accentBlue focus:ring-offset-2 rounded-full"
                   style={{
-                    left: `${member.hotspot.x}%`,
-                    top: `${member.hotspot.y}%`,
+                    left: `${member.hotspot?.x}%`,
+                    top: `${member.hotspot?.y}%`,
                     transform: "translate(-50%, -50%)",
                   }}
                   aria-label={tA("viewProfile", {
@@ -414,6 +445,27 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
                 />
               </div>
             )}
+          </div>
+
+          {/* People who are not in the group photo */}
+          <div className="mt-8">
+            <p className="font-geist text-sm text-black/65">{t("alsoOnTeam")}</p>
+            <ul className="mt-4 grid grid-cols-2 gap-6">
+              {notInPhoto.map((member) => (
+                <li key={member.id} className="flex items-center gap-5">
+                  <span className="relative block size-24 shrink-0 overflow-hidden rounded-xs bg-slate-100">
+                    <Portrait member={member} sizes="96px" />
+                  </span>
+                  <span className="block">
+                    <span className="block font-outfit text-xl text-titleInk">{member.name}</span>
+                    <span className="block font-geist text-sm text-accentBlue">{t(`roles.${member.role}`)}</span>
+                    <span className="mt-1 block font-geist text-sm text-black/65">
+                      {t(`hotspot.members.${member.bio}.bio`)}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -493,11 +545,8 @@ export default function Team({ variant = "section" }: { variant?: "section" | "h
                         <div className="bg-white border-2 border-slate-200 rounded-xs overflow-hidden shadow-xl mx-auto max-w-[280px] sm:max-w-[320px] md:max-w-[360px]">
                           {/* Avatar Image */}
                           <div className="aspect-3/4 relative bg-slate-100">
-                            <Image
-                              src={member.image}
-                              alt={member.name}
-                              fill
-                              className="object-cover"
+                            <Portrait
+                              member={member}
                               sizes="(max-width: 640px) 280px, (max-width: 768px) 320px, 360px"
                             />
                           </div>

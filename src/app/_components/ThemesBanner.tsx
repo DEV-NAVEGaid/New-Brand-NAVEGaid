@@ -49,7 +49,7 @@ export default function ThemesBanner() {
                   </li>
                 ))}
               </ul>
-              <PillCta href="/our-shopify-themes/fluid-beauty" size="sm">
+              <PillCta href="/our-shopify-themes" size="sm" inverse>
                 {t("cta")}
               </PillCta>
             </div>

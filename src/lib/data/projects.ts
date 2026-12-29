@@ -17,7 +17,7 @@ export const portfolioProjects: ProjectItem[] = [
     image:
       "/website-screenshots/premlist-ecommerce-website-design.webp",
     title: "Premlist",
-    category: "Real Estate Platform",
+    category: "Film premieres and fan events",
     url: "https://www.premlist.com/",
   },
   {
@@ -40,7 +40,7 @@ export const portfolioProjects: ProjectItem[] = [
     image:
       "/website-screenshots/galeri-labs-ecommerce-website-design.webp",
     title: "Galeri Labs",
-    category: "Tech Studio",
+    category: "Well-being technology",
     url: "https://galeri.world/",
   },
   {
@@ -55,7 +55,7 @@ export const portfolioProjects: ProjectItem[] = [
     id: "7",
     image: "/website-screenshots/atelier-of-faith-mobile-store-design.webp",
     title: "Atelier of Faith",
-    category: "Creative Studio",
+    category: "Fashion shop",
     url: "https://www.atelieroffaith.com/",
   },
   {
@@ -76,14 +76,14 @@ export const portfolioProjects: ProjectItem[] = [
     id: "10",
     image: "/website-screenshots/hair-deux-mobile-ecommerce-design.webp",
     title: "Hair Deux",
-    category: "Beauty Salon",
+    category: "Hair ties shop",
     url: "https://usehairdeux.com/",
   },
   {
     id: "11",
     image: "/website-screenshots/lieferbiene-mobile-ecommerce-design.webp",
     title: "Lieferbiene",
-    category: "Delivery Service",
+    category: "Regional food shop",
     url: "https://lieferbiene.com/",
   },
 ];
@@ -110,7 +110,7 @@ export const workGalleryProjects: WorkItem[] = [
     image:
       "/desktop-web-screenshots-resized/galeri-labs-desktop-website-design-alt.webp",
     title: "Galeri Labs",
-    category: "Tech Studio",
+    category: "Well-being technology",
     url: "https://galeri.world/",
   },
   {
@@ -126,14 +126,14 @@ export const workGalleryProjects: WorkItem[] = [
     image:
       "/desktop-web-screenshots-resized/premlist-desktop-ecommerce-design.webp",
     title: "Premlist",
-    category: "Real Estate Platform",
+    category: "Film premieres and fan events",
     url: "https://www.premlist.com/",
   },
   {
     id: "7",
     image: "/desktop-web-screenshots-resized/atelier-of-faith-desktop-store-design.webp",
     title: "Atelier of Faith",
-    category: "Creative Studio",
+    category: "Fashion shop",
     url: "https://www.atelieroffaith.com/",
   },
   {
@@ -154,14 +154,14 @@ export const workGalleryProjects: WorkItem[] = [
     id: "10",
     image: "/desktop-web-screenshots-resized/hair-deux-desktop-ecommerce-design.webp",
     title: "Hair Deux",
-    category: "Beauty Salon",
+    category: "Hair ties shop",
     url: "https://usehairdeux.com/",
   },
   {
     id: "11",
     image: "/desktop-web-screenshots-resized/lieferbiene-desktop-ecommerce-design.webp",
     title: "Lieferbiene",
-    category: "Delivery Service",
+    category: "Regional food shop",
     url: "https://lieferbiene.com/",
   },
 ];

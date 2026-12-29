@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ogImage } from "@/lib/constants";
 import { getTranslations } from "next-intl/server";
 import PrivacyHero from "./_components/PrivacyHero";
-import PrivacyContent from "./_components/PrivacyContent";
+import LegalSections from "@/components/shared/LegalSections";
 
 export async function generateMetadata({
   params,
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
   return (
     <main className="bg-white">
       <PrivacyHero />
-      <PrivacyContent />
+      <LegalSections namespace="PrivacyPage.content" />
     </main>
   );
 }

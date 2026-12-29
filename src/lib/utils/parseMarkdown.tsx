@@ -118,7 +118,7 @@ export function parseMarkdownContent(
         <h2
           key={index}
           id={getHeadingId(text)}
-          className="font-geist text-[26px] sm:text-[32px] font-normal leading-[1.2] tracking-[-0.02em] text-bgDark mt-16 mb-6"
+          className="font-outfit text-[26px] sm:text-[32px] font-normal leading-[1.2] tracking-[-0.02em] text-bgDark mt-16 mb-6"
         >
           {parseInline(text)}
         </h2>
@@ -132,7 +132,7 @@ export function parseMarkdownContent(
         <h3
           key={index}
           id={getHeadingId(text)}
-          className="font-geist text-[22px] sm:text-[26px] font-normal leading-[1.25] tracking-[-0.015em] text-bgDark mt-12 mb-4"
+          className="font-outfit text-[22px] sm:text-[26px] font-normal leading-[1.25] tracking-[-0.015em] text-bgDark mt-12 mb-4"
         >
           {parseInline(text)}
         </h3>

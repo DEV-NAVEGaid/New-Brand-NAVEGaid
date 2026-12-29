@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import CurrencySwitcher from "@/components/currency/CurrencySwitcher";
 import { ArrowRight, Bot, Code2, TrendingUp, Palette, type LucideIcon, Users, ArrowRightLeft, ScanSearch } from "lucide-react";
 
 // Name the site explicitly so each assistant searches the web instead of answering from memory.
@@ -53,7 +54,7 @@ const footerColumns: FooterColumn[] = [
       { labelKey: "links.shopifyMigration", href: "/services/shopify-migration", icon: ArrowRightLeft },
       { labelKey: "links.growthSeo", href: "/seo-package", icon: TrendingUp },
       { labelKey: "links.aiReadiness", href: "/services/ai-readiness-check", icon: ScanSearch },
-      { labelKey: "links.themes", href: "/our-shopify-themes/fluid-beauty", icon: Palette },
+      { labelKey: "links.themes", href: "/our-shopify-themes", icon: Palette },
     ],
   },
   {
@@ -351,6 +352,8 @@ export default function Footer() {
               </div>
             </div>
 
+            <CurrencySwitcher className="mt-10" />
+
             {/* Legal + copyright */}
             <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:mt-auto lg:pt-12">
               <ul className="flex flex-wrap gap-x-6 gap-y-2">
@@ -364,6 +367,15 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  {/* CookieYes opens its settings from any element with this class. */}
+                  <button
+                    type="button"
+                    className="cky-banner-element cursor-pointer font-geist text-xs text-gray-500 transition-colors duration-300 hover:text-bgDark"
+                  >
+                    {t("links.cookieSettings")}
+                  </button>
+                </li>
               </ul>
               <p className="font-geist text-xs text-textGray">
                 {t("copyright").replace(

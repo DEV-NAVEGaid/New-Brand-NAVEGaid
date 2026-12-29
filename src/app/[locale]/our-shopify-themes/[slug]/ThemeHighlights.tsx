@@ -45,7 +45,7 @@ export function ThemeHighlights({
                 className="object-cover object-top"
               />
             </div>
-            <h3 className="mt-6 font-geist text-lg font-semibold text-[#111] lg:text-xl">{highlight.title[lang]}</h3>
+            <h3 className="mt-6 font-outfit text-lg font-semibold text-[#111] lg:text-xl">{highlight.title[lang]}</h3>
             <p className="mt-2 font-geist text-base leading-relaxed text-[#636262] lg:text-lg">{highlight.body[lang]}</p>
           </li>
         ))}
@@ -73,7 +73,7 @@ export function ThemeFeatureList({
       <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
         {groups.map((group) => (
           <div key={group.name}>
-            <h3 className="font-geist text-lg font-semibold text-[#111] lg:text-xl">{label(group.name)}</h3>
+            <h3 className="font-outfit text-lg font-semibold text-[#111] lg:text-xl">{label(group.name)}</h3>
             <ul className="mt-3 space-y-2 font-geist text-base text-[#555] lg:text-lg">
               {group.items.map((item) => (
                 <li key={item} className="flex flex-wrap items-center gap-x-2.5 gap-y-1">

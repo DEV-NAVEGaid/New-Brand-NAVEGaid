@@ -9,7 +9,7 @@ import { appsBreadcrumb } from "../breadcrumb";
 /** One description for the meta tag and the app schema. */
 const describe = (de: boolean) =>
   de
-    ? "Kostenlose Shopify-Shop-Prüfung: Domain eingeben, Health-Score und belegbare Befunde zu Links, SEO, strukturierten Daten, Konsolenfehlern und mobilen Grundlagen erhalten."
+    ? "Kostenlose Shopify-Shop-Prüfung: Domain eingeben und Health-Score mit belegbaren Befunden zu Links, SEO, Konsolenfehlern und Mobilansicht erhalten."
     : "Free Shopify store audit: enter a domain and get a health score plus verifiable findings on links, SEO, structured data, console errors, and mobile basics.";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {

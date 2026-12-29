@@ -82,7 +82,6 @@ export const builtDe: Record<string, string[]> = {
   "antiaging-cosmetics": ["Schnellere Ladezeiten auf Mobilgeräten und Desktop durch verschlankte Theme-Assets und Skripte"],
   "azila-jewels": ["Vorher-nachher-Bildslider", "Automatischer Variantenwechsel je nach Menge"],
   "bloky-brand": ["Neugestaltung der Website", "Individuelle Produktfelder und eine eigene Seitenfunktion"],
-  "brand-xchange": ["Shopify-Shop aufgebaut, inklusive Kategoriestruktur"],
   catchmee: ["Kompletter deutscher Shopify-Shop für schnelles mobiles Stöbern und einfachen Checkout"],
   "court-crusher-clo": ["Migration von Dawn auf ein Horizon-Theme"],
   femboyzone: [
@@ -95,7 +94,7 @@ export const builtDe: Record<string, string[]> = {
   "future-heroes": ["Bereinigung der Website-Struktur", "Leistungsseite und Website-Updates"],
   "gary-s-daily-deals": ["Shop nach Mockups aufgebaut"],
   kovovy: ["Saubere mobile Produkt- und Kollektionslayouts ohne Überlappungen oder abgeschnittene Buttons"],
-  "made-in-milan-collection": ["Coming-soon-Seite für die Pre-Launch-Phase", "Feinschliff der Seiten"],
+  "made-in-milan-collection": ["Coming-soon-Seite für die Pre-Launch-Phase; der Shop ist inzwischen live", "Feinschliff der Seiten"],
   "maklin-clothing": ["Theme-Anpassung und E-Mail-Einrichtung"],
   "monarch-library": [
     "Bereinigung der Website und eine Pillar Page",
@@ -127,10 +126,10 @@ export const builtDe: Record<string, string[]> = {
     "Passwortseite",
   ],
   "zion-era": ["Kompletter Aufbau der Shopify-Storefront"],
-  premlist: ["Strukturierte Wix-Website mit Self-Service-CMS, damit das Team Inserate ohne Entwickler veröffentlicht"],
-  "galeri-labs": ["Bildstarke Studio-Website und komplexe Web-App-Funktionen auf einem gemeinsamen Komponentensystem"],
+  premlist: ["Strukturierte Wix-Website mit Self-Service-CMS, damit das Team Filmpremieren und Fan-Events ohne Entwickler veröffentlicht"],
+  "galeri-labs": ["Bildstarke Website für Technologie rund um Wohlbefinden und Gesundheit und komplexe Web-App-Funktionen auf einem gemeinsamen Komponentensystem"],
   "mister-zeitarbeit": ["Mehrsprachige Recruiting-Website mit getrennten, schnellen Bewerbungswegen für Bewerber und Unternehmen"],
   sol: ["Bildstarker Shopify-Shop zum festen Launch-Termin, der Fassungen und Passform in den Mittelpunkt stellt"],
-  "hair-deux": ["Salon-Website mit Terminbuchung und Online-Shop, damit Kunden Termine und Haarpflege an einem Ort buchen"],
-  lieferbiene: ["Mobile-First-Bestellshop, in dem Kunden vor Ort mit wenigen Tipps bestellen"],
+  "hair-deux": ["Onlineshop für Haargummis"],
+  lieferbiene: ["Mobile-First-Onlineshop für regionale Lebensmittel, Getränke und Handgemachtes mit Versand"],
 };

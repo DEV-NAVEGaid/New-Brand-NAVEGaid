@@ -59,7 +59,7 @@ function ServiceCard({ service, index }: { service: (typeof SERVICES)[number]; i
       />
 
       <div className="flex items-start justify-between gap-4">
-        <span className="font-mono text-xs tracking-wide text-accentBlue transition-colors duration-500 group-hover:text-white/80">
+        <span className="font-mono text-xs tracking-wide text-blue-600 transition-colors duration-500 group-hover:text-white/80">
           {"{"}&nbsp;{pad(index + 1)}&nbsp;{"}"}
         </span>
         <span

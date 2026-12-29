@@ -93,7 +93,7 @@ export default function ThemesHero({ themes }: { themes: ShopifyTheme[] }) {
             <span>{t("badgeAfter")}</span>
           </div>
           <div className="flex flex-col gap-4 lg:gap-2">
-            <h1 className="font-geist text-[34px] font-light leading-[1.2] tracking-[-0.68px] text-[#111] lg:font-outfit lg:text-[48px] lg:font-light lg:capitalize lg:leading-[1.26] lg:tracking-[0.48px] lg:text-black">
+            <h1 className="font-outfit text-[34px] font-light leading-[1.2] tracking-[-0.68px] text-[#111] lg:text-[48px] lg:leading-[1.26] lg:tracking-[0.48px] lg:text-black">
               {t("title")}
             </h1>
             <p className="section-desc font-geist text-[#636262] lg:tracking-[0.16px]">

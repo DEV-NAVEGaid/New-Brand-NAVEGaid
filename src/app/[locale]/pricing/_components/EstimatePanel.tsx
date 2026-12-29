@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils/cn";
+import { Price } from "@/components/currency/Price";
+import { formatEuro } from "@/lib/currency/convert";
 import { ArrowBox, btnPaper } from "./ui";
 import type { EstimateData } from "@/lib/actions/estimatorChat";
-
-function formatUSD(n: number) {
-  return "$" + n.toLocaleString("en-US");
-}
 
 interface Props {
   estimate: EstimateData | null;
@@ -18,6 +16,7 @@ interface Props {
 
 export function EstimatePanel({ estimate, onContinue, isGenerating }: Props) {
   const t = useTranslations("Estimator");
+  const locale = useLocale();
 
   const [animKey, setAnimKey] = useState(0);
   const prevLow = useRef<number | null>(null);
@@ -80,9 +79,9 @@ export function EstimatePanel({ estimate, onContinue, isGenerating }: Props) {
             {/* Price + time */}
             <div>
               <p className="font-outfit text-[40px] font-light leading-none tracking-[-0.03em] tabular-nums">
-                {formatUSD(estimate.lowEstimate)}{" "}
+                <Price>{formatEuro(estimate.lowEstimate, locale)}</Price>{" "}
                 <span className="text-white/30">–</span>{" "}
-                {formatUSD(estimate.highEstimate)}
+                <Price>{formatEuro(estimate.highEstimate, locale)}</Price>
               </p>
               <p className="font-geist text-sm text-[#8C8E99] mt-3">
                 {estimate.timeRangeLow}–{estimate.timeRangeHigh}{" "}

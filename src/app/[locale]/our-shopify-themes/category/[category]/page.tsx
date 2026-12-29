@@ -28,7 +28,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, category: slug } = await params;
   const { category } = await resolveCategory(slug);
-  if (!category) return {};
+  if (!category) notFound();
 
   const lang = locale === "de" ? "de" : "en";
   const t = await getTranslations({ locale, namespace: "OurShopifyThemes.category" });
@@ -95,7 +95,7 @@ export default async function ThemeCategoryPage({ params }: { params: Params }) 
           <span aria-hidden>›</span>
           <span>{name}</span>
         </nav>
-        <h1 className="mt-6 font-geist text-[34px] font-bold leading-[1.2] tracking-[-0.68px] text-[#111] lg:text-[48px] lg:leading-[1.26]">
+        <h1 className="mt-6 font-outfit text-[34px] font-bold leading-[1.2] tracking-[-0.68px] text-[#111] lg:text-[48px] lg:leading-[1.26]">
           {name}
         </h1>
         {category.description[lang] && (

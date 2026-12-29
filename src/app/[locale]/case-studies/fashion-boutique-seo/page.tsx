@@ -723,7 +723,7 @@ export default async function FashionBoutiqueSeoCaseStudy({
 
             <Link
               href="/seo-package"
-              className="inline-flex items-center gap-2 self-start rounded-lg bg-white px-4 py-2.5 font-geist text-base font-medium text-[#111] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentYellow"
+              className="inline-flex items-center gap-2 self-start rounded-xs bg-white px-4 py-2.5 font-geist text-base font-medium text-[#111] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentYellow"
             >
               {t("seoPackages")}
               <ArrowRight aria-hidden className="size-4" />

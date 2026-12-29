@@ -10,6 +10,7 @@ import {
   CSV_SIZE_LIMIT,
   CSV_SIZE_LIMIT_MB,
   EMAIL_UNLOCK_MAX_PRODUCTS,
+  parseRoundPrices,
   type OptimizerJobRecord,
 } from "@/lib/product-optimizer/types";
 
@@ -91,6 +92,7 @@ export async function POST(request: NextRequest) {
       catalogProducts,
       processedProducts: 0,
       diagnostics: diagnoseShopifyCatalog(catalog),
+      roundPrices: parseRoundPrices(form.get("roundPrices")),
       createdAt: now,
       updatedAt: now,
       expiresAt: new Date(now.getTime() + 24 * 60 * 60 * 1000),

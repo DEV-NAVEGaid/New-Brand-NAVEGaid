@@ -24,7 +24,7 @@ export default function BlogPostAuthor({ post }: BlogPostAuthorProps) {
           {t("aboutAuthor")}
         </p>
         {/* Links to the team page, the same URL the BlogPosting schema gives as the author's */}
-        <h2 className="font-geist text-xl font-normal tracking-[-0.01em] text-bgDark">
+        <h2 className="font-outfit text-xl font-normal tracking-[-0.01em] text-bgDark">
           <Link href="/about" className="transition-colors hover:text-accentBlue">
             {post.author.name}
           </Link>

@@ -31,7 +31,7 @@ export default function ThemeCard({ theme, index }: { theme: ShopifyTheme; index
     <article className={`flex flex-col gap-[18px] overflow-hidden pt-[18px] lg:gap-5 lg:pt-0 ${palette.card}`}>
       {/* Template information */}
       <div className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-3.5 px-3.5 lg:grid-cols-[1fr_135px] lg:gap-y-[5px] lg:pb-2.5 lg:pl-[18px] lg:pr-[17px] lg:pt-[18px]">
-        <h3 className="self-center font-geist text-sm font-semibold text-[#444] lg:self-start lg:text-[#414147]">
+        <h3 className="self-center font-outfit text-sm font-semibold text-[#444] lg:self-start lg:text-[#414147]">
           {theme.name} <span className="lg:text-[#929296]">{theme.variant}</span>
         </h3>
         <p className="self-center justify-self-end font-geist text-base font-bold text-[#111] lg:font-semibold lg:text-black">

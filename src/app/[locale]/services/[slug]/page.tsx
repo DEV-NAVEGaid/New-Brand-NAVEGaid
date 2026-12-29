@@ -12,7 +12,9 @@ import { ogImage } from "@/lib/constants";
 import { SERVICES, SHOPIFY_PRICES } from "@/lib/data/services";
 import { cn } from "@/lib/utils/cn";
 import { enter } from "@/lib/utils/enter";
-import { parseInline } from "@/lib/utils/parseMarkdown";
+import CurrencySwitcher from "@/components/currency/CurrencySwitcher";
+import { Price, PriceCopy } from "@/components/currency/Price";
+import { formatEuro } from "@/lib/currency/convert";
 import AiCheckForm from "./_components/AiCheckForm";
 
 interface Item {
@@ -80,7 +82,7 @@ const h3 = "font-geist text-[20px] font-normal leading-snug tracking-[-0.4px] te
 const desc = "section-desc max-w-[38rem] font-geist text-black/60";
 const body = "max-w-[62ch] font-geist text-base leading-relaxed text-black/60";
 const sheet = "enter-up overflow-hidden rounded-xs border border-black/10 bg-white shadow-[0_24px_48px_-28px_rgba(23,23,25,0.25)]";
-const sheetTitle = "m-0 px-5 pt-5 pb-4 font-geist text-[20px] font-normal tracking-[-0.4px] text-titleInk md:px-7 md:pt-6";
+const sheetTitle = "m-0 px-5 pt-5 pb-4 font-outfit text-[20px] font-normal tracking-[-0.4px] text-titleInk md:px-7 md:pt-6";
 const sheetNote = "m-0 border-t border-black/10 px-5 py-4 font-geist text-sm leading-relaxed text-black/60 md:px-7";
 const primaryLink =
   "inline-flex min-h-12 items-center justify-center rounded-xs bg-bgDark px-6 text-center font-geist text-base text-white transition-colors duration-200 hover:bg-[#134e4a] focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -99,12 +101,12 @@ export default async function ServicePage({ params }: Params) {
   const faq = t.raw(`${key}.faq`) as FAQEntry[];
   const proof = t.raw("shared.proof.items") as ProofItem[];
 
-  // "$50–$200" / "50–200 $"; the store itself has no upper limit, so it reads "from".
-  const usd = (amount: number) => (locale === "de" ? `${amount}\u00a0$` : `$${amount}`);
+  // "€45–€190" / "45–190 €"; the store itself has no upper limit, so it reads "from".
+  const eur = (amount: number) => formatEuro(amount, locale);
   const price = (name: PriceKey) => {
     const [low, high] = SHOPIFY_PRICES[name] as [number, number?];
-    if (name === "build") return t("shared.prices.from", { price: usd(low) });
-    return high ? `${locale === "de" ? low : usd(low)}–${usd(high)}` : usd(low);
+    if (name === "build") return t("shared.prices.from", { price: eur(low) });
+    return high ? `${locale === "de" ? low : eur(low)}–${eur(high)}` : eur(low);
   };
   const priceRows = (names: PriceKey[]) => (
     <dl className="m-0">
@@ -115,7 +117,7 @@ export default async function ServicePage({ params }: Params) {
         >
           <dt className="font-geist text-[15px] text-black/60 md:text-base">{t(`shared.prices.${name}`)}</dt>
           <dd className="m-0 whitespace-nowrap font-geist text-xl font-normal tracking-[-0.4px] text-titleInk tabular-nums md:text-2xl">
-            {price(name)}
+            <Price>{price(name)}</Price>
           </dd>
         </div>
       ))}
@@ -147,7 +149,7 @@ export default async function ServicePage({ params }: Params) {
                 priceSpecification: {
                   "@type": "PriceSpecification",
                   minPrice: SHOPIFY_PRICES.build[0],
-                  priceCurrency: "USD",
+                  priceCurrency: "EUR",
                 },
               },
       },
@@ -171,7 +173,7 @@ export default async function ServicePage({ params }: Params) {
               {t(`${key}.meta.breadcrumb`)}
             </p>
             <h1
-              className="enter-up text-balance font-geist text-[40px] font-normal leading-[1.02] tracking-[-1.6px] text-titleInk md:text-[64px] md:tracking-[-2.6px] xl:text-[72px] xl:tracking-[-2.9px]"
+              className="enter-up text-balance font-outfit text-[40px] font-normal leading-[1.02] tracking-[-1.6px] text-titleInk md:text-[64px] md:tracking-[-2.6px] xl:text-[72px] xl:tracking-[-2.9px]"
               style={enter(0)}
             >
               {t(`${key}.title`)}
@@ -231,12 +233,13 @@ export default async function ServicePage({ params }: Params) {
               <h2 className={sheetTitle}>{t("developers.sheet.title")}</h2>
               {priceRows(DEVELOPER_PRICES)}
               <p className={sheetNote}>{t("developers.sheet.note")}</p>
+              <CurrencySwitcher className="border-t border-black/10 px-5 py-4 md:px-7" />
             </div>
           )}
 
           {key === "aiReadiness" && (
             <div className={cn(sheet, "p-5 md:p-8")} style={enter(120, { y: "24px" })}>
-              <h2 className="m-0 font-geist text-[20px] font-normal tracking-[-0.4px] text-titleInk">{t("aiReadiness.form.title")}</h2>
+              <h2 className="m-0 font-outfit text-[20px] font-normal tracking-[-0.4px] text-titleInk">{t("aiReadiness.form.title")}</h2>
               <AiCheckForm labels={t.raw("aiReadiness.form")} />
             </div>
           )}
@@ -255,7 +258,7 @@ export default async function ServicePage({ params }: Params) {
             {parts.map((item) => (
               <div key={item.title} className="border-t border-black/10 py-6 first:border-t-0 first:pt-0 md:py-7">
                 <dt className={h3}>{item.title}</dt>
-                <dd className={cn(body, "m-0 mt-2")}>{parseInline(item.body)}</dd>
+                <dd className={cn(body, "m-0 mt-2")}><PriceCopy>{item.body}</PriceCopy></dd>
               </div>
             ))}
           </dl>
@@ -297,7 +300,7 @@ export default async function ServicePage({ params }: Params) {
                 <span aria-hidden className="block font-geist text-5xl font-normal leading-none tracking-[-0.04em] text-accentBlue tabular-nums">
                   {i + 1}
                 </span>
-                <h3 className="mt-4 font-geist text-[20px] font-normal leading-snug tracking-[-0.4px] text-titleInk">{step.title}</h3>
+                <h3 className="mt-4 font-outfit text-[20px] font-normal leading-snug tracking-[-0.4px] text-titleInk">{step.title}</h3>
                 <p className="mt-2 max-w-[44ch] font-geist text-[15px] leading-relaxed text-black/60">{step.body}</p>
               </li>
             ))}
@@ -316,6 +319,7 @@ export default async function ServicePage({ params }: Params) {
               <Link href="/pricing" className={cn(primaryLink, "mt-2 focus-visible:outline-accentBlue")}>
                 {t("shared.calculate")}
               </Link>
+              <CurrencySwitcher />
             </div>
             <div className="overflow-hidden rounded-xs border border-black/10 [&_dl>div:first-child]:border-t-0">
               {priceRows(MIGRATION_PRICES)}

@@ -1,7 +1,9 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { enter } from "@/lib/utils/enter";
 import { SEO_PLANS } from "@/lib/data/seoPackages";
+import { Price } from "@/components/currency/Price";
+import { formatEuro } from "@/lib/currency/convert";
 import PixelMegaphone from "@/components/backgrounds/PixelMegaphone";
 
 /**
@@ -11,13 +13,14 @@ import PixelMegaphone from "@/components/backgrounds/PixelMegaphone";
  */
 export function SeoHero() {
   const t = useTranslations("SeoPackagePage.hero");
+  const locale = useLocale();
   const tPlans = useTranslations("SeoPackagePage.plans");
   const tCompare = useTranslations("SeoPackagePage.compare");
 
   const minTerm = tCompare("values.threeMonths");
   const facts = [
     { value: String(SEO_PLANS.length).padStart(2, "0"), label: t("stats.tiers") },
-    { value: `${SEO_PLANS[0].price}${tPlans("period")}`, label: t("stats.from") },
+    { value: `${formatEuro(SEO_PLANS[0].price, locale)}${tPlans("period")}`, label: t("stats.from") },
     { value: minTerm, label: t("stats.term") },
     { value: SEO_PLANS[SEO_PLANS.length - 1].hours, label: t("stats.hours") },
   ];
@@ -42,14 +45,14 @@ export function SeoHero() {
               {t("eyebrow")}
             </p>
             <h1
-              className="enter-up mt-3 font-geist font-normal text-[40px] leading-[1.02] tracking-[-1.6px] md:text-[64px] md:tracking-[-2.6px] xl:text-[72px] xl:tracking-[-2.9px]"
+              className="enter-up mt-3 font-outfit font-normal text-[40px] leading-[1.02] tracking-[-1.6px] md:text-[64px] md:tracking-[-2.6px] xl:text-[72px] xl:tracking-[-2.9px]"
               style={enter(60)}
             >
               {t("title")}
             </h1>
 
             <p className="enter-up section-desc mt-6 max-w-[38rem] font-geist text-[#35333a73]" style={enter(140)}>
-              {t("subtitle")}
+              <Price>{t("subtitle")}</Price>
             </p>
             <div data-no-cascade className="enter-up mt-8 flex flex-wrap gap-3" style={enter(200)}>
               <a
@@ -95,7 +98,7 @@ export function SeoHero() {
                 {fact.label}
               </dt>
               <dd className="order-1 font-geist text-2xl tracking-[-0.8px] md:text-[32px]">
-                {fact.value}
+                <Price>{fact.value}</Price>
               </dd>
             </div>
           ))}

@@ -63,7 +63,7 @@ export default async function ProjectsPage({
       {/* Hero: eyebrow, big statement, intro on the left and a CTA on the right */}
       <section data-screen="auto" className="px-page-6 sm:px-page-8 pt-36 pb-14 md:pt-44 md:pb-20">
         <p className="font-geist-mono text-xs uppercase tracking-[0.14em] text-neutral-500">{t("eyebrow")}</p>
-        <h1 className="mt-3 max-w-[16ch] font-geist text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.035em]">
+        <h1 className="mt-3 max-w-[16ch] font-outfit text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.035em]">
           {t("title")}
         </h1>
         <div className="mt-10 flex flex-col gap-8 md:mt-16 md:flex-row md:items-end md:justify-between">

@@ -241,13 +241,13 @@ export const WIX_TIERS: WixTier[] = [
   {
     id: "basic",
     name: "Basic",
-    price: 200,
+    price: 190,
     features: ["5 pages", "Basic enhancements", "Delivery 2\u20133 days"],
   },
   {
     id: "standard",
     name: "Standard",
-    price: 300,
+    price: 280,
     isPopular: true,
     features: [
       "6\u201310 pages",
@@ -259,7 +259,7 @@ export const WIX_TIERS: WixTier[] = [
   {
     id: "premium",
     name: "Premium",
-    price: 500,
+    price: 470,
     features: [
       "6\u201310 pages",
       "UI / UX improvements",
@@ -280,23 +280,23 @@ export const CALCULATOR_CONFIG: Record<
   CalculatorPlatformConfig
 > = {
   shopify: {
-    basePrice: 250,
-    additionalPagePrice: 100,
-    pluginPrice: 15,
+    basePrice: 235,
+    additionalPagePrice: 95,
+    pluginPrice: 14,
     productImportTiers: [
-      { maxProducts: 100, price: 50, label: "1\u2013100 products" },
-      { maxProducts: 1000, price: 100, label: "100\u20131K products" },
-      { maxProducts: Infinity, price: 200, label: "1K+ products" },
+      { maxProducts: 100, price: 45, label: "1\u2013100 products" },
+      { maxProducts: 1000, price: 95, label: "100\u20131K products" },
+      { maxProducts: Infinity, price: 190, label: "1K+ products" },
     ],
   },
   wordpress: {
-    basePrice: 200,
-    additionalPagePrice: 120,
-    pluginPrice: 20,
+    basePrice: 190,
+    additionalPagePrice: 110,
+    pluginPrice: 19,
     productImportTiers: [
-      { maxProducts: 100, price: 70, label: "1\u2013100 products" },
-      { maxProducts: 1000, price: 150, label: "100\u20131K products" },
-      { maxProducts: Infinity, price: 300, label: "1K+ products" },
+      { maxProducts: 100, price: 65, label: "1\u2013100 products" },
+      { maxProducts: 1000, price: 140, label: "100\u20131K products" },
+      { maxProducts: Infinity, price: 280, label: "1K+ products" },
     ],
   },
 };
@@ -309,10 +309,10 @@ export const ADDITIONAL_PAGE_OPTIONS: AdditionalPageOption[] = [
 ];
 
 export const ADDON_OPTIONS: AddonOption[] = [
-  { id: "seo", label: "SEO setup", price: 150 },
-  { id: "speed", label: "Speed optimization", price: 100 },
-  { id: "analytics", label: "Analytics setup", price: 75 },
-  { id: "integrations", label: "App integrations", price: 125 },
+  { id: "seo", label: "SEO setup", price: 140 },
+  { id: "speed", label: "Speed optimization", price: 95 },
+  { id: "analytics", label: "Analytics setup", price: 70 },
+  { id: "integrations", label: "App integrations", price: 115 },
 ];
 
 // ============================================================
@@ -327,10 +327,10 @@ export function getFeaturesForPlatform(
   return [];
 }
 
-export function getStartingPrice(platformId: PlatformId): string {
-  if (platformId === "shopify") return "$250";
-  if (platformId === "wordpress") return "$200";
-  return "";
+/** Whole euros; null where the price depends on the package or the project. */
+export function getStartingPrice(platformId: PlatformId): number | null {
+  if (platformId === "shopify" || platformId === "wordpress") return CALCULATOR_CONFIG[platformId].basePrice;
+  return null;
 }
 
 export function getAccentColor(platformId: PlatformId): {

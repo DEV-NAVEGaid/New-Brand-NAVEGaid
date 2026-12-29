@@ -88,6 +88,7 @@ export async function GET(request: NextRequest) {
         ...(type === "pricing" && {
           platform: data.platform as string | undefined,
           estimatedPrice: data.estimatedPrice as number | undefined,
+          currency: data.currency as "EUR" | undefined,
           wizardSummary: data.wizardSummary as string | undefined,
           aiEstimate: data.aiEstimate as
             | {

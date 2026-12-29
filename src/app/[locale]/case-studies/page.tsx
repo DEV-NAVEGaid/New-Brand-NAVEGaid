@@ -55,6 +55,7 @@ export default async function CaseStudiesPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "CaseStudiesPage" });
+  const tQuotes = await getTranslations({ locale, namespace: "TestimonialsPage.quotes" });
   const quotes = QUOTE_IDS.flatMap((id) => testimonials.filter((q) => q.id === id));
   const featuredStudies = caseStudies.slice(0, 3);
   const moreStudies = caseStudies.slice(3);
@@ -96,7 +97,7 @@ export default async function CaseStudiesPage({
       {/* Hero: eyebrow, statement, intro on the left and "All projects" on the right */}
       <section data-screen="auto" className="border-b border-black/10 px-page-6 sm:px-page-8 pt-32 pb-12 sm:pt-40 md:pb-16">
         <p className="font-geist-mono text-xs uppercase tracking-[0.14em] text-black/55">{t("eyebrow")}</p>
-        <h1 className="mt-3 max-w-[18ch] font-geist text-[clamp(2.5rem,5.5vw,5rem)] font-normal leading-[1.04] tracking-[-0.035em]">
+        <h1 className="mt-3 max-w-[18ch] font-outfit text-[clamp(2.5rem,5.5vw,5rem)] font-normal leading-[1.04] tracking-[-0.035em]">
           {t("title")}
         </h1>
         <div className="mt-10 flex flex-col gap-8 md:mt-16 md:flex-row md:items-end md:justify-between">
@@ -139,7 +140,7 @@ export default async function CaseStudiesPage({
                   className={`md:col-span-5 ${flip ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}
                 >
                   <p className="font-geist text-xs uppercase tracking-[0.12em] text-black/55">{study.client}</p>
-                  <h2 className="mt-5 font-geist text-2xl font-normal leading-[1.2] tracking-[-0.02em] sm:text-[2rem]">
+                  <h2 className="mt-5 font-outfit text-2xl font-normal leading-[1.2] tracking-[-0.02em] sm:text-[2rem]">
                     {t(`items.${study.slug}.headline`)}
                   </h2>
                   <p className="mt-6 max-w-[52ch] font-geist text-base leading-relaxed text-black/65">
@@ -182,7 +183,7 @@ export default async function CaseStudiesPage({
                         className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
-                    <h2 className="mt-7 max-w-[60ch] font-geist text-lg leading-snug sm:text-xl">
+                    <h2 className="mt-7 max-w-[60ch] font-outfit text-lg leading-snug sm:text-xl">
                       {t(`items.${study.slug}.headline`)}
                     </h2>
                   </Link>
@@ -233,7 +234,7 @@ export default async function CaseStudiesPage({
                   />
                 </div>
                 <p className="mt-7 font-geist text-xs uppercase tracking-[0.12em] text-black/55">{study.eyebrow}</p>
-                <h2 className="mt-3 max-w-[60ch] font-geist text-lg leading-snug sm:text-xl">{study.title}</h2>
+                <h2 className="mt-3 max-w-[60ch] font-outfit text-lg leading-snug sm:text-xl">{study.title}</h2>
               </Link>
               <div className="mt-6 flex items-end gap-4">
                 <p className="flex shrink-0 items-baseline gap-2">
@@ -264,7 +265,7 @@ export default async function CaseStudiesPage({
               className="flex flex-col justify-between gap-10 rounded-xs border border-black/10 bg-[#f7f7f6] p-7"
             >
               <blockquote className="font-geist text-base leading-relaxed text-black/80">
-                &ldquo;{q.quote}&rdquo;
+                &ldquo;{tQuotes(String(q.id))}&rdquo;
               </blockquote>
               <div className="flex items-center gap-3">
                 {q.avatarImage && (

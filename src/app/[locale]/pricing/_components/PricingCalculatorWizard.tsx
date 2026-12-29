@@ -5,6 +5,9 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils/cn";
+import CurrencySwitcher from "@/components/currency/CurrencySwitcher";
+import { useCurrency } from "@/components/currency/useCurrency";
+import { formatEuro } from "@/lib/currency/convert";
 import { Grid3x3, ShoppingBag, Zap, TrendingUp } from "lucide-react";
 import { ArrowBox, CheckMark, SectionHead, btnPaper, splitStep, stepLabel } from "./ui";
 import { PlatformLogo } from "./platformTheme";
@@ -47,6 +50,10 @@ export function PricingCalculatorWizard({
   const t = useTranslations("PricingWizard");
   const containerRef = useRef<HTMLDivElement>(null);
   const totalRef = useRef<HTMLSpanElement>(null);
+
+  const { convert } = useCurrency();
+  // Every figure is a euro price, shown in the currency the visitor picked.
+  const money = (amount: number) => convert(formatEuro(amount, locale));
 
   const config = CALCULATOR_CONFIG[platformId];
   // Labels in the same order as config.productImportTiers.
@@ -104,7 +111,7 @@ export function PricingCalculatorWizard({
       (tier) => localProductCount <= tier.maxProducts,
     );
     return index >= 0
-      ? `${importTierLabels[index]}: $${config.productImportTiers[index].price}`
+      ? `${importTierLabels[index]}: ${money(config.productImportTiers[index].price)}`
       : null;
   };
 
@@ -130,7 +137,7 @@ export function PricingCalculatorWizard({
       value: t("calculator.map.values.pages", { count: additionalPages.length }),
       done: additionalPages.length > 0,
       subtotal: additionalPages.length * config.additionalPagePrice,
-      rule: t("calculator.map.rules.per", { price: `$${config.additionalPagePrice}` }),
+      rule: t("calculator.map.rules.per", { price: money(config.additionalPagePrice) }),
     },
     {
       id: "products",
@@ -141,8 +148,8 @@ export function PricingCalculatorWizard({
       done: productImportCount > 0,
       subtotal: productTierPrice,
       rule: t("calculator.map.rules.range", {
-        min: `$${Math.min(...importPrices)}`,
-        max: `$${Math.max(...importPrices)}`,
+        min: money(Math.min(...importPrices)),
+        max: money(Math.max(...importPrices)),
       }),
     },
     {
@@ -153,7 +160,7 @@ export function PricingCalculatorWizard({
       value: t("calculator.map.values.plugins", { count: pluginSetupCount }),
       done: pluginSetupCount > 0,
       subtotal: pluginSetupCount * config.pluginPrice,
-      rule: t("calculator.map.rules.per", { price: `$${config.pluginPrice}` }),
+      rule: t("calculator.map.rules.per", { price: money(config.pluginPrice) }),
     },
     {
       id: "addons",
@@ -164,8 +171,8 @@ export function PricingCalculatorWizard({
       done: selectedAddons.length > 0,
       subtotal: addonsTotal,
       rule: t("calculator.map.rules.each", {
-        min: `$${Math.min(...addonPrices)}`,
-        max: `$${Math.max(...addonPrices)}`,
+        min: money(Math.min(...addonPrices)),
+        max: money(Math.max(...addonPrices)),
       }),
     },
   ] as const;
@@ -219,7 +226,7 @@ export function PricingCalculatorWizard({
         <CheckMark on={isSelected} />
         {label}
       </span>
-      <span className={cn("tabular-nums", isSelected ? "text-white/60" : "text-black/40")}>+${price}</span>
+      <span className={cn("tabular-nums", isSelected ? "text-white/60" : "text-black/40")}>+{money(price)}</span>
     </button>
   );
 
@@ -277,7 +284,7 @@ export function PricingCalculatorWizard({
                 step.subtotal > 0 ? "bg-[var(--pf-ink,#0D1F1F)] text-white" : "bg-black/[0.05] text-black/50",
               )}
             >
-              +${step.subtotal}
+              +{money(step.subtotal)}
             </span>
           </span>
         </div>
@@ -336,7 +343,12 @@ export function PricingCalculatorWizard({
       <SectionHead
         label={stepLabel(locale, title) ?? t("summary.total")}
         title={splitStep(title).text}
-        aside={<p className="section-desc">{t("calculator.subtitle")}</p>}
+        aside={
+          <>
+            <p className="section-desc">{t("calculator.subtitle")}</p>
+            <CurrencySwitcher className="mt-5" />
+          </>
+        }
       />
 
       <div className="mt-10 grid gap-10 md:mt-14 lg:grid-cols-12 lg:gap-12">
@@ -398,7 +410,7 @@ export function PricingCalculatorWizard({
                         <span className="block font-outfit text-[15px] leading-tight text-[#171719]">{s.title}</span>
                         <span className="mt-1 block font-geist text-xs text-black/45">
                           {s.done ? s.value : t("calculator.map.optional")}
-                          {s.subtotal > 0 && <span className="text-black/70"> · ${s.subtotal}</span>}
+                          {s.subtotal > 0 && <span className="text-black/70"> · {money(s.subtotal)}</span>}
                         </span>
                       </span>
                     </button>
@@ -411,7 +423,7 @@ export function PricingCalculatorWizard({
           <div className="mt-6 space-y-6">
             {block(
               0,
-              t("calculator.pages.description", { price: config.additionalPagePrice }),
+              t("calculator.pages.description", { price: money(config.additionalPagePrice) }),
               <div className="grid gap-2 sm:grid-cols-2">
                 {ADDITIONAL_PAGE_OPTIONS.map((page) =>
                   optionRow(
@@ -442,7 +454,7 @@ export function PricingCalculatorWizard({
 
             {block(
               2,
-              t("calculator.plugins.description", { price: config.pluginPrice }),
+              t("calculator.plugins.description", { price: money(config.pluginPrice) }),
               slider(
                 localPluginCount,
                 20,
@@ -490,7 +502,7 @@ export function PricingCalculatorWizard({
               <dl className="font-geist text-sm">
                 <div className="flex justify-between border-b border-white/10 pb-3">
                   <dt className="text-[#8C8E99]">{t("summary.basePackage")}</dt>
-                  <dd className="tabular-nums">${config.basePrice}</dd>
+                  <dd className="tabular-nums">{money(config.basePrice)}</dd>
                 </div>
                 {STEPS.map((s, i) => (
                   <div key={s.id} className="flex items-center justify-between gap-4 border-b border-white/10 py-3">
@@ -513,7 +525,7 @@ export function PricingCalculatorWizard({
                       </button>
                     </dt>
                     <dd className={cn("tabular-nums", s.subtotal > 0 ? "" : "text-white/30")}>
-                      {s.subtotal > 0 ? `+$${s.subtotal}` : "—"}
+                      {s.subtotal > 0 ? `+${money(s.subtotal)}` : "—"}
                     </dd>
                   </div>
                 ))}
@@ -524,7 +536,7 @@ export function PricingCalculatorWizard({
                   ref={totalRef}
                   className="block origin-left font-outfit text-[64px] font-light leading-none tracking-[-0.04em] tabular-nums"
                 >
-                  ${estimatedPrice}
+                  {money(estimatedPrice)}
                 </span>
               </div>
 

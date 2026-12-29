@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ArrowRight, MapPin, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -11,6 +12,8 @@ const MAP_QUERY = "3 Polyviou Dimitrakopoulou, Nicosia, Cyprus";
 export default function ContactExpert() {
   const tExpert = useTranslations("ContactPage.expertCard");
   const tStats = useTranslations("ContactPage.stats");
+  // Google receives the visitor's IP address with the map, so it waits for a click.
+  const [showMap, setShowMap] = useState(false);
 
   return (
     <section className="bg-white py-20 md:py-28">
@@ -36,15 +39,28 @@ export default function ContactExpert() {
         <div className="grid gap-4 lg:grid-cols-12">
           {/* Map */}
           <div className="relative min-h-[380px] overflow-hidden rounded-xs border border-black/10 bg-white lg:col-span-7 lg:min-h-[520px]">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3260.5!2d33.3823!3d35.1856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14de1752b9!2s3%20Polyviou%20Dimitrakopoulou%2C%20Nicosia%2C%20Cyprus!5e0!3m2!1sen!2sus!4v1704200000000!5m2!1sen!2sus"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="NAVEGAID LTD Office Location"
-              className="absolute inset-0 h-full w-full grayscale-[85%] contrast-[1.05] transition-[filter] duration-500 hover:grayscale-0"
-            />
+            {showMap ? (
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3260.5!2d33.3823!3d35.1856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14de1752b9!2s3%20Polyviou%20Dimitrakopoulou%2C%20Nicosia%2C%20Cyprus!5e0!3m2!1sen!2sus!4v1704200000000!5m2!1sen!2sus"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="NAVEGAID LTD Office Location"
+                className="absolute inset-0 h-full w-full grayscale-[85%] contrast-[1.05] transition-[filter] duration-500 hover:grayscale-0"
+              />
+            ) : (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#f3f5f4] px-6 pb-24 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowMap(true)}
+                  className="inline-flex h-12 items-center rounded-xs bg-bgDark px-6 font-geist text-[15px] text-white transition-colors hover:bg-bgDark/90"
+                >
+                  {tExpert("showMap")}
+                </button>
+                <p className="max-w-[36ch] font-geist text-sm text-black/65">{tExpert("mapNotice")}</p>
+              </div>
+            )}
 
             {/* Address card */}
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 rounded-xs bg-bgDark/95 p-4 text-white shadow-xl backdrop-blur sm:right-auto sm:min-w-[340px]">

@@ -58,7 +58,7 @@ export default function StoriesHero() {
       {/* Centre copy */}
       <div ref={copyRef} className="flex flex-1 flex-col items-center justify-center px-6 pt-32 pb-12 text-center">
         <h1
-          className="font-geist max-w-[15ch] text-[40px] font-medium leading-[1.02] tracking-[-0.02em] sm:text-[56px] lg:text-[72px]"
+          className="font-outfit max-w-[15ch] text-[40px] font-medium leading-[1.02] tracking-[-0.02em] sm:text-[56px] lg:text-[72px]"
           aria-label={t("heroTitle")}
         >
           {words.map((word, i) => (

@@ -47,7 +47,7 @@ const authors: Record<string, BlogAuthor> = {
     roleDe: "CEO & Gründer",
     avatar: "/Pictures/team-photos/navegaid-ceo-founder-henry-profile.webp",
     bio: "Founder of NAVEGaid, a Shopify Partner and AI automation agency for growing brands. Henry leads the team that makes Shopify stores AI-ready and looks after them every month.",
-    bioDe: "Gründer von NAVEGaid, dem AI Agents & Shopify Growth Partner für wachsende Marken. Henry leitet das Team, das KI-Agenten in Shopify-Shops einsetzt und die Shops baut, auf denen sie laufen.",
+    bioDe: "Gründer von NAVEGaid, Shopify-Partner und Agentur für KI-Automatisierung für wachsende Marken. Henry leitet das Team, das Shopify-Shops bereit für KI macht und sie jeden Monat betreut.",
   },
   alfionina: {
     name: "Alfionina",
@@ -55,13 +55,15 @@ const authors: Record<string, BlogAuthor> = {
     roleDe: "UI/UX-Designerin",
     avatar: "/Pictures/team-photos/navegaid-ui-ux-designer-alfionina.webp",
     bio: "UI/UX designer focused on creating intuitive, conversion-focused interfaces that balance clean design with fast performance.",
-    bioDe: "UI/UX-Designerin bei NAVEGaid, mit Fokus auf klare, conversion-orientierte Oberflächen, die gutes Design mit hoher Geschwindigkeit verbinden.",
+    bioDe: "Gestaltet bei NAVEGaid klare Oberflächen, die zum Kauf führen und gutes Design mit kurzen Ladezeiten verbinden.",
   },
   serena: {
     name: "Serena",
+    role: "Marketing Specialist",
+    roleDe: "Marketing-Spezialistin",
     avatar: "/Pictures/team-photos/navegaid-marketing-specialist-serena.webp",
     bio: "Covers ecommerce trends, conversion strategies, and platform insights to help growing brands sell more online.",
-    bioDe: "Schreibt über E-Commerce-Trends, Conversion-Strategien und Plattform-Entscheidungen für wachsende Marken.",
+    bioDe: "Schreibt über Trends im E-Commerce, Conversion-Optimierung und die Wahl der richtigen Plattform für wachsende Marken.",
   },
   auzan: {
     name: "Auzan",
@@ -69,7 +71,7 @@ const authors: Record<string, BlogAuthor> = {
     roleDe: "Entwickler",
     avatar: "/Pictures/team-photos/navegaid-developer-auzan-profile.webp",
     bio: "Full-stack developer at NAVEGaid, building fast, scalable ecommerce stores and web applications.",
-    bioDe: "Full-Stack-Entwickler bei NAVEGaid. Er baut schnelle, skalierbare Online-Shops und Webanwendungen.",
+    bioDe: "Entwickelt bei NAVEGaid schnelle, skalierbare Onlineshops und Webanwendungen, vom Frontend bis zum Backend.",
   },
   sofiyah: {
     name: "Sofi",
@@ -77,7 +79,7 @@ const authors: Record<string, BlogAuthor> = {
     roleDe: "Client Success Managerin",
     avatar: "/Pictures/team-photos/navegaid-client-success-manager-sofiyah.webp",
     bio: "Client success manager at NAVEGaid, making sure every project delivers what was agreed and runs smoothly from kickoff to launch.",
-    bioDe: "Client Success Managerin bei NAVEGaid. Sie sorgt dafür, dass jedes Projekt wie vereinbart geliefert wird und vom Kick-off bis zum Launch reibungslos läuft.",
+    bioDe: "Sorgt bei NAVEGaid dafür, dass jedes Projekt wie vereinbart geliefert wird und vom Kick-off bis zum Launch reibungslos läuft.",
   },
   anindya: {
     name: "Anindya",
@@ -85,7 +87,7 @@ const authors: Record<string, BlogAuthor> = {
     roleDe: "Entwicklerin",
     avatar: "/Pictures/team-photos/navegaid-developer-anindya-profile.webp",
     bio: "Developer at NAVEGaid specializing in Shopify integrations, custom themes, and performance optimization for online stores.",
-    bioDe: "Entwicklerin bei NAVEGaid mit Schwerpunkt auf Shopify-Integrationen, individuellen Themes und Performance-Optimierung für Online-Shops.",
+    bioDe: "Arbeitet bei NAVEGaid mit Schwerpunkt auf Shopify-Integrationen, individuellen Themes und kurzen Ladezeiten für Onlineshops.",
   },
   meidian: {
     name: "Meidian",
@@ -93,12 +95,15 @@ const authors: Record<string, BlogAuthor> = {
     roleDe: "Projektmanager",
     avatar: "/Pictures/team-photos/navegaid-project-app-manager-meidian.webp",
     bio: "Project manager at NAVEGaid, coordinating our technical team to ship ecommerce and web projects on time and on scope.",
-    bioDe: "Projektmanager bei NAVEGaid. Er koordiniert unser Technik-Team, damit E-Commerce- und Webprojekte pünktlich und im vereinbarten Umfang live gehen.",
+    bioDe: "Koordiniert bei NAVEGaid das Technik-Team, damit E-Commerce- und Webprojekte pünktlich und im vereinbarten Umfang live gehen.",
   },
-  // ponytail: no role or bio until they are confirmed.
   michael: {
     name: "Michael Florentio",
+    role: "Backend Developer",
+    roleDe: "Backend-Entwicklung",
     avatar: "/Pictures/team-photos/navegaid-michael-florentio-profile.webp",
+    bio: "Backend developer at NAVEGaid, working on the server side of web and ecommerce projects.",
+    bioDe: "Bei NAVEGaid zuständig für die Backend-Entwicklung von Web- und E-Commerce-Projekten.",
   },
 };
 
@@ -112,20 +117,21 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/article/shopify-plus-partner-boost-sales.webp",
     author: authors.serena,
     publishedAt: "2026-03-30",
+    updatedAt: "2026-12-29",
     readTime: 10,
     featured: true,
     seo: {
       articleSection: "E-commerce",
       keywords: [
-        "Shopify Plus Partner",
+        "Shopify Partner",
         "Shopify Development Agency",
         "E-commerce Optimization",
         "Conversion Rate Optimization",
-        "Shopify Plus SMB",
+        "Shopify Partner for small business",
       ],
-      wordCount: 1200,
+      wordCount: 944,
       about: [
-        "Shopify Plus",
+        "Shopify",
         "E-commerce Conversion Optimization",
         "Small Business Growth",
       ],
@@ -147,7 +153,7 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/article/shopify-vs-wordpress-vs-wix-vs-webflow.webp",
     author: authors.serena,
     publishedAt: "2026-03-30",
-    updatedAt: "2026-09-30",
+    updatedAt: "2026-12-29",
     readTime: 11,
     featured: false,
     seo: {
@@ -159,7 +165,7 @@ export const blogPosts: BlogPost[] = [
         "Online store development",
         "E-commerce comparison",
       ],
-      wordCount: 1400,
+      wordCount: 1755,
       about: [
         "E-commerce Platforms",
         "Online Store Development",
@@ -187,6 +193,7 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/article/ecommerce-conversion-optimization-tips.webp",
     author: authors.serena,
     publishedAt: "2026-03-30",
+    updatedAt: "2026-12-29",
     readTime: 9,
     featured: false,
     seo: {
@@ -199,7 +206,7 @@ export const blogPosts: BlogPost[] = [
         "Checkout optimization",
         "Conversion rate improvement",
       ],
-      wordCount: 1500,
+      wordCount: 1200,
       about: [
         "E-commerce Conversion Optimization",
         "User Experience",
@@ -226,6 +233,7 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/article/ecommerce-website-no-sales-fix.webp",
     author: authors.serena,
     publishedAt: "2026-04-17",
+    updatedAt: "2026-12-29",
     readTime: 12,
     featured: false,
     seo: {
@@ -238,7 +246,7 @@ export const blogPosts: BlogPost[] = [
         "cart abandonment fix",
         "ecommerce website performance",
       ],
-      wordCount: 1800,
+      wordCount: 1384,
       about: [
         "E-commerce Conversion Optimization",
         "Website User Experience",
@@ -265,6 +273,7 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/article/generative-engine-optimization-geo-ecommerce-ai-search.webp",
     author: authors.serena,
     publishedAt: "2026-04-17",
+    updatedAt: "2026-12-29",
     readTime: 18,
     featured: false,
     seo: {
@@ -277,7 +286,7 @@ export const blogPosts: BlogPost[] = [
         "SEO vs GEO",
         "ecommerce AI visibility",
       ],
-      wordCount: 3200,
+      wordCount: 1741,
       about: [
         "Generative Engine Optimization",
         "AI-Driven Search",
@@ -304,6 +313,7 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/article/shopify-small-business-usa-2026.webp",
     author: authors.serena,
     publishedAt: "2026-05-05",
+    updatedAt: "2026-12-29",
     readTime: 8,
     featured: false,
     seo: {
@@ -315,7 +325,7 @@ export const blogPosts: BlogPost[] = [
         "Shopify ecommerce platform",
         "Small business ecommerce",
       ],
-      wordCount: 1500,
+      wordCount: 1403,
       about: [
         "Shopify",
         "Small Business E-commerce",
@@ -340,8 +350,8 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/article/shopify-website-cost-usa-2026.webp",
     author: authors.serena,
     publishedAt: "2026-05-11",
-    updatedAt: "2026-09-30",
-    readTime: 9,
+    updatedAt: "2026-12-29",
+    readTime: 11,
     featured: false,
     seo: {
       articleSection: "E-commerce",
@@ -352,7 +362,7 @@ export const blogPosts: BlogPost[] = [
         "Shopify development cost",
         "Shopify store pricing guide",
       ],
-      wordCount: 1700,
+      wordCount: 2262,
       about: [
         "Shopify",
         "E-commerce Website Pricing",
@@ -378,6 +388,7 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/article/woocommerce-to-shopify-migration-seo.webp",
     author: authors.michael,
     publishedAt: "2026-11-09",
+    updatedAt: "2026-12-29",
     readTime: 12,
     featured: false,
     seo: {
@@ -388,7 +399,7 @@ export const blogPosts: BlogPost[] = [
         "woocommerce to shopify redirects",
         "woocommerce to shopify checklist",
       ],
-      wordCount: 2400,
+      wordCount: 2394,
       about: [
         "E-commerce Platform Migration",
         "Search Engine Optimization",
@@ -415,7 +426,7 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/article/seo-retainer-what-it-includes-and-costs.webp",
     author: authors.auzan,
     publishedAt: "2026-11-20",
-    updatedAt: "2026-12-10",
+    updatedAt: "2026-12-29",
     readTime: 5,
     featured: false,
     seo: {
@@ -428,7 +439,7 @@ export const blogPosts: BlogPost[] = [
         "seo audit vs monthly seo retainer",
         "seo betreuung",
       ],
-      wordCount: 1140,
+      wordCount: 1159,
       about: ["Search Engine Optimization", "SEO Services Pricing"],
       mentions: [
         { type: "SoftwareApplication", name: "Google Search Console" },

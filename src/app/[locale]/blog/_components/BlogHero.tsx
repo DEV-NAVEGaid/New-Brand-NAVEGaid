@@ -9,7 +9,7 @@ export default function BlogHero() {
     <section data-screen="auto" className="bg-white pt-32 sm:pt-40">
       <div className="px-page-9">
         <div className="flex flex-col gap-4 pb-4 sm:pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          <h1 className="enter-up font-geist text-4xl font-normal leading-[1.05] tracking-[-0.04em] text-bgDark text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="enter-up font-outfit text-4xl font-normal leading-[1.05] tracking-[-0.04em] text-bgDark text-balance sm:text-5xl lg:text-6xl">
             {tHero("title")}
           </h1>
 

@@ -475,20 +475,6 @@ export const projectCases: ProjectCase[] = [
     ],
   },
   {
-    slug: "brand-xchange",
-    client: "Brand Xchange",
-    url: "https://www.brand-xchange.com/",
-    domain: "brand-xchange.com",
-    category: "fashion",
-    platform: "Shopify",
-    theme: "Horizon 4.1.3",
-    cover: true,
-    shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
-    built: [
-      "Built the Shopify store, including the category structure",
-    ],
-  },
-  {
     slug: "catchmee",
     client: "Catchmee",
     url: "https://catchmee.de/",
@@ -599,7 +585,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop" }, { kind: "collection", device: "desktop" }, { kind: "product", device: "desktop" }, { kind: "home", device: "mobile" }, { kind: "collection", device: "mobile" }, { kind: "product", device: "mobile" }],
     built: [
-      "Coming-soon page for the pre-launch phase",
+      "Coming-soon page for the pre-launch phase; the store is live now",
       "Page refinement",
     ],
   },
@@ -856,7 +842,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop", src: "/desktop-web-screenshots-resized/premlist-desktop-ecommerce-design.webp" }],
     built: [
-      "Structured Wix website and self-serve CMS so the team publishes property listings without developer help",
+      "Structured Wix website and self-serve CMS, so the team publishes film premieres and fan events without developer help",
     ],
   },
   {
@@ -868,7 +854,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop", src: "/desktop-web-screenshots-resized/galeri-labs-desktop-website-design-alt.webp" }],
     built: [
-      "Image-led studio website and custom web app features built from one shared component system",
+      "Image-led website for well-being and health technology, plus custom web app features built from one shared component system",
     ],
   },
   {
@@ -905,7 +891,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop", src: "/desktop-web-screenshots-resized/hair-deux-desktop-ecommerce-design.webp" }],
     built: [
-      "Booking-led salon website and online store so clients schedule appointments and buy haircare in one place",
+      "Online shop for hair ties",
     ],
   },
   {
@@ -917,7 +903,7 @@ export const projectCases: ProjectCase[] = [
     cover: true,
     shots: [{ kind: "home", device: "desktop", src: "/desktop-web-screenshots-resized/lieferbiene-desktop-ecommerce-design.webp" }],
     built: [
-      "Mobile-first ordering storefront that lets local delivery customers find products and check out in a few taps",
+      "Mobile-first online shop for regional food, drinks and handmade goods, shipped to customers",
     ],
   },
 ];

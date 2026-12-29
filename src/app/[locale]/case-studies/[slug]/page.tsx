@@ -76,6 +76,7 @@ export default async function CaseStudyPage({
   if (!study) notFound();
 
   const t = await getTranslations({ locale, namespace: "CaseStudiesPage" });
+  const tQuotes = await getTranslations({ locale, namespace: "TestimonialsPage.quotes" });
   const item = (key: string) => t(`items.${slug}.${key}`);
   const stats = t.raw(`items.${slug}.stats`) as Stat[];
   const challengePoints = t.raw(`items.${slug}.challengePoints`) as Point[];
@@ -142,7 +143,7 @@ export default async function CaseStudyPage({
             <li aria-current="page" className="text-[#111312]">{study.client}</li>
           </ol>
         </nav>
-        <h1 className="mt-8 max-w-[22ch] font-geist text-[clamp(2.25rem,5vw,4.5rem)] font-normal leading-[1.05] tracking-[-0.035em]">
+        <h1 className="mt-8 max-w-[22ch] font-outfit text-[clamp(2.25rem,5vw,4.5rem)] font-normal leading-[1.05] tracking-[-0.035em]">
           {item("title")}
         </h1>
       </section>
@@ -182,7 +183,7 @@ export default async function CaseStudyPage({
         <section className="px-page-6 sm:px-page-8 pb-16 md:pb-24">
           <figure className="rounded-xs bg-[#f5f5f3] p-8 md:p-14">
             <blockquote className="max-w-[60ch] font-geist text-xl leading-[1.45] tracking-[-0.01em] text-[#111312] sm:text-2xl">
-              &ldquo;{quote.quote}&rdquo;
+              &ldquo;{tQuotes(String(quote.id))}&rdquo;
             </blockquote>
             <figcaption className="mt-10 flex items-center gap-4">
               {quote.avatarImage && (
@@ -324,7 +325,7 @@ export default async function CaseStudyPage({
                   <p className="mt-5 font-geist text-xs uppercase tracking-[0.12em] text-black/55">
                     {s.client} · {t(`items.${s.slug}.industry`)}
                   </p>
-                  <h3 className="mt-3 font-geist text-lg leading-snug tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4">
+                  <h3 className="mt-3 font-outfit text-lg leading-snug tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4">
                     {t(`items.${s.slug}.title`)}
                   </h3>
                   <p className="mt-4 border-t border-black/10 pt-4 font-geist text-sm text-black/60">

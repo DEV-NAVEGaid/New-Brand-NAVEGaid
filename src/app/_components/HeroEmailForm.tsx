@@ -58,7 +58,8 @@ export default function HeroEmailForm({ className }: { className?: string }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className={cn("w-full max-w-[34rem]", className)}>
-      <div className="flex items-center rounded-xs border border-[#18171b]/10 bg-white p-1.5 shadow-[0_10px_30px_-12px_rgba(24,23,27,0.25)] transition-colors focus-within:border-[#18171b]/30">
+      {/* Stacked on phones: side by side, the German placeholder does not fit next to the button. */}
+      <div className="flex flex-col rounded-xs sm:flex-row sm:items-center border border-[#18171b]/10 bg-white p-1.5 shadow-[0_10px_30px_-12px_rgba(24,23,27,0.25)] transition-colors focus-within:border-[#18171b]/30">
         <input
           type="email"
           inputMode="email"
@@ -73,7 +74,7 @@ export default function HeroEmailForm({ className }: { className?: string }) {
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "hero-email-error" : undefined}
           disabled={submitting}
-          className="min-w-0 flex-1 bg-transparent px-3 py-2 font-geist text-[15px] text-[#18171b] outline-none placeholder:text-[#18171b]/55 sm:px-4"
+          className="min-w-0 bg-transparent px-3 py-3 font-geist text-[15px] text-[#18171b] outline-none placeholder:text-[#18171b]/65 sm:flex-1 sm:px-4 sm:py-2"
         />
         {/* Honeypot: bots fill it, people never see it. */}
         <input

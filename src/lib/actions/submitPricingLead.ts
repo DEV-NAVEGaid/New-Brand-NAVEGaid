@@ -248,6 +248,7 @@ export async function submitPricingLead(
           projectDescription: cleanDescription,
           platform: cleanPlatform,
           estimatedPrice,
+          currency: "EUR" as const,
           wizardSummary: cleanSummary,
           ...(aiEstimate && { aiEstimate }),
           ...(cleanTranscript && { chatTranscript: cleanTranscript }),
@@ -278,7 +279,7 @@ export async function submitPricingLead(
                   recipientName: cleanName,
                   additionalContext: {
                     projectType: cleanPlatform,
-                    messagePreview: `Estimated: $${estimatedPrice}`,
+                    messagePreview: `Estimated: €${estimatedPrice}`,
                   },
                 },
               })

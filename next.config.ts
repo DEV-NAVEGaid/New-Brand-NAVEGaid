@@ -49,6 +49,12 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
+      // The *.vercel.app copies of the site stay out of search results.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
   async redirects() {
@@ -58,16 +64,23 @@ const nextConfig: NextConfig = {
         destination: "/:locale/apps/shopify-qa-scanner",
         permanent: true,
       },
+      // Unprefixed targets: the proxy adds /en or /de by the visitor's country.
       {
         source: "/store-audit",
-        destination: "/en/apps/shopify-qa-scanner",
+        destination: "/apps/shopify-qa-scanner",
         permanent: true,
       },
       {
         source: "/shopify-qa-scanner",
-        destination: "/en/apps/shopify-qa-scanner",
+        destination: "/apps/shopify-qa-scanner",
         permanent: true,
       },
+      // No theme or theme category is published yet; remove an entry when its page exists.
+      ...["fluid-beauty", "category/luxury-beauty"].map((path) => ({
+        source: `/:locale(en|de)/our-shopify-themes/${path}`,
+        destination: "/:locale/our-shopify-themes",
+        statusCode: 301 as const,
+      })),
       {
         source: "/metaflow",
         destination: "/plugins/metaflow",
@@ -85,7 +98,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/product-optimizer",
-        destination: "/en/apps/product-optimizer",
+        destination: "/apps/product-optimizer",
         permanent: true,
       },
       {
@@ -101,22 +114,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/how-it-works",
-        destination: "/en",
+        destination: "/",
         permanent: true,
       },
       // Pages from the old static site. Google still shows them (and they still
       // earn clicks), but they 404ed, wasting the links that point at them.
       // The middleware matcher skips dotted paths, so these must live here.
       ...[
-        ["/index.html", "/en"],
-        ["/how-it-works.html", "/en"],
-        ["/pricing.html", "/en/pricing"],
-        ["/testimonials.html", "/en/testimonials"],
-        ["/contact.html", "/en/contact"],
-        ["/career.html", "/en/about"],
-        ["/legal-notice.html", "/en/legal"],
-        ["/privacy-policy.html", "/en/privacy"],
-        ["/terms-and-conditions.html", "/en/terms"],
+        ["/index.html", "/"],
+        ["/how-it-works.html", "/"],
+        ["/pricing.html", "/pricing"],
+        ["/testimonials.html", "/testimonials"],
+        ["/contact.html", "/contact"],
+        ["/career.html", "/about"],
+        ["/legal-notice.html", "/legal"],
+        ["/privacy-policy.html", "/privacy"],
+        ["/terms-and-conditions.html", "/terms"],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
       // Images converted to WebP. Google Images and old shares still request the
       // original URLs (they were listed in sitemap-images.xml).

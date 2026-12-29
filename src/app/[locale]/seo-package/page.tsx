@@ -117,11 +117,11 @@ export default async function SeoPackagePage({
             description: t(`plans.${plan.id}.subtitle`),
             url,
             availability: "https://schema.org/InStock",
-            price: plan.price.replace("€", ""),
+            price: plan.price,
             priceCurrency: "EUR",
             priceSpecification: {
               "@type": "UnitPriceSpecification",
-              price: plan.price.replace("€", ""),
+              price: plan.price,
               priceCurrency: "EUR",
               unitCode: "MON",
             },

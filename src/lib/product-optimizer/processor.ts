@@ -127,7 +127,10 @@ export async function advanceOptimizerJob(
     const catalog = parseShopifyCsv(await readCsv(sourcePath));
     const validCategories = await getShopifyCategoryLeaves();
     const deterministicUpdates =
-      buildDeterministicEdits(catalog, validCategories ?? undefined).cellUpdates ?? [];
+      buildDeterministicEdits(catalog, {
+        validCategories: validCategories ?? undefined,
+        roundPrices: record.roundPrices,
+      }).cellUpdates ?? [];
     const start = record.processedProducts;
     const end = Math.min(start + nextBatchRows(record, limit - start), limit);
 

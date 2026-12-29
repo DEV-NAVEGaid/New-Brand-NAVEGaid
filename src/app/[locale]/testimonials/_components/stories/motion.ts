@@ -40,4 +40,4 @@ export function revealLines(el: HTMLElement | null, opts: { delay?: number } = {
   });
 }
 
-export { gsap, ScrollTrigger, offscreen };
+export { gsap, offscreen };

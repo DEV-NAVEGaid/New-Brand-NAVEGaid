@@ -9,19 +9,25 @@ interface PillCtaProps {
   className?: string;
   size?: "sm" | "md";
   full?: boolean;
+  /** White instead of dark, for dark backgrounds. */
+  inverse?: boolean;
   onClick?: () => void;
 }
 
-/** Blue label tile joined directly to its arrow tile; both share the same corner radius. */
+/** Dark label tile joined directly to its arrow tile, with the same corners as every other button. */
 export default function PillCta({
   href,
   children,
   className,
   size = "md",
   full = false,
+  inverse = false,
   onClick,
 }: PillCtaProps) {
   const sm = size === "sm";
+  const tone = inverse
+    ? "bg-white text-bgDark group-hover:bg-white/85"
+    : "bg-bgDark text-white group-hover:bg-bgDark/85";
 
   return (
     <Link
@@ -35,8 +41,10 @@ export default function PillCta({
     >
       <span
         className={cn(
-          "inline-flex items-center justify-center rounded-[18px] bg-accentBlue px-6 font-outfit text-white transition-colors duration-300 group-hover:bg-blue-600",
-          sm ? "h-11 text-sm" : "h-12 text-base sm:h-14 sm:rounded-[22px] sm:px-8 sm:text-lg",
+          "inline-flex items-center justify-center rounded-l-xs font-outfit whitespace-nowrap transition-colors duration-300",
+          tone,
+          full ? "pl-3" : "px-6",
+          sm ? "h-11 text-sm" : "h-12 text-base sm:h-14 sm:px-8 sm:text-lg",
           full && "flex-1",
         )}
       >
@@ -45,8 +53,9 @@ export default function PillCta({
       <span
         aria-hidden="true"
         className={cn(
-          "grid shrink-0 place-items-center rounded-[18px] bg-accentBlue text-white transition-colors duration-300 group-hover:bg-blue-600",
-          sm ? "size-11" : "size-12 sm:size-14 sm:rounded-[22px]",
+          "grid shrink-0 place-items-center rounded-r-xs transition-colors duration-300",
+          tone,
+          sm ? "size-11" : "size-12 sm:size-14",
         )}
       >
         <ArrowUpRight

@@ -27,6 +27,8 @@ export interface Submission {
   // Pricing-form specific fields (only present when source === "pricing_wizard")
   platform?: string;
   estimatedPrice?: number;
+  /** Missing on leads from before prices moved to euros: those are in dollars. */
+  currency?: "EUR";
   wizardSummary?: string;
   aiEstimate?: AiEstimate;
   chatTranscript?: string;

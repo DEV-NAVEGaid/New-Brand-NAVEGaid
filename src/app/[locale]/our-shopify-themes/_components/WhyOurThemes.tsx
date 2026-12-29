@@ -101,7 +101,7 @@ function FeatureItem({ feature }: { feature: Feature }) {
           {t("label")}
         </p>
         <div className="flex flex-col gap-2 lg:gap-[5px]">
-          <h3 className="font-geist text-lg font-semibold leading-[1.35] text-[#333] lg:leading-normal lg:text-[#292929]">
+          <h3 className="font-outfit text-lg font-semibold leading-[1.35] text-[#333] lg:leading-normal lg:text-[#292929]">
             {t("title")}
           </h3>
           <p className="font-geist text-[13px] leading-[1.7] text-[#777] lg:text-sm lg:leading-[22px]">

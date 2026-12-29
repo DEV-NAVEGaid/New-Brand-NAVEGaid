@@ -281,8 +281,9 @@ export function SectionalTestimonialSlider({ reviews }: { reviews: SliderReview[
             &ldquo;
           </div>
           <div className="relative grid">
-            {/* Invisible copies of every quote reserve the tallest height, so the card never jumps. */}
-            {reviews.map((r, i) => (
+            {/* The quotes not on show stay in the same cell, invisible, to reserve the tallest
+                height, so the card never jumps. Each quote is in the page once. */}
+            {reviews.map((r, i) => layers.some((layer) => layer.idx === i) ? null : (
               <blockquote
                 key={`sizer-${i}`}
                 aria-hidden
@@ -305,7 +306,7 @@ export function SectionalTestimonialSlider({ reviews }: { reviews: SliderReview[
                     if (el) quoteRefs.current.set(layer.key, el);
                     else quoteRefs.current.delete(layer.key);
                   }}
-                  className="st-q absolute inset-0 m-0"
+                  className="st-q m-0"
                   style={quoteStyle(q)}
                   aria-hidden={layer.idx !== index}
                 >

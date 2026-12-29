@@ -152,7 +152,7 @@ export default async function Home({
   };
 
   return (
-    <main className="screen-sections bg-white">
+    <main className="bg-white">
       {/* White base: sections mist in from white (SectionReveal) */}
       <script
         type="application/ld+json"

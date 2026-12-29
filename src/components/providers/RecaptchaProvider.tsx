@@ -34,12 +34,10 @@ const RecaptchaCtx = createContext<RecaptchaCtxValue | null>(null);
 /**
  * Interaction-triggered reCAPTCHA v3 loader.
  *
- * The Google script (~80KB) is only injected into the DOM after the first
- * real user-intent signal (pointer, key, touch, or scroll) on the page.
- * Visitors who bounce from a page that wraps this provider never incur
- * the third-party request. Consumers of the `useRecaptcha()` hook also
- * trigger a prime() implicitly when they call `execute()`, so a
- * keyboard-only user who tabs straight to a form still gets a token.
+ * The Google script (~80KB) is only injected into the DOM once the visitor
+ * enters a form field, so nobody contacts Google just by reading a page
+ * (the privacy policy says so). Consumers of the `useRecaptcha()` hook also
+ * trigger a prime() implicitly when they call `execute()`.
  */
 export function RecaptchaProvider({ children }: { children: ReactNode }) {
   const [isPrimed, setIsPrimed] = useState(false);
@@ -48,18 +46,11 @@ export function RecaptchaProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!isConfigured || isPrimed) return;
-    const onIntent = () => setIsPrimed(true);
-    const opts: AddEventListenerOptions = { passive: true, once: true };
-    window.addEventListener("pointerdown", onIntent, opts);
-    window.addEventListener("keydown", onIntent, opts);
-    window.addEventListener("touchstart", onIntent, opts);
-    window.addEventListener("scroll", onIntent, opts);
-    return () => {
-      window.removeEventListener("pointerdown", onIntent);
-      window.removeEventListener("keydown", onIntent);
-      window.removeEventListener("touchstart", onIntent);
-      window.removeEventListener("scroll", onIntent);
+    const onFocus = (event: FocusEvent) => {
+      if ((event.target as Element).matches?.("input, textarea, select")) setIsPrimed(true);
     };
+    window.addEventListener("focusin", onFocus);
+    return () => window.removeEventListener("focusin", onFocus);
   }, [isPrimed]);
 
   // Never changes: a new value here would make React drop the home sections it has not

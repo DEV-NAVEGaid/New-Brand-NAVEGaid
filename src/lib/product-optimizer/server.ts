@@ -86,6 +86,7 @@ export function jobToPublic(
     results,
     error: record.error,
     unlocked: record.unlocked,
+    roundPrices: record.roundPrices ?? false,
   };
 }
 
@@ -144,7 +145,10 @@ export async function finishJob(id: string, record: OptimizerJobRecord, limit?: 
     serializeShopifyCsv(
       catalog,
       mergeShopifyEdits(
-        buildDeterministicEdits(catalog, validCategories ?? undefined),
+        buildDeterministicEdits(catalog, {
+          validCategories: validCategories ?? undefined,
+          roundPrices: record.roundPrices,
+        }),
         buildAiEdits(catalog, optimizations),
       ),
     ),

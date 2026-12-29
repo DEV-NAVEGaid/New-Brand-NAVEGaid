@@ -10,7 +10,7 @@ import {
   revealLines,
 } from "@/app/[locale]/testimonials/_components/stories/motion";
 import { ArrowButton } from "@/app/[locale]/testimonials/_components/stories/ArrowButton";
-import { parseInline } from "@/lib/utils/parseMarkdown";
+import { PriceCopy } from "@/components/currency/Price";
 
 interface Faq {
   question: string;
@@ -75,7 +75,7 @@ function FaqItem({ item, open, onToggle, id }: { item: Faq; open: boolean; onTog
       </h3>
       <div ref={wrapRef} id={id} className="overflow-hidden" style={{ height: 0 }}>
         <p ref={textRef} className="font-geist max-w-[60ch] pt-2 pb-3 text-[14px] leading-relaxed text-black/65 sm:text-[15px]">
-          {parseInline(item.answer)}
+          <PriceCopy>{item.answer}</PriceCopy>
         </p>
       </div>
     </div>

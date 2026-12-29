@@ -24,6 +24,9 @@ export interface OptimizerCopy {
   drop: string;
   select: string;
   support: string;
+  /** Opt-in checkbox above the upload card. */
+  roundPrices: string;
+  roundPricesHint: string;
   /** Dropzone allowance strip; {sample}, {cap}, {left}, {total} and {time} are filled at render. */
   quotaFree: string;
   quotaEmail: string;
@@ -155,6 +158,8 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
     drop: "Drag and drop your files here, or",
     select: "click to select",
     support: "Supports Shopify product export .csv",
+    roundPrices: "Round variant prices to .99",
+    roundPricesHint: "Optional. This changes your selling prices: 12.50 becomes 12.99. Left unticked, every price stays as it is.",
     quotaFree: "First {sample} products free",
     quotaEmail: "Up to {cap} with your email",
     quotaRuns: "{left} of {total} free runs left today",
@@ -235,7 +240,7 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
       {
         title: "From messy export to clean catalog, automatically",
         description:
-          "Every variant price rounded to .99 (psychological pricing), junk 'Ships From' options removed, and invalid product categories cleared, so your file imports cleanly.",
+          "Junk 'Ships From' options are removed and invalid product categories cleared, so your file imports cleanly. Your prices stay as they are unless you turn on .99 rounding.",
         image: "flow",
       },
       {
@@ -346,6 +351,8 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
     drop: "Ziehen Sie Ihre Dateien hierher oder",
     select: "klicken Sie zum Auswählen",
     support: "Unterstützt Shopify-Produktexporte (.csv)",
+    roundPrices: "Variantenpreise auf ,99 runden",
+    roundPricesHint: "Optional. Ändert Ihre Verkaufspreise: Aus 12,50 wird 12,99. Ohne Häkchen bleiben alle Preise unverändert.",
     quotaFree: "Erste {sample} Produkte kostenlos",
     quotaEmail: "Bis zu {cap} mit Ihrer E-Mail-Adresse",
     quotaRuns: "Noch {left} von {total} kostenlosen Durchläufen heute",
@@ -425,7 +432,7 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
       {
         title: "Vom chaotischen Export zum sauberen Katalog, automatisch",
         description:
-          "Jeder Variantenpreis wird psychologisch auf .99 gerundet, unnötige 'Ships From'-Optionen werden entfernt und ungültige Produktkategorien geleert – damit Ihr Import sauber durchläuft.",
+          "Unnötige 'Ships From'-Optionen werden entfernt und ungültige Produktkategorien geleert, damit Ihr Import sauber durchläuft. Ihre Preise bleiben unverändert, es sei denn, Sie aktivieren die Rundung auf ,99.",
         image: "flow",
       },
       {
@@ -465,7 +472,7 @@ export const optimizerCopy: Record<OptimizerLocale, OptimizerCopy> = {
     oneFix: "1 Änderung",
     manyFixes: "Änderungen",
     notes: {
-      prices_rounded: "Variantenpreise auf .99 gerundet",
+      prices_rounded: "Variantenpreise auf ,99 gerundet",
       ships_from_removed: "'Ships From'-Option entfernt",
       category_cleared: "Ungültige Produktkategorie geleert",
       duplicates_removed: "Doppelte Varianten entfernt",
