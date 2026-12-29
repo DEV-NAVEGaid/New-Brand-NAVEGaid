@@ -1,6 +1,7 @@
 import { blogPosts } from "@/lib/data/blog";
 import { caseStudies } from "@/lib/data/caseStudies";
 import { SERVICES } from "@/lib/data/services";
+import { catalogThemes } from "@/lib/themes/launch";
 import { getPublishedThemes, getThemeCategories } from "@/lib/themes/store";
 
 const BASE_URL = "https://www.navegaid.com";
@@ -43,7 +44,8 @@ function escapeXml(str: string): string {
 
 export async function GET() {
   // Theme pages come from the CMS, so they join the static list at request time.
-  const [publishedThemes, themeCategories] = await Promise.all([getPublishedThemes(), getThemeCategories()]);
+  const [published, themeCategories] = await Promise.all([getPublishedThemes(), getThemeCategories()]);
+  const publishedThemes = catalogThemes(published);
   const themePaths = [
     ...caseStudies.map((study) => `/case-studies/${study.slug}`),
     ...publishedThemes.map((theme) => `/our-shopify-themes/${theme.slug}`),

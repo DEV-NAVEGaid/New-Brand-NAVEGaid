@@ -445,7 +445,7 @@
   },
   "PlatformSelection": {
     "title": "1. Wählen Sie Ihre Plattform",
-    "subtitle": "Shopify passt für die meisten Online-Shops; WordPress, Wix und individueller Code stehen bereit, wenn sie besser passen. AI Ops und Shop-Audits kalkulieren wir nach einem kostenlosen Gespräch.",
+    "subtitle": "Shopify passt für die meisten Online-Shops. WordPress, Wix und individueller Code stehen bereit, wenn sie besser passen. Sie haben schon einen Shop? Der KI-Bericht ist kostenlos, und AI Ops, unsere monatliche KI-Betreuung, startet bei 500 € im Monat.",
     "ariaLabel": "Plattform wählen",
     "selected": "Ausgewählt",
     "notSure": "Unsicher, welche Plattform passt?",
@@ -1866,6 +1866,7 @@
       }
     },
     "platforms": {
+      "customCode": "Individueller Code",
       "badge": "Womit möchten Sie starten?",
       "title": "Kostenloses Gespräch buchen",
       "description": "Wählen Sie AI Ops oder Ihre aktuelle oder geplante Plattform und buchen Sie ein kostenloses 30-Minuten-Gespräch. Kein Verkaufsgespräch – Sie sprechen direkt mit dem Team, das Ihr Projekt umsetzt.",
@@ -4422,6 +4423,7 @@
     "retry": "Erneut versuchen"
   },
   "A11y": {
+    "skipToContent": "Zum Inhalt springen",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
     "mainMenu": "Hauptmenü",
@@ -4439,7 +4441,7 @@
     "emailMember": "E-Mail an {name}",
     "goToSlide": "Zu Folie {number} wechseln",
     "closeMemberProfile": "Profil schließen",
-    "scheduleCallFor": "Gespräch für {name} vereinbaren",
+    "scheduleCallFor": "Gespräch vereinbaren: {name}",
     "logoOf": "Logo von {name}",
     "visitWebsite": "Website von {name} besuchen",
     "shopifyStoreOf": "Shopify-Shop von {name}",
