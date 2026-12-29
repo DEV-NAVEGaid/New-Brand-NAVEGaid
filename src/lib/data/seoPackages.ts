@@ -121,14 +121,12 @@ export interface SeoPlan {
   id: SeoTier;
   /** Whole euros per month. */
   price: number;
-  /** Monthly hours shown under the price in the comparison header. */
-  hours: string;
   featured: boolean;
 }
 
 export const SEO_PLANS: SeoPlan[] = [
-  { id: "essential", price: 350, hours: "~20", featured: false },
-  { id: "professional", price: 600, hours: "~40", featured: true },
-  { id: "enterprise", price: 900, hours: "~60+", featured: false },
+  { id: "essential", price: 350, featured: false },
+  { id: "professional", price: 600, featured: true },
+  { id: "enterprise", price: 900, featured: false },
 ];
 

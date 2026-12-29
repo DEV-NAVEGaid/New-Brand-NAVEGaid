@@ -22,7 +22,7 @@ export function SeoHero() {
     { value: String(SEO_PLANS.length).padStart(2, "0"), label: t("stats.tiers") },
     { value: `${formatEuro(SEO_PLANS[0].price, locale)}${tPlans("period")}`, label: t("stats.from") },
     { value: minTerm, label: t("stats.term") },
-    { value: SEO_PLANS[SEO_PLANS.length - 1].hours, label: t("stats.hours") },
+    { value: t("stats.hoursValue"), label: t("stats.hours") },
   ];
 
   return (
@@ -38,7 +38,7 @@ export function SeoHero() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
           <div className="lg:col-span-7">
             <p
-              className="enter-up flex items-center gap-2 font-geist text-[11px] font-medium uppercase tracking-[1.2px] text-[#35333a]/60"
+              className="enter-up flex items-center gap-2 font-geist text-[11px] font-medium uppercase tracking-[1.2px] text-[#35333a]/75"
               style={enter(0)}
             >
               <span className="text-accentBlue">+</span>
@@ -51,7 +51,7 @@ export function SeoHero() {
               {t("title")}
             </h1>
 
-            <p className="enter-up section-desc mt-6 max-w-[38rem] font-geist text-[#35333a73]" style={enter(140)}>
+            <p className="enter-up section-desc mt-6 max-w-[38rem] font-geist text-[#35333a]/75" style={enter(140)}>
               <Price>{t("subtitle")}</Price>
             </p>
             <div data-no-cascade className="enter-up mt-8 flex flex-wrap gap-3" style={enter(200)}>
@@ -94,7 +94,7 @@ export function SeoHero() {
                 i === 0 ? "pl-0 md:pl-0" : i === 2 ? "pl-0 md:pl-8" : ""
               }`}
             >
-              <dt className="order-2 font-geist text-[11px] uppercase tracking-[1px] text-[#35333a]/60">
+              <dt className="order-2 font-geist text-[11px] uppercase tracking-[1px] text-[#35333a]/75">
                 {fact.label}
               </dt>
               <dd className="order-1 font-geist text-2xl tracking-[-0.8px] md:text-[32px]">

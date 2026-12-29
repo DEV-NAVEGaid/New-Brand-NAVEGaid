@@ -5,8 +5,10 @@ import { Zap, Rocket, Sparkles, MousePointerClick } from "lucide-react";
 import { enter } from "@/lib/utils/enter";
 import { useIsDesktop } from "@/lib/hooks/useIsDesktop";
 import { ProductDemo } from "./ProductDemo";
+import { useTx } from "../_lib/locale";
 
 export default function ProdspinHero() {
+  const tx = useTx();
   // Only mount ProductDemo in the slot matching the real viewport — both
   // slots render one <video autoPlay> internally, so mounting both slots
   // at once means two copies of the clip loading and decoding together.
@@ -57,7 +59,7 @@ export default function ProdspinHero() {
                 className="text-bgDark text-xs"
                 style={{ fontWeight: 700, letterSpacing: "0.05em" }}
               >
-                AVAILABLE ON SHOPIFY
+                {tx({ en: "AVAILABLE ON SHOPIFY", de: "FÜR SHOPIFY VERFÜGBAR" })}
               </span>
             </div>
 
@@ -66,9 +68,10 @@ export default function ProdspinHero() {
               className="enter-up text-3xl md:text-4xl xl:text-5xl mb-6 tracking-tight font-geist"
               style={{ fontWeight: 700, lineHeight: 1.1, ...enter(150) }}
             >
-              Sell up to
-              <span style={{ color: "#2dd4bf" }}> 47% more</span> with AI images
-              <br className="hidden sm:block" /> and 360° spins
+              {tx({ en: "Sell up to", de: "Bis zu" })}
+              <span style={{ color: "#2dd4bf" }}> {tx({ en: "47% more", de: "47 % mehr" })}</span>{" "}
+              {tx({ en: "with AI images", de: "verkaufen mit KI-\u2060Bildern" })}
+              <br className="hidden sm:block" /> {tx({ en: "and 360° spins", de: "und 360°-Ansichten" })}
             </h1>
 
             {/* Product demo (before/after) - mobile only, shown between headline and subheadline */}
@@ -81,9 +84,7 @@ export default function ProdspinHero() {
               className="enter-up section-desc text-gray-300 mb-10 max-w-xl mx-auto lg:mx-0 font-geist"
               style={{ fontWeight: 400, ...enter(350) }}
             >
-              Upload your product photos and let ProductSpin AI generate
-              professional product images and interactive 360° spin views that turn more
-              browsers into buyers. No photography studio needed.
+              {tx({ en: "Upload your product photos and let ProductSpin AI generate professional product images and interactive 360° spin views that turn more browsers into buyers. No photography studio needed.", de: "Laden Sie Ihre Produktfotos hoch. ProductSpin AI erstellt daraus professionelle Produktbilder und interaktive 360°-Ansichten, die mehr Besucher zu Käufern machen. Ganz ohne Fotostudio." })}
             </p>
 
             {/* CTA Buttons */}
@@ -105,14 +106,14 @@ export default function ProdspinHero() {
                   height={16}
                   className="w-4 h-4"
                 />
-                Install free on Shopify
+                {tx({ en: "Install free on Shopify", de: "Kostenlos installieren" })}
               </a>
               <a
                 href="#demo"
                 className="px-8 py-4 bg-transparent border-2 border-white text-white rounded-xs hover:bg-white/10 transition-colors w-full sm:w-auto text-center font-geist"
                 style={{ fontWeight: 600 }}
               >
-                See how it works
+                {tx({ en: "See how it works", de: "Demo ansehen" })}
               </a>
             </div>
 
@@ -123,19 +124,19 @@ export default function ProdspinHero() {
             >
               <div className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-teal-400" />
-                <span>No photography needed</span>
+                <span>{tx({ en: "No photography needed", de: "Kein Fotoshooting nötig" })}</span>
               </div>
               <div className="flex items-center gap-2">
                 <MousePointerClick className="w-4 h-4 text-teal-400" />
-                <span>No coding required</span>
+                <span>{tx({ en: "No coding required", de: "Kein Code nötig" })}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Rocket className="w-4 h-4 text-teal-400" />
-                <span>Works with Online Store 2.0</span>
+                <span>{tx({ en: "Works with Online Store 2.0", de: "Für Online Store 2.0" })}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-teal-400" />
-                <span>Free plan available</span>
+                <span>{tx({ en: "Free plan available", de: "Kostenloser Plan verfügbar" })}</span>
               </div>
             </div>
 

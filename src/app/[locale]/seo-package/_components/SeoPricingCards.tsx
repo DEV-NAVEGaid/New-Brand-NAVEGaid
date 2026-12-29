@@ -124,7 +124,7 @@ export function SeoPricingCards() {
                     <span className="font-geist text-[15px] text-black/50">{t("period")}</span>
                   </p>
                   <p className="mt-2 font-geist text-[12px] text-black/50">
-                    {t("hoursLabel", { hours: plan.hours })}
+                    {t("hoursLabel", { hours: t(`${plan.id}.hours`) })}
                   </p>
 
                   <p className="mt-8 font-geist text-[16px] leading-6 text-black/80">

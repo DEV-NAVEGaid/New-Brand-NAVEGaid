@@ -330,7 +330,7 @@ export default function RootDocument({
             }),
           }}
         />
-        <DocumentLanguage />
+        <DocumentLanguage initial={locale} />
         <Analytics />
         {children}
       </body>

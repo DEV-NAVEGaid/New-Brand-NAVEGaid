@@ -30,7 +30,6 @@ interface AppCard {
   name: string;
   href: string;
   /** Language of the linked page when it differs from this one, with the note shown for it. */
-  english?: string;
   status: string;
   tag: string;
   description: string;
@@ -133,8 +132,7 @@ export default async function AppsPage({ params }: { params: Promise<{ locale: s
     },
     {
       name: "ProductSpin AI",
-      href: "/plugins/productspin-ai",
-      english: de ? "Produktseite auf Englisch" : undefined,
+      href: de ? "/de/plugins/productspin-ai" : "/plugins/productspin-ai",
       status: "Shopify App Store",
       tag: free,
       description: de
@@ -208,7 +206,6 @@ export default async function AppsPage({ params }: { params: Promise<{ locale: s
                       <Link
                         className={styles.cardLink}
                         href={app.href}
-                        hrefLang={app.english ? "en" : undefined}
                         {...(external && { target: "_blank", rel: "noopener noreferrer" })}
                       >
                         {app.name}
@@ -219,14 +216,11 @@ export default async function AppsPage({ params }: { params: Promise<{ locale: s
                     </span>
                   </div>
                   <p className={styles.body}>{app.description}</p>
-                  {(app.english || app.store) && (
+                  {app.store && (
                     <p className={styles.cardFoot}>
-                      {app.store && (
-                        <a className={styles.storeLink} href={app.store.href} target="_blank" rel="noopener noreferrer">
-                          {app.store.label}
-                        </a>
-                      )}
-                      {app.english && <span className={styles.tag}>{app.english}</span>}
+                      <a className={styles.storeLink} href={app.store.href} target="_blank" rel="noopener noreferrer">
+                        {app.store.label}
+                      </a>
                     </p>
                   )}
                 </div>

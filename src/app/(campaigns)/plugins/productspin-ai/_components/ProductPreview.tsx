@@ -7,8 +7,10 @@ import { useGSAP } from "@gsap/react";
 import { useInView } from "@/lib/hooks/useInView";
 import TextHighlight from "@/components/ui/TextHighlight";
 import { useHighlightScrollTrigger } from "../_lib/useHighlightScrollTrigger";
+import { useTx } from "../_lib/locale";
 
 export default function ProdspinProductPreview() {
+  const tx = useTx();
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: inViewRef, inView } = useInView({
     threshold: 0.1,
@@ -56,20 +58,19 @@ export default function ProdspinProductPreview() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            Turn one photo into more sales
+            {tx({ en: "Turn one photo into more sales", de: "Aus einem Foto werden mehr Verkäufe" })}
           </h2>
           <p
             className="section-desc text-gray-600 max-w-xl mx-auto font-geist"
             style={{ fontWeight: 400 }}
           >
-            Every photo you upload is a revenue opportunity. Brands using
-            360° product views see up to{" "}
+            {tx({ en: "Every photo you upload is a revenue opportunity. Brands using 360° product views see up to", de: "Jedes Foto, das Sie hochladen, kann Umsatz bringen. Marken mit 360°-Produktansichten verzeichnen bis zu" })}{" "}
             <TextHighlight color="#99f6e4" bold>
-              *35% higher add-to-cart rates
+              {tx({ en: "*35% higher add-to-cart rates", de: "*35 % mehr Warenkorb-Klicks" })}
             </TextHighlight>{" "}
-            and{" "}
+            {tx({ en: "and", de: "und" })}{" "}
             <TextHighlight color="#99f6e4" bold>
-              *25% fewer returns
+              {tx({ en: "*25% fewer returns", de: "*25 % weniger Retouren" })}
             </TextHighlight>
             .
           </p>
@@ -78,28 +79,28 @@ export default function ProdspinProductPreview() {
         {/* Cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
           <PreviewCard
-            badge="360° spin viewer"
+            badge={tx({ en: "360° spin viewer", de: "360°-Ansicht" })}
             badgeColor="#6366f1"
-            title="Manage 360° spins across your whole catalog"
-            description="Browse your product list, filter what you need, and add or manage a 360° spin in one click."
+            title={tx({ en: "Manage 360° spins across your whole catalog", de: "360°-Ansichten für das ganze Sortiment verwalten" })}
+            description={tx({ en: "Browse your product list, filter what you need, and add or manage a 360° spin in one click.", de: "Produktliste durchsuchen, filtern und 360°-Ansichten mit einem Klick hinzufügen oder verwalten." })}
           >
             <SpinViewerIllustration />
           </PreviewCard>
 
           <PreviewCard
-            badge="AI image generation"
+            badge={tx({ en: "AI image generation", de: "KI-Bildgenerierung" })}
             badgeColor="#0d9488"
-            title="Create 360° product views in minutes"
-            description="Upload a single source image and ProductSpin AI generates all 16 frames automatically — ready to publish straight to your product page."
+            title={tx({ en: "Create 360° product views in minutes", de: "360°-Produktansichten in wenigen Minuten" })}
+            description={tx({ en: "Upload a single source image and ProductSpin AI generates all 16 frames automatically — ready to publish straight to your product page.", de: "Laden Sie ein einziges Ausgangsbild hoch. ProductSpin AI generiert alle 16 Bilder automatisch, bereit für Ihre Produktseite." })}
           >
             <AIGenerationIllustration />
           </PreviewCard>
 
           <PreviewCard
-            badge="Analytics"
+            badge={tx({ en: "Analytics", de: "Analytics" })}
             badgeColor="#f59e0b"
-            title="Track performance for every 360° product"
-            description="See spin views, interaction rate, and tokens used at a glance — plus which products are converting best."
+            title={tx({ en: "Track performance for every 360° product", de: "Leistung jedes 360°-Produkts verfolgen" })}
+            description={tx({ en: "See spin views, interaction rate, and tokens used at a glance — plus which products are converting best.", de: "Aufrufe, Interaktionsrate und verbrauchte Token auf einen Blick. Dazu sehen Sie, welche Produkte am besten verkaufen." })}
           >
             <AnalyticsIllustration />
           </PreviewCard>
@@ -177,6 +178,7 @@ function PreviewCard({
    flow: 1 source image → 10 generated angles, 10 tokens.
 ────────────────────────────────────────── */
 function AIGenerationIllustration() {
+  const tx = useTx();
   // 16 frames to mirror the real "Frame slider preview".
   const frames = Array.from({ length: 16 });
 
@@ -230,7 +232,7 @@ function AIGenerationIllustration() {
           >
             <Image
               src="/prodspin-pictures/0.webp"
-              alt="Source product image"
+              alt={tx({ en: "Source product image", de: "Ausgangsbild des Produkts" })}
               fill
               sizes="40px"
               className="object-cover"
@@ -238,10 +240,10 @@ function AIGenerationIllustration() {
           </div>
           <div className="min-w-0 flex-1">
             <div style={{ fontSize: 8.5, color: "#111827", fontWeight: 600 }}>
-              Green Dress
+              {tx({ en: "Green Dress", de: "Grünes Kleid" })}
             </div>
             <div style={{ fontSize: 7.5, color: "#9ca3af" }}>
-              17 images · 1 uploaded · 16 AI generated
+              {tx({ en: "17 images · 1 uploaded · 16 AI generated", de: "17 Bilder · 1 hochgeladen · 16 per KI generiert" })}
             </div>
           </div>
         </div>
@@ -249,7 +251,7 @@ function AIGenerationIllustration() {
         {/* Frame slider preview label */}
         <div className="flex items-center justify-between">
           <span style={{ fontSize: 8, color: "#111827", fontWeight: 700 }}>
-            Frame slider preview
+            {tx({ en: "Frame slider preview", de: "Vorschau der Bildfolge" })}
           </span>
           <span
             className="px-1.5 py-0.5 rounded-xs"
@@ -261,7 +263,7 @@ function AIGenerationIllustration() {
               fontWeight: 600,
             }}
           >
-            Clockwise
+            {tx({ en: "Clockwise", de: "Im Uhrzeigersinn" })}
           </span>
         </div>
 
@@ -278,7 +280,7 @@ function AIGenerationIllustration() {
             >
               <Image
                 src={`/prodspin-pictures/${i}.webp`}
-                alt={`Generated frame ${i}`}
+                alt={tx({ en: `Generated frame ${i}`, de: `Generiertes Bild ${i}` })}
                 fill
                 sizes="40px"
                 className="object-cover"
@@ -289,7 +291,7 @@ function AIGenerationIllustration() {
 
         <div className="flex items-center justify-between">
           <span style={{ fontSize: 7.5, color: "#9ca3af" }}>
-            16 of 16 frames ready
+            {tx({ en: "16 of 16 frames ready", de: "16 von 16 Bildern fertig" })}
           </span>
           <span
             className="px-2 py-1 rounded-xs"
@@ -300,7 +302,7 @@ function AIGenerationIllustration() {
               fontWeight: 700,
             }}
           >
-            View on Product Page
+            {tx({ en: "View on Product Page", de: "Auf Produktseite ansehen" })}
           </span>
         </div>
       </div>
@@ -314,20 +316,21 @@ function AIGenerationIllustration() {
    viewer with Start / Front frame markers.
 ────────────────────────────────────────── */
 function SpinViewerIllustration() {
+  const tx = useTx();
   const products = [
-    { name: "Blue Silk Tuxedo", file: "Blue Silk Tuxedo.webp", added: true },
-    { name: "Snowboard", file: "Snowboard.webp", added: true },
+    { name: { en: "Blue Silk Tuxedo", de: "Smoking aus blauer Seide" }, file: "Blue Silk Tuxedo.webp", added: true },
+    { name: { en: "Snowboard", de: "Snowboard" }, file: "Snowboard.webp", added: true },
     {
-      name: "EWS Red and Gold Locomotive",
+      name: { en: "EWS Red and Gold Locomotive", de: "EWS-Lokomotive in Rot und Gold" },
       file: "EWS Red and Gold Locomotive.webp",
       added: true,
     },
     {
-      name: "Olive Green Jacket",
+      name: { en: "Olive Green Jacket", de: "Olivgrüne Jacke" },
       file: "Olive Green Jacket.webp",
       added: false,
     },
-    { name: "LED High Tops", file: "LED High Tops.webp", added: false },
+    { name: { en: "LED High Tops", de: "LED-High-Tops" }, file: "LED High Tops.webp", added: false },
   ];
 
   return (
@@ -371,11 +374,10 @@ function SpinViewerIllustration() {
         {/* Page heading */}
         <div>
           <div style={{ fontSize: 10, color: "#111827", fontWeight: 700 }}>
-            Add 360° spin to your product
+            {tx({ en: "Add 360° spin to your product", de: "360°-Ansicht zum Produkt hinzufügen" })}
           </div>
           <div style={{ fontSize: 6.5, color: "#9ca3af", marginTop: 1 }}>
-            Use ProductSpin AI to make your products more engaging for
-            customers.
+            {tx({ en: "Use ProductSpin AI to make your products more engaging for customers.", de: "Machen Sie Ihre Produkte mit ProductSpin AI für Kunden interessanter." })}
           </div>
         </div>
 
@@ -392,7 +394,7 @@ function SpinViewerIllustration() {
             }}
           >
             <span style={{ fontSize: 6.5, color: "#9ca3af", lineHeight: 1 }}>
-              Filter items
+              {tx({ en: "Filter items", de: "Artikel filtern" })}
             </span>
           </div>
           <div
@@ -406,7 +408,7 @@ function SpinViewerIllustration() {
             }}
           >
             <span style={{ fontSize: 6, color: "#6b7280", lineHeight: 1 }}>
-              360° spin
+              {tx({ en: "360° spin", de: "360°-Ansicht" })}
             </span>
           </div>
         </div>
@@ -418,7 +420,7 @@ function SpinViewerIllustration() {
         >
           {products.map((p, i) => (
             <div
-              key={p.name}
+              key={p.file}
               className="flex items-center justify-between gap-2 px-2 py-1"
               style={{
                 borderBottom:
@@ -432,7 +434,7 @@ function SpinViewerIllustration() {
                 >
                   <Image
                     src={encodeURI(`/prodspin-pictures/${p.file}`)}
-                    alt={p.name}
+                    alt={tx(p.name)}
                     fill
                     sizes="16px"
                     className="object-cover"
@@ -442,7 +444,7 @@ function SpinViewerIllustration() {
                   className="truncate"
                   style={{ fontSize: 7.5, color: "#111827", fontWeight: 500 }}
                 >
-                  {p.name}
+                  {tx(p.name)}
                 </span>
               </div>
               {p.added ? (
@@ -456,7 +458,7 @@ function SpinViewerIllustration() {
                     fontWeight: 600,
                   }}
                 >
-                  Manage 360° Product
+                  {tx({ en: "Manage 360° Product", de: "360°-Produkt verwalten" })}
                 </span>
               ) : (
                 <span
@@ -468,7 +470,7 @@ function SpinViewerIllustration() {
                     fontWeight: 600,
                   }}
                 >
-                  Add 360° Product
+                  {tx({ en: "Add 360° Product", de: "360°-Produkt hinzufügen" })}
                 </span>
               )}
             </div>
@@ -476,7 +478,7 @@ function SpinViewerIllustration() {
         </div>
 
         <span style={{ fontSize: 6.5, color: "#9ca3af", textAlign: "center" }}>
-          Showing 1–10 of 24 products
+          {tx({ en: "Showing 1–10 of 24 products", de: "1–10 von 24 Produkten" })}
         </span>
       </div>
     </div>
@@ -489,17 +491,18 @@ function SpinViewerIllustration() {
    "Top Products by Spin Views" list.
 ────────────────────────────────────────── */
 function AnalyticsIllustration() {
+  const tx = useTx();
   const stats = [
-    { label: "Products with 360°", value: "24" },
-    { label: "Spin Views", value: "1,204" },
-    { label: "Interaction Rate", value: "68%" },
-    { label: "Tokens Used", value: "340" },
+    { label: { en: "Products with 360°", de: "Produkte mit 360°" }, value: { en: "24", de: "24" } },
+    { label: { en: "Spin Views", de: "360°-Aufrufe" }, value: { en: "1,204", de: "1.204" } },
+    { label: { en: "Interaction Rate", de: "Interaktionsrate" }, value: { en: "68%", de: "68 %" } },
+    { label: { en: "Tokens Used", de: "Verbrauchte Token" }, value: { en: "340", de: "340" } },
   ];
 
   const topProducts = [
-    { rank: 1, name: "Leather Sneaker", views: "312", rate: "92%" },
-    { rank: 2, name: "Ceramic Mug", views: "190", rate: "81%" },
-    { rank: 3, name: "Canvas Tote", views: "144", rate: "77%" },
+    { rank: 1, name: { en: "Leather Sneaker", de: "Leder-Sneaker" }, views: "312", rate: { en: "92%", de: "92 %" } },
+    { rank: 2, name: { en: "Ceramic Mug", de: "Keramikbecher" }, views: "190", rate: { en: "81%", de: "81 %" } },
+    { rank: 3, name: { en: "Canvas Tote", de: "Stofftasche" }, views: "144", rate: { en: "77%", de: "77 %" } },
   ];
 
   return (
@@ -543,7 +546,7 @@ function AnalyticsIllustration() {
         {/* Page title */}
         <div className="flex items-center justify-between">
           <span style={{ fontSize: 10.5, color: "#111827", fontWeight: 700 }}>
-            Analytics
+            {tx({ en: "Analytics", de: "Analytics" })}
           </span>
           <span
             className="px-1.5 py-0.5 rounded-xs"
@@ -555,7 +558,7 @@ function AnalyticsIllustration() {
               fontWeight: 600,
             }}
           >
-            This month
+            {tx({ en: "This month", de: "Dieser Monat" })}
           </span>
         </div>
 
@@ -563,15 +566,15 @@ function AnalyticsIllustration() {
         <div className="grid grid-cols-2 gap-1.5">
           {stats.map((s) => (
             <div
-              key={s.label}
+              key={s.label.en}
               className="rounded-xs px-2 py-1.5"
               style={{ background: "#fff", border: "1px solid #e5e7eb" }}
             >
               <div style={{ fontSize: 12, color: "#111827", fontWeight: 700 }}>
-                {s.value}
+                {tx(s.value)}
               </div>
               <div style={{ fontSize: 7, color: "#9ca3af", fontWeight: 500 }}>
-                {s.label}
+                {tx(s.label)}
               </div>
             </div>
           ))}
@@ -587,7 +590,7 @@ function AnalyticsIllustration() {
             style={{ borderBottom: "1px solid #f3f4f6" }}
           >
             <span style={{ fontSize: 8, color: "#374151", fontWeight: 700 }}>
-              Top Products by Spin Views
+              {tx({ en: "Top Products by Spin Views", de: "Top-Produkte nach 360°-Aufrufen" })}
             </span>
           </div>
           <div className="flex-1 flex flex-col justify-center gap-1.5 px-2 py-1">
@@ -604,12 +607,12 @@ function AnalyticsIllustration() {
                     className="truncate"
                     style={{ fontSize: 8.5, color: "#111827", fontWeight: 500 }}
                   >
-                    {p.name}
+                    {tx(p.name)}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span style={{ fontSize: 7.5, color: "#6b7280" }}>
-                    {p.views} views
+                    {p.views} {tx({ en: "views", de: "Aufrufe" })}
                   </span>
                   <span
                     className="px-1.5 py-0.5 rounded-xs"
@@ -620,7 +623,7 @@ function AnalyticsIllustration() {
                       fontWeight: 700,
                     }}
                   >
-                    {p.rate}
+                    {tx(p.rate)}
                   </span>
                 </div>
               </div>

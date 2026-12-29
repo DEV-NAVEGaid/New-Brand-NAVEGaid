@@ -4,20 +4,35 @@ import { useState, useCallback } from "react";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useTx } from "../_lib/locale";
+
+const PAGE_PATHS = { en: "/plugins/productspin-ai", de: "/de/plugins/productspin-ai" };
 
 const NAV_LINKS = [
-  { href: "#preview", label: "Product" },
-  { href: "#features", label: "Features" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#demo", label: "How it works" },
+  { href: "#preview", label: { en: "Product", de: "Produkt" } },
+  { href: "#features", label: { en: "Features", de: "Funktionen" } },
+  { href: "#pricing", label: { en: "Pricing", de: "Preise" } },
+  { href: "#demo", label: { en: "How it works", de: "So funktioniert es" } },
   {
     href: "https://doc.navegaid.com/productspin-ai-360",
-    label: "Documentation",
+    label: { en: "Documentation", de: "Dokumentation" },
     external: true,
   },
 ];
 
+/** Each language is its own root layout, so the switch is a full page load. */
+function LanguageLink({ className }: { className: string }) {
+  const tx = useTx();
+  const other = tx({ en: "de", de: "en" } as const);
+  return (
+    <a href={PAGE_PATHS[other]} hrefLang={other} lang={other} className={className}>
+      {tx({ en: "Deutsch", de: "English" })}
+    </a>
+  );
+}
+
 export default function ProdspinHeader() {
+  const tx = useTx();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = useCallback(
@@ -40,7 +55,7 @@ export default function ProdspinHeader() {
       <div className="w-full max-w-[1200px] bg-white/97 rounded-xs shadow-xs border border-gray-200 px-4 sm:px-6 py-3 flex items-center justify-between">
         {/* Logo */}
         <Link
-          href="/plugins/productspin-ai"
+          href={tx(PAGE_PATHS)}
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -65,7 +80,7 @@ export default function ProdspinHeader() {
           className="lg:hidden text-black ml-auto"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-expanded={mobileOpen}
-          aria-label="Toggle menu"
+          aria-label={tx({ en: "Toggle menu", de: "Menü öffnen oder schließen" })}
         >
           {mobileOpen ? (
             <X className="w-6 h-6" />
@@ -85,7 +100,7 @@ export default function ProdspinHeader() {
                 rel="noopener noreferrer"
                 className="text-sm font-medium text-gray-600 transition-colors duration-200 hover:text-black font-geist"
               >
-                {link.label}
+                {tx(link.label)}
               </a>
             ) : (
               <a
@@ -94,14 +109,15 @@ export default function ProdspinHeader() {
                 onClick={(e) => handleNavClick(e, link.href)}
                 className="text-sm font-medium text-gray-600 transition-colors duration-200 hover:text-black font-geist"
               >
-                {link.label}
+                {tx(link.label)}
               </a>
             ),
           )}
         </div>
 
         {/* Right Desktop CTA */}
-        <div className="hidden lg:flex shrink-0">
+        <div className="hidden lg:flex shrink-0 items-center gap-5">
+          <LanguageLink className="text-sm font-medium text-gray-600 transition-colors duration-200 hover:text-black font-geist" />
           <a
             href="https://apps.shopify.com/prodspin"
             target="_blank"
@@ -115,7 +131,7 @@ export default function ProdspinHeader() {
               height={14}
               className="w-3.5 h-3.5 invert"
             />
-            Get started
+            {tx({ en: "Get started", de: "Jetzt starten" })}
           </a>
         </div>
       </div>
@@ -133,7 +149,7 @@ export default function ProdspinHeader() {
                 onClick={() => setMobileOpen(false)}
                 className="block py-3 px-4 text-gray-700 hover:bg-gray-100 rounded-xs font-geist"
               >
-                {link.label}
+                {tx(link.label)}
               </a>
             ) : (
               <a
@@ -142,10 +158,11 @@ export default function ProdspinHeader() {
                 onClick={(e) => handleNavClick(e, link.href)}
                 className="block py-3 px-4 text-gray-700 hover:bg-gray-100 rounded-xs font-geist"
               >
-                {link.label}
+                {tx(link.label)}
               </a>
             ),
           )}
+          <LanguageLink className="block py-3 px-4 text-gray-700 hover:bg-gray-100 rounded-xs font-geist" />
           <a
             href="https://apps.shopify.com/prodspin"
             target="_blank"
@@ -159,7 +176,7 @@ export default function ProdspinHeader() {
               height={14}
               className="w-3.5 h-3.5 invert"
             />
-            Get started
+            {tx({ en: "Get started", de: "Jetzt starten" })}
           </a>
         </div>
       )}

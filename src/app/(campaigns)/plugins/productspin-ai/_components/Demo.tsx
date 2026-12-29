@@ -18,28 +18,29 @@ import { useInView } from "@/lib/hooks/useInView";
 import { cn } from "@/lib/utils/cn";
 import { useAccordion } from "@/lib/hooks/useAccordion";
 import { useIsDesktop } from "@/lib/hooks/useIsDesktop";
+import { useTx, type Copy } from "../_lib/locale";
 
 interface DemoProduct {
   /** Label shown above the viewer itself (describes the interaction mode, not the product). */
-  name: string;
+  name: Copy;
   /** Storefront-style product name shown in the info panel, e.g. what a shopper would see on a PDP. */
-  productName: string;
-  price: string;
-  description: string;
-  details: string;
-  materials: string;
+  productName: Copy;
+  price: Copy;
+  description: Copy;
+  details: Copy;
+  materials: Copy;
   /** Ordered list of 360° spin frame image URLs. Empty until real product photography is added. */
   frames: string[];
 }
 
 /** Identical across every demo category — shown as the last accordion row in the info panel. */
 const SHIPPING_RETURNS =
-  "Free shipping on orders over $50. Easy 30-day returns. If it's not right, send it back for a full refund.";
+  { en: "Free shipping on orders over $50. Easy 30-day returns. If it's not right, send it back for a full refund.", de: "Kostenloser Versand ab 50 $. 30 Tage Rückgabe. Passt etwas nicht, schicken Sie es zurück und erhalten den vollen Preis erstattet." };
 
 interface DemoCategory {
   icon: typeof Shirt;
-  title: string;
-  description: string;
+  title: Copy;
+  description: Copy;
   accent: string;
   gradient: string;
   products: DemoProduct[];
@@ -57,84 +58,84 @@ function buildFrames(folder: string, prefix: string, count: number) {
 const demoCategories: DemoCategory[] = [
   {
     icon: Shirt,
-    title: "Fashion & apparel",
+    title: { en: "Fashion & apparel", de: "Mode & Bekleidung" },
     description:
-      "Let shoppers spin garments 360° to see fit and detail from every angle.",
+      { en: "Let shoppers spin garments 360° to see fit and detail from every angle.", de: "Ihre Kunden drehen Kleidungsstücke um 360° und sehen Passform und Details aus jedem Winkel." },
     accent: "#10b981",
     gradient: "linear-gradient(135deg, #10b981, #14b8a6)",
     products: [
       {
-        name: "Manual Spin Demo Product",
-        productName: "Everyday Court Sneakers",
-        price: "$79.00",
+        name: { en: "Manual Spin Demo Product", de: "Demo: Produkt selbst drehen" },
+        productName: { en: "Everyday Court Sneakers", de: "Court-Sneaker für jeden Tag" },
+        price: { en: "$79.00", de: "79,00 $" },
         description:
-          "A low-profile court sneaker with a cushioned sole and breathable upper, built for all-day wear.",
+          { en: "A low-profile court sneaker with a cushioned sole and breathable upper, built for all-day wear.", de: "Flacher Court-Sneaker mit gedämpfter Sohle und atmungsaktivem Obermaterial, gemacht für den ganzen Tag." },
         details:
-          "Low-profile court sneaker featuring a cushioned midsole and a breathable knit upper. Durable rubber outsole grips on any surface.",
-        materials: "Knit textile upper, EVA foam midsole, rubber outsole.",
+          { en: "Low-profile court sneaker featuring a cushioned midsole and a breathable knit upper. Durable rubber outsole grips on any surface.", de: "Flacher Court-Sneaker mit gedämpfter Zwischensohle und atmungsaktivem Strick-Obermaterial. Die robuste Gummisohle hält auf jedem Untergrund." },
+        materials: { en: "Knit textile upper, EVA foam midsole, rubber outsole.", de: "Obermaterial aus Strick, Zwischensohle aus EVA-Schaum, Laufsohle aus Gummi." },
         frames: buildFrames("Fashion and Apparel", "FA", 17),
       },
     ],
   },
   {
     icon: Sofa,
-    title: "Furniture & home goods",
+    title: { en: "Furniture & home goods", de: "Möbel & Wohnen" },
     description:
-      "Show scale and craftsmanship with interactive spins instead of static photos.",
+      { en: "Show scale and craftsmanship with interactive spins instead of static photos.", de: "Zeigen Sie Größe und Verarbeitung mit interaktiven Ansichten statt mit statischen Fotos." },
     accent: "#3b82f6",
     gradient: "linear-gradient(135deg, #3b82f6, #06b6d4)",
     products: [
       {
-        name: "Manual Spin Demo Product",
-        productName: "Modular Storage Shelf",
-        price: "$189.00",
+        name: { en: "Manual Spin Demo Product", de: "Demo: Produkt selbst drehen" },
+        productName: { en: "Modular Storage Shelf", de: "Modulares Aufbewahrungsregal" },
+        price: { en: "$189.00", de: "189,00 $" },
         description:
-          "An open-frame storage shelf with a removable fabric bin keeps everyday clutter organized and in reach.",
+          { en: "An open-frame storage shelf with a removable fabric bin keeps everyday clutter organized and in reach.", de: "Offenes Regal mit herausnehmbarer Stoffbox, das Alltagsdinge ordentlich und griffbereit hält." },
         details:
-          "Open-frame shelving unit with a slot-in fabric storage bin. Stackable and modular, so it scales from a single cube to a full shelving wall.",
-        materials: "Powder-coated steel frame, woven fabric storage bin.",
+          { en: "Open-frame shelving unit with a slot-in fabric storage bin. Stackable and modular, so it scales from a single cube to a full shelving wall.", de: "Offenes Regal mit einschiebbarer Stoffbox. Stapelbar und modular, vom einzelnen Würfel bis zur ganzen Regalwand." },
+        materials: { en: "Powder-coated steel frame, woven fabric storage bin.", de: "Pulverbeschichteter Stahlrahmen, Box aus Webstoff." },
         frames: buildFrames("Furniture & Home Goods", "FG", 17),
       },
     ],
   },
   {
     icon: Gamepad2,
-    title: "Toys & gadgets",
+    title: { en: "Toys & gadgets", de: "Spielzeug & Gadgets" },
     description:
-      "Showcase moving parts, textures, and playful details from every angle.",
+      { en: "Showcase moving parts, textures, and playful details from every angle.", de: "Zeigen Sie bewegliche Teile, Oberflächen und verspielte Details aus jedem Winkel." },
     accent: "#6366f1",
     gradient: "linear-gradient(135deg, #6366f1, #8b5cf6)",
     products: [
       {
-        name: "Manual Spin Demo Product",
-        productName: "Collectible Vinyl Figure",
-        price: "$24.99",
+        name: { en: "Manual Spin Demo Product", de: "Demo: Produkt selbst drehen" },
+        productName: { en: "Collectible Vinyl Figure", de: "Vinyl-Sammelfigur" },
+        price: { en: "$24.99", de: "24,99 $" },
         description:
-          "A hand-painted collectible with fine detail work and a weighted display base, shelf-ready for collectors and gift-givers alike.",
+          { en: "A hand-painted collectible with fine detail work and a weighted display base, shelf-ready for collectors and gift-givers alike.", de: "Handbemalte Sammelfigur mit feinen Details und beschwertem Sockel, für Sammler und zum Verschenken." },
         details:
-          "Hand-painted collectible figure featuring fine detail work and a weighted display base that keeps it steady on any shelf.",
-        materials: "PVC vinyl, non-toxic paint, weighted resin base.",
+          { en: "Hand-painted collectible figure featuring fine detail work and a weighted display base that keeps it steady on any shelf.", de: "Handbemalte Sammelfigur mit feinen Details und einem beschwerten Sockel, der ihr auf jedem Regal Halt gibt." },
+        materials: { en: "PVC vinyl, non-toxic paint, weighted resin base.", de: "PVC-Vinyl, ungiftige Farbe, beschwerter Sockel aus Kunstharz." },
         frames: buildFrames("Toys & Gadget", "TG", 17),
       },
     ],
   },
   {
     icon: Gem,
-    title: "Jewelry & accessories",
+    title: { en: "Jewelry & accessories", de: "Schmuck & Accessoires" },
     description:
-      "Generate polished AI product shots without a professional photo studio.",
+      { en: "Generate polished AI product shots without a professional photo studio.", de: "Erstellen Sie hochwertige KI-Produktbilder ohne professionelles Fotostudio." },
     accent: "#f97316",
     gradient: "linear-gradient(135deg, #f97316, #ef4444)",
     products: [
       {
-        name: "Manual Spin Demo Product",
-        productName: "Green Opal Pendant Necklace",
-        price: "$79.00",
+        name: { en: "Manual Spin Demo Product", de: "Demo: Produkt selbst drehen" },
+        productName: { en: "Green Opal Pendant Necklace", de: "Halskette mit grünem Opal-Anhänger" },
+        price: { en: "$79.00", de: "79,00 $" },
         description:
-          "A gold-plated pendant necklace set with a genuine green opal, a polished statement piece with a delicate chain.",
+          { en: "A gold-plated pendant necklace set with a genuine green opal, a polished statement piece with a delicate chain.", de: "Vergoldete Halskette mit echtem grünem Opal: ein edler Blickfang an einer feinen Kette." },
         details:
-          "Gold-plated pendant necklace featuring a genuine green opal stone in a halo setting, on a fine cable chain with a lobster clasp.",
-        materials: "Gold-plated brass setting and chain, genuine opal stone.",
+          { en: "Gold-plated pendant necklace featuring a genuine green opal stone in a halo setting, on a fine cable chain with a lobster clasp.", de: "Vergoldete Halskette mit einem echten grünen Opal in Halo-Fassung, an einer feinen Ankerkette mit Karabinerverschluss." },
+        materials: { en: "Gold-plated brass setting and chain, genuine opal stone.", de: "Fassung und Kette aus vergoldetem Messing, echter Opal." },
         frames: buildFrames("Jewelry & Accesories", "JA", 17),
       },
     ],
@@ -142,6 +143,7 @@ const demoCategories: DemoCategory[] = [
 ];
 
 export default function ProdspinDemo() {
+  const tx = useTx();
   const sectionRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const prevActiveIndexRef = useRef(0);
@@ -274,15 +276,13 @@ export default function ProdspinDemo() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            See ProductSpin AI in action
+            {tx({ en: "See ProductSpin AI in action", de: "ProductSpin AI in Aktion" })}
           </h2>
           <p
             className="section-desc text-gray-600 max-w-2xl mx-auto font-geist"
             style={{ fontWeight: 400 }}
           >
-            Pick a category below, then move your cursor over the product or
-            swipe on mobile to spin it 360° and explore the interactive viewer
-            your shoppers will see.
+            {tx({ en: "Pick a category below, then move your cursor over the product or swipe on mobile to spin it 360° and explore the interactive viewer your shoppers will see.", de: "Wählen Sie eine Kategorie und bewegen Sie den Mauszeiger über das Produkt oder wischen Sie auf dem Smartphone. So drehen Sie es um 360° und sehen die Ansicht, die auch Ihre Kunden sehen." })}
           </p>
         </div>
 
@@ -290,7 +290,7 @@ export default function ProdspinDemo() {
           <div
             data-demo-tabs
             role="tablist"
-            aria-label="Product categories"
+            aria-label={tx({ en: "Product categories", de: "Produktkategorien" })}
             aria-orientation="vertical"
             className="flex flex-col gap-3"
           >
@@ -298,7 +298,7 @@ export default function ProdspinDemo() {
               const isActive = index === activeIndex;
               return (
                 <div
-                  key={category.title}
+                  key={category.title.en}
                   role="tab"
                   aria-selected={isActive}
                   tabIndex={isActive ? 0 : -1}
@@ -342,14 +342,14 @@ export default function ProdspinDemo() {
                         className="block text-base text-bgDark font-geist"
                         style={{ fontWeight: 600 }}
                       >
-                        {category.title}
+                        {tx(category.title)}
                       </span>
                       {isActive && (
                         <p
                           className="text-gray-600 text-sm mt-1 font-geist"
                           style={{ fontWeight: 400 }}
                         >
-                          {category.description}
+                          {tx(category.description)}
                         </p>
                       )}
                     </div>
@@ -363,7 +363,7 @@ export default function ProdspinDemo() {
             data-demo-panel
             ref={panelRef}
             role="tabpanel"
-            aria-label={activeCategory.title}
+            aria-label={tx(activeCategory.title)}
             className="bg-white rounded-xs border border-gray-200 p-6 md:p-8 scroll-mt-24"
           >
             <div className="flex flex-col xl:flex-row xl:items-start gap-8 xl:gap-10">
@@ -373,7 +373,7 @@ export default function ProdspinDemo() {
                     className="text-bgDark font-geist"
                     style={{ fontWeight: 600, fontSize: 16 }}
                   >
-                    {activeProduct.name}
+                    {tx(activeProduct.name)}
                   </h3>
                   <div className="flex items-center gap-1.5 text-teal-600">
                     <RotateCw size={14} />
@@ -381,7 +381,7 @@ export default function ProdspinDemo() {
                       className="text-xs font-geist"
                       style={{ fontWeight: 600 }}
                     >
-                      Hover or drag to rotate
+                      {tx({ en: "Hover or drag to rotate", de: "Zum Drehen ziehen" })}
                     </span>
                   </div>
                 </div>
@@ -397,7 +397,7 @@ export default function ProdspinDemo() {
                       {activeProduct.frames.length > 0 ? (
                         <Spin360Viewer
                           frames={activeProduct.frames}
-                          alt={`${activeProduct.name} — ${activeCategory.title}`}
+                          alt={`${tx(activeProduct.name)} — ${tx(activeCategory.title)}`}
                         />
                       ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-gray-400">
@@ -406,7 +406,7 @@ export default function ProdspinDemo() {
                             className="text-xs font-geist"
                             style={{ fontWeight: 500 }}
                           >
-                            Spin demo images coming soon
+                            {tx({ en: "Spin demo images coming soon", de: "Demobilder folgen in Kürze" })}
                           </span>
                         </div>
                       )}
@@ -418,8 +418,7 @@ export default function ProdspinDemo() {
                   className="mt-3 text-xs text-gray-500 font-geist text-center xl:text-left"
                   style={{ fontWeight: 400 }}
                 >
-                  This is an interactive demo. Hover over the product on desktop
-                  or tap and drag on mobile to see it spin 360°.
+                  {tx({ en: "This is an interactive demo. Hover over the product on desktop or tap and drag on mobile to see it spin 360°.", de: "Dies ist eine interaktive Demo. Fahren Sie am Desktop mit der Maus über das Produkt oder tippen und ziehen Sie auf dem Smartphone, um es um 360° zu drehen." })}
                 </p>
               </div>
 
@@ -433,10 +432,11 @@ export default function ProdspinDemo() {
 }
 
 function ProductInfoPanel({ product }: { product: DemoProduct }) {
+  const tx = useTx();
   const sections = [
-    { title: "Product Details", content: product.details },
-    { title: "Materials", content: product.materials },
-    { title: "Shipping & Returns", content: SHIPPING_RETURNS },
+    { title: { en: "Product Details", de: "Produktdetails" }, content: product.details },
+    { title: { en: "Materials", de: "Material" }, content: product.materials },
+    { title: { en: "Shipping & Returns", de: "Versand & Rückgabe" }, content: SHIPPING_RETURNS },
   ];
 
   return (
@@ -445,19 +445,19 @@ function ProductInfoPanel({ product }: { product: DemoProduct }) {
         className="text-bgDark font-geist"
         style={{ fontWeight: 700, fontSize: 18 }}
       >
-        {product.productName}
+        {tx(product.productName)}
       </h4>
       <p
         className="mt-1 text-gray-400 font-geist"
         style={{ fontWeight: 700, fontSize: 18 }}
       >
-        {product.price}
+        {tx(product.price)}
       </p>
       <p
         className="mt-3 text-sm text-gray-600 font-geist leading-relaxed"
         style={{ fontWeight: 400 }}
       >
-        {product.description}
+        {tx(product.description)}
       </p>
 
       <button
@@ -467,15 +467,15 @@ function ProductInfoPanel({ product }: { product: DemoProduct }) {
         style={{ fontWeight: 600 }}
       >
         <ShoppingCart size={16} />
-        Add to Cart
+        {tx({ en: "Add to Cart", de: "In den Warenkorb" })}
       </button>
 
       <div className="mt-6 divide-y divide-gray-100 border-t border-gray-100">
         {sections.map((section) => (
           <AccordionRow
-            key={section.title}
-            title={section.title}
-            content={section.content}
+            key={section.title.en}
+            title={tx(section.title)}
+            content={tx(section.content)}
           />
         ))}
       </div>
@@ -515,11 +515,12 @@ function AccordionRow({ title, content }: { title: string; content: string }) {
 }
 
 function LoadingIndicator() {
+  const tx = useTx();
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-gray-400">
       <Loader2 className="w-8 h-8 animate-spin text-teal-500" />
       <span className="text-xs font-geist" style={{ fontWeight: 500 }}>
-        Loading 360° demo...
+        {tx({ en: "Loading 360° demo...", de: "360°-Demo wird geladen …" })}
       </span>
     </div>
   );

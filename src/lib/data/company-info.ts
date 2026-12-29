@@ -286,10 +286,10 @@ const TEAM: TeamMemberFact[] = [
   },
   {
     name: "Faiz",
-    roleEn: "UI/UX Designer & Frontend Developer",
-    roleDe: "UI/UX-Design & Frontend-Entwicklung",
-    shortBioEn: "Designs interfaces and builds them in code.",
-    shortBioDe: "Gestaltet Oberflächen und setzt sie in Code um.",
+    roleEn: "Frontend Developer",
+    roleDe: "Frontend-Entwicklung",
+    shortBioEn: "Builds the interfaces of our stores and apps.",
+    shortBioDe: "Entwickelt die Oberflächen unserer Shops und Apps.",
   },
 ];
 
@@ -431,7 +431,7 @@ export function getSeoAndApps(locale: PromptLocale): string {
   const seo = (locale === "de" ? deMessages : enMessages).SeoPackagePage;
   const plans = SEO_PLANS.map((plan) => {
     const copy = seo.plans[plan.id];
-    return `  - ${copy.name}: ${formatEuro(plan.price, locale)}/${locale === "de" ? "Monat" : "month"}, ${plan.hours} h — ${copy.features.join("; ")}`;
+    return `  - ${copy.name}: ${formatEuro(plan.price, locale)}/${locale === "de" ? "Monat" : "month"}, ${copy.hours} — ${copy.features.join("; ")}`;
   });
   const seoUrl = `${SITE}/${locale}/seo-package`;
   const optimizerUrl = `${SITE}/${locale}/apps/product-optimizer`;

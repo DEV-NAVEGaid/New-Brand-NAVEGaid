@@ -5,31 +5,33 @@ import { Puzzle, Upload, Sparkles, Rocket } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
 import { useInView } from "@/lib/hooks/useInView";
+import { useTx } from "../_lib/locale";
 
 const steps = [
   {
     icon: Puzzle,
-    title: "Enable it in your theme",
-    description: "Turn on ProductSpin AI as an app embed in your Online Store 2.0 theme.",
+    title: { en: "Enable it in your theme", de: "Im Theme aktivieren" },
+    description: { en: "Turn on ProductSpin AI as an app embed in your Online Store 2.0 theme.", de: "Schalten Sie ProductSpin AI als App-Einbettung in Ihrem Online-Store-2.0-Theme ein." },
   },
   {
     icon: Upload,
-    title: "Add your product",
-    description: "Select a product from your Shopify store to set up a 360° spin or AI images.",
+    title: { en: "Add your product", de: "Produkt hinzufügen" },
+    description: { en: "Select a product from your Shopify store to set up a 360° spin or AI images.", de: "Wählen Sie ein Produkt aus Ihrem Shopify-Shop, um eine 360°-Ansicht oder KI-Bilder einzurichten." },
   },
   {
     icon: Sparkles,
-    title: "Upload or generate",
-    description: "Upload your existing photos for a 360° spin, or use tokens to generate images with AI.",
+    title: { en: "Upload or generate", de: "Hochladen oder generieren" },
+    description: { en: "Upload your existing photos for a 360° spin, or use tokens to generate images with AI.", de: "Laden Sie vorhandene Fotos für eine 360°-Ansicht hoch oder generieren Sie Bilder per KI mit Token." },
   },
   {
     icon: Rocket,
-    title: "Publish to your storefront",
-    description: "Once you're happy with the result, publish it directly to your product page.",
+    title: { en: "Publish to your storefront", de: "Im Shop veröffentlichen" },
+    description: { en: "Once you're happy with the result, publish it directly to your product page.", de: "Gefällt Ihnen das Ergebnis, veröffentlichen Sie es direkt auf Ihrer Produktseite." },
   },
 ];
 
 export default function ProdspinHowItWorks() {
+  const tx = useTx();
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: inViewRef, inView } = useInView({ threshold: 0.15, triggerOnce: true });
 
@@ -65,7 +67,7 @@ export default function ProdspinHowItWorks() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            Get started in 4 steps
+            {tx({ en: "Get started in 4 steps", de: "In 4 Schritten startklar" })}
           </h2>
         </div>
 
@@ -79,10 +81,10 @@ export default function ProdspinHowItWorks() {
                 className="text-xl text-bgDark mb-3 font-geist"
                 style={{ fontWeight: 600 }}
               >
-                {step.title}
+                {tx(step.title)}
               </h3>
               <p className="text-gray-600 font-geist" style={{ fontWeight: 400 }}>
-                {step.description}
+                {tx(step.description)}
               </p>
             </div>
           ))}
