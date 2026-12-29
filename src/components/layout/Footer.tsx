@@ -206,7 +206,7 @@ export default function Footer() {
             href={CAREER_HREF}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 font-geist text-sm text-gray-600"
+            className="group inline-flex items-center gap-2 max-lg:min-h-11 font-geist text-sm text-gray-600"
           >
             <span className="relative flex size-2" aria-hidden>
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-accentBlue opacity-60" />
@@ -285,14 +285,14 @@ export default function Footer() {
               {footerColumns.map((column) => (
                 <div key={column.titleKey}>
                   <h3 className={columnHeadingClass}>{t(column.titleKey)}</h3>
-                  <ul className="space-y-3.5">
+                  <ul className="lg:space-y-3.5">
                     {column.links.map((link) => {
                       const Icon = link.icon;
                       return (
                         <li key={link.href + link.labelKey}>
                           <FooterAnchor
                             link={link}
-                            className={`${linkClass} inline-flex max-w-full items-start gap-2.5`}
+                            className={`${linkClass} inline-flex max-w-full items-start gap-2.5 max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center`}
                           >
                             {Icon && (
                               <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-gray-500" />
@@ -308,14 +308,14 @@ export default function Footer() {
 
               <div>
                 <h3 className={columnHeadingClass}>{t("sections.social")}</h3>
-                <ul className="space-y-3.5">
+                <ul className="lg:space-y-3.5">
                   {socialLinks.map((social) => (
                     <li key={social.name}>
                       <a
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`${linkClass} inline-flex items-center gap-2.5`}
+                        className={`${linkClass} inline-flex items-center gap-2.5 max-lg:min-h-11`}
                       >
                         <span className="text-gray-500">{social.icon}</span>
                         {social.name}
@@ -356,12 +356,12 @@ export default function Footer() {
 
             {/* Legal + copyright */}
             <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:mt-auto lg:pt-12">
-              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              <ul className="flex flex-wrap gap-x-6 lg:gap-y-2">
                 {legalLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="font-geist text-xs text-gray-500 transition-colors duration-300 hover:text-bgDark"
+                      className="inline-flex items-center max-lg:min-h-11 max-lg:min-w-11 font-geist text-xs text-gray-500 transition-colors duration-300 hover:text-bgDark"
                     >
                       {t(link.labelKey)}
                     </Link>
@@ -371,7 +371,7 @@ export default function Footer() {
                   {/* CookieYes opens its settings from any element with this class. */}
                   <button
                     type="button"
-                    className="cky-banner-element cursor-pointer font-geist text-xs text-gray-500 transition-colors duration-300 hover:text-bgDark"
+                    className="cky-banner-element cursor-pointer max-lg:min-h-11 font-geist text-xs text-gray-500 transition-colors duration-300 hover:text-bgDark"
                   >
                     {t("links.cookieSettings")}
                   </button>

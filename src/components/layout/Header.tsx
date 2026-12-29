@@ -870,7 +870,7 @@ export default function Header() {
             </>
           )}
           <div className="relative flex h-[52px] items-center justify-between pl-1">
-            <Link href="/" className="relative block w-28 h-9" onClick={() => setIsMobileMenuOpen(false)}>
+            <Link href="/" className="relative block w-28 h-9 after:absolute after:-inset-y-1 after:inset-x-0" onClick={() => setIsMobileMenuOpen(false)}>
               <Image
                 src="/navegaid-ecommerce-agency-white-logo.svg"
                 alt="NAVEGaid"
@@ -890,7 +890,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={toggleMobileMenu}
-                className="-mr-1 p-2.5 [-webkit-tap-highlight-color:transparent]"
+                className="-mr-1 px-2.5 py-3 [-webkit-tap-highlight-color:transparent]"
                 aria-label={isMobileMenuOpen ? tA("closeMenu") : tA("openMenu")}
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-nav"
@@ -1021,11 +1021,11 @@ export default function Header() {
                         {/* The group's featured link (booking for Services, the hub page for
                             Free Tools), unless it only repeats one of the links above. */}
                         {showFeatured && (
-                          <li className="mt-2 border-t border-black/10 pt-3">
+                          <li className="mt-2 border-t border-black/10 pt-1">
                             <Link
                               href={item.featured.href}
                               onClick={close}
-                              className="flex items-center gap-1.5 px-1 font-geist text-[14px] text-bgDark underline-offset-4 active:underline"
+                              className="flex min-h-11 items-center gap-1.5 px-1 font-geist text-[14px] text-bgDark underline-offset-4 active:underline"
                             >
                               <span>{t(`featured.${item.labelKey}.title`)}</span>
                               <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />

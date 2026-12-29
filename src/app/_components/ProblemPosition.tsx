@@ -32,8 +32,8 @@ const VENDORS = [
 
 // AI agents first (AI-first positioning): the automate pillar takes the top/left slot.
 const PILLARS: (Spot & { key: "build" | "grow" | "automate"; icon: LucideIcon; color: string })[] = [
-  { key: "automate", d: [790, 110], m: [150, 832], icon: Bot, color: "#2f9e6e" },
-  { key: "build", d: [790, 400], m: [500, 896], icon: ShoppingBag, color: "#5162e8" },
+  { key: "automate", d: [790, 110], m: [120, 832], icon: Bot, color: "#2f9e6e" },
+  { key: "build", d: [790, 400], m: [455, 850], icon: ShoppingBag, color: "#5162e8" },
   { key: "grow", d: [790, 690], m: [850, 832], icon: Search, color: "#e8553f" },
 ];
 
@@ -356,7 +356,7 @@ export default function ProblemPosition() {
                   <Icon className="h-[1.25em] w-[1.25em] shrink-0" style={{ color }} strokeWidth={1.6} aria-hidden />
                   <span>
                     <span className="block whitespace-nowrap">{t(`position.pillars.${key}.title`)}</span>
-                    <span className="mt-0.5 block whitespace-nowrap font-mono text-[0.6em] uppercase tracking-[0.04em] text-[#6b6b6b]">
+                    <span className="mt-0.5 block max-w-[84px] font-mono text-[max(12px,0.6em)] leading-tight uppercase min-[360px]:max-w-none min-[360px]:whitespace-nowrap md:tracking-[0.04em] text-[#6b6b6b]">
                       {t(`position.pillars.${key}.caption`)}
                     </span>
                   </span>
