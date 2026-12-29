@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import CurrencySwitcher from "@/components/currency/CurrencySwitcher";
+import { THEMES_LAUNCHED } from "@/lib/themes/launch";
 import { ArrowRight, Bot, Code2, TrendingUp, Palette, type LucideIcon, Users, ArrowRightLeft, ScanSearch } from "lucide-react";
 
 // Name the site explicitly so each assistant searches the web instead of answering from memory.
@@ -54,7 +55,7 @@ const footerColumns: FooterColumn[] = [
       { labelKey: "links.shopifyMigration", href: "/services/shopify-migration", icon: ArrowRightLeft },
       { labelKey: "links.growthSeo", href: "/seo-package", icon: TrendingUp },
       { labelKey: "links.aiReadiness", href: "/services/ai-readiness-check", icon: ScanSearch },
-      { labelKey: "links.themes", href: "/our-shopify-themes", icon: Palette },
+      ...(THEMES_LAUNCHED ? [{ labelKey: "links.themes", href: "/our-shopify-themes", icon: Palette }] : []),
     ],
   },
   {
