@@ -1,7 +1,7 @@
 import { blogPosts } from "@/lib/data/blog";
 import { caseStudies } from "@/lib/data/caseStudies";
 import { SERVICES } from "@/lib/data/services";
-import { catalogThemes } from "@/lib/themes/launch";
+import { catalogThemes, THEMES_LAUNCHED } from "@/lib/themes/launch";
 import { getPublishedThemes, getThemeCategories } from "@/lib/themes/store";
 
 const BASE_URL = "https://www.navegaid.com";
@@ -16,7 +16,7 @@ const routes = [
   "/contact",
   "/blog",
   "/pricing",
-  "/our-shopify-themes",
+  ...(THEMES_LAUNCHED ? ["/our-shopify-themes"] : []),
   "/seo-package",
   ...SERVICES.map(({ slug }) => `/services/${slug}`),
   "/case-studies/diagnostic-tools-store-seo",

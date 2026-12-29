@@ -17,7 +17,6 @@
 - [Shopify migration](https://www.navegaid.com/en/services/shopify-migration): products, pages, images and SEO data moved between Shopify, WooCommerce, Wix and other platforms, in either direction, with a 301 redirect for every old address
 - [Hire Shopify developers](https://www.navegaid.com/en/services/hire-shopify-developers): fixed prices for new stores, theme changes, speed, apps and custom code
 - [AI readiness check](https://www.navegaid.com/en/services/ai-readiness-check): free report on whether ChatGPT, Gemini, Perplexity and Google's AI can read and recommend a store
-- [Shopify themes](https://www.navegaid.com/en/our-shopify-themes): our first Shopify 2.0 theme, in development with no launch date yet; leave an email to hear if and when it launches
 - [Free tools & apps](https://www.navegaid.com/en/apps): Shopify QA Scanner, Product Optimizer, Monitorly, ProductSpin AI
 - [Shopify QA Scanner](https://www.navegaid.com/en/apps/shopify-qa-scanner): free store audit for broken links, 404s, speed and SEO
 

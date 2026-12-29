@@ -1,7 +1,8 @@
 /**
- * Whether our own Shopify themes are on sale. While false, the catalog, the sitemap and the theme
- * redirects in next.config.ts all treat the site as having no themes, even if one is marked
- * "published" in the admin. Set to true on launch day.
+ * Whether our own Shopify themes are on sale. While false, every /our-shopify-themes page redirects
+ * to the homepage (next.config.ts) and the menu, footer and sitemap leave the section out, even if
+ * a theme is marked "published" in the admin. Set to true on launch day, and add the themes page
+ * back to public/llms.txt.
  */
 export const THEMES_LAUNCHED: boolean = false;
 

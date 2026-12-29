@@ -10,8 +10,9 @@ vi.mock("@/lib/themes/store", () => ({
 describe("sitemap", () => {
   it("lists theme pages only once the themes are launched", async () => {
     const xml = await (await GET()).text();
-    expect(xml).toContain("/en/our-shopify-themes</loc>");
+    expect(xml).toContain("/en/pricing</loc>");
     // Before the launch these addresses redirect, and a sitemap must not list redirects.
+    expect(xml.includes("/en/our-shopify-themes</loc>")).toBe(THEMES_LAUNCHED);
     expect(xml.includes("/our-shopify-themes/fluid-beauty")).toBe(THEMES_LAUNCHED);
     expect(xml.includes("/our-shopify-themes/category/luxury-beauty")).toBe(THEMES_LAUNCHED);
   });

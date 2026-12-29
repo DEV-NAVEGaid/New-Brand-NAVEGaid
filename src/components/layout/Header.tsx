@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useState, useRef, useEffect, useLayoutEffect, type CSSProperties, type FocusEvent } from "react";
 import PillCta from "@/components/ui/PillCta";
+import { THEMES_LAUNCHED } from "@/lib/themes/launch";
 import { parseLuminance } from "@/lib/utils/luminance";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ProgressiveBlur from "./ProgressiveBlur";
@@ -130,12 +131,16 @@ const navigationItems: NavItem[] = [
         icon: BookOpen,
         preview: "/article/shopify-vs-wordpress-vs-wix-vs-webflow-640w.webp",
       },
-      {
-        labelKey: "ourThemes",
-        href: "/our-shopify-themes",
-        icon: Palette,
-        preview: "/our-shopify-themes/home-beauty.jpg",
-      },
+      ...(THEMES_LAUNCHED
+        ? [
+            {
+              labelKey: "ourThemes" as const,
+              href: "/our-shopify-themes",
+              icon: Palette,
+              preview: "/our-shopify-themes/home-beauty.jpg",
+            },
+          ]
+        : []),
     ],
     featured: {
       image: "/article/ecommerce-website-no-sales-fix-640w.webp",

@@ -76,12 +76,11 @@ const nextConfig: NextConfig = {
         destination: "/apps/shopify-qa-scanner",
         permanent: true,
       },
-      // Theme pages that were live on the old site have nothing to show before the launch.
-      ...(THEMES_LAUNCHED ? [] : ["fluid-beauty", "category/luxury-beauty"]).map((path) => ({
-        source: `/:locale(en|de)/our-shopify-themes/${path}`,
-        destination: "/:locale/our-shopify-themes",
-        statusCode: 301 as const,
-      })),
+      // The whole theme section is hidden before the launch. Temporary, so browsers and Google
+      // do not remember the redirect once the pages are back.
+      ...(THEMES_LAUNCHED
+        ? []
+        : [{ source: "/:locale(en|de)/our-shopify-themes/:path*", destination: "/:locale", permanent: false }]),
       {
         source: "/metaflow",
         destination: "/plugins/metaflow",
