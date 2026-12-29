@@ -117,7 +117,7 @@ export default function ProcessGrid({
 
                 <span
                   className={cn(
-                    "font-geist-mono text-[11px] tracking-[0.08em] transition-colors duration-500",
+                    "font-geist-mono text-xs tracking-[0.08em] transition-colors duration-500",
                     lit ? "text-white/70" : "text-blue-600",
                   )}
                 >

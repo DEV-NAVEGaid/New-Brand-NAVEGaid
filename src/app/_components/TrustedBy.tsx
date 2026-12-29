@@ -128,7 +128,7 @@ function LogoCell({ client, t }: { client: ClientLogo; t: (key: string, values?:
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("visit", { name: client.name })}
-          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bgDark/60"
+          className="after:absolute after:inset-0 lg:after:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bgDark/60"
         >
           {logo}
         </a>
@@ -172,7 +172,7 @@ export default function TrustedBy() {
           <div className="flex min-h-[96px] items-center justify-center bg-white px-2 sm:min-h-[132px] sm:px-4">
             <Link
               href="/contact?source=trusted-by&type=cta"
-              className="dither-hover inline-flex items-center gap-2 whitespace-nowrap px-1 py-1 font-geist text-xs font-semibold text-bgDark sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bgDark"
+              className="dither-hover inline-flex items-center max-lg:min-h-11 gap-2 whitespace-nowrap px-1 py-1 font-geist text-xs font-semibold text-bgDark sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bgDark"
             >
               {t("yourCompany")}
               <Sparkles className="hidden size-4 shrink-0 sm:block" aria-hidden="true" />

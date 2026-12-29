@@ -64,15 +64,24 @@ export default function LanguageSwitcher({
       <div
         role="radiogroup"
         aria-label={tA("changeLanguage")}
-        className={`relative grid grid-cols-2 items-center rounded-xs border p-[2px] transition-colors duration-300 ${
-          isDesktop ? "h-7 w-[68px]" : "h-[26px] w-[64px]"
+        className={`relative grid grid-cols-2 items-center ${
+          isDesktop ? "h-7 w-[68px] p-[3px]" : "h-11 w-[88px]"
         } ${isPending ? "opacity-60" : ""}`}
-        style={{ borderColor: ink }}
       >
+        {/* Frame, drawn apart from the buttons: on phones they are 44px tall, the frame stays slim. */}
+        <span
+          aria-hidden="true"
+          className={`absolute inset-x-0 rounded-xs border transition-colors duration-300 ${
+            isDesktop ? "inset-y-0" : "inset-y-1.5"
+          }`}
+          style={{ borderColor: ink }}
+        />
         {/* Sliding thumb */}
         <span
           aria-hidden="true"
-          className="absolute top-[2px] bottom-[2px] left-[2px] w-[calc(50%-2px)] rounded-xs transition-[transform,background-color] duration-300 ease-out motion-reduce:transition-none"
+          className={`absolute left-[3px] w-[calc(50%-3px)] rounded-xs transition-[transform,background-color] duration-300 ease-out motion-reduce:transition-none ${
+            isDesktop ? "inset-y-[3px]" : "inset-y-[9px]"
+          }`}
           style={{
             backgroundColor: ink,
             transform: `translateX(${activeIndex * 100}%)`,
@@ -90,7 +99,7 @@ export default function LanguageSwitcher({
               onClick={() => handleLocaleChange(locale.code)}
               disabled={isPending}
               className={`relative z-10 flex h-full items-center justify-center rounded-xs font-geist font-semibold transition-colors duration-300 ${
-                "text-[10px]"
+                isDesktop ? "text-[10px]" : "text-xs"
               } ${isActive ? "cursor-default" : "cursor-pointer hover:opacity-70"}`}
               style={{ color: isActive ? onThumb : ink }}
             >

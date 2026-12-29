@@ -96,7 +96,7 @@ function ServiceCard({
           <Link
             href="/booking?source=services&type=cta"
             tabIndex={active ? 0 : -1}
-            className="mt-3 inline-block font-geist text-sm font-medium text-gray-900 underline-offset-4 transition-opacity duration-400 hover:opacity-75 focus-visible:underline focus-visible:outline-none"
+            className="mt-3 inline-block max-lg:mt-0 max-lg:-mb-3 max-lg:py-3 font-geist text-sm font-medium text-gray-900 underline-offset-4 transition-opacity duration-400 hover:opacity-75 focus-visible:underline focus-visible:outline-none"
           >
             {t("explore")}
           </Link>

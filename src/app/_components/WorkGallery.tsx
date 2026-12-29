@@ -162,7 +162,7 @@ export default function WorkGallery({ featured, byCategory, className }: WorkGal
                 aria-controls="work-gallery-panel"
                 onClick={() => setTab(key)}
                 className={cn(
-                  "shrink-0 rounded-xs px-4 py-2 font-geist text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentBlue",
+                  "shrink-0 rounded-xs px-4 py-2 max-lg:min-h-11 font-geist text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentBlue",
                   active ? "bg-bgDark text-white" : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200",
                 )}
               >
@@ -192,7 +192,7 @@ export default function WorkGallery({ featured, byCategory, className }: WorkGal
             onClick={() => scrollByPage(-1)}
             disabled={edges.start}
             aria-label={t("prev")}
-            className="grid size-8 shrink-0 place-items-center rounded-full text-titleInk transition-opacity hover:bg-neutral-100 disabled:opacity-30 disabled:hover:bg-transparent"
+            className="grid size-11 lg:size-8 shrink-0 place-items-center rounded-full text-titleInk transition-opacity hover:bg-neutral-100 disabled:opacity-30 disabled:hover:bg-transparent"
           >
             <ChevronLeft className="size-5" aria-hidden="true" />
           </button>
@@ -208,7 +208,7 @@ export default function WorkGallery({ featured, byCategory, className }: WorkGal
             onClick={() => scrollByPage(1)}
             disabled={edges.end}
             aria-label={t("next")}
-            className="grid size-8 shrink-0 place-items-center rounded-full text-titleInk transition-opacity hover:bg-neutral-100 disabled:opacity-30 disabled:hover:bg-transparent"
+            className="grid size-11 lg:size-8 shrink-0 place-items-center rounded-full text-titleInk transition-opacity hover:bg-neutral-100 disabled:opacity-30 disabled:hover:bg-transparent"
           >
             <ChevronRight className="size-5" aria-hidden="true" />
           </button>

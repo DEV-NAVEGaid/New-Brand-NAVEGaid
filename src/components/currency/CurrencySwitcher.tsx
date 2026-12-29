@@ -21,7 +21,7 @@ export default function CurrencySwitcher({ className }: { className?: string }) 
             aria-pressed={choice === currency}
             onClick={() => choose(currency)}
             className={cn(
-              "h-9 min-w-12 cursor-pointer px-2.5 text-[13px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentBlue",
+              "h-11 lg:h-9 min-w-12 cursor-pointer px-2.5 text-[13px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentBlue",
               choice === currency ? "bg-bgDark text-white" : "text-black/65 hover:bg-black/5",
             )}
           >

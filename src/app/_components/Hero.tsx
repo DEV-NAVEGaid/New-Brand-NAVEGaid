@@ -102,7 +102,7 @@ export default function Hero() {
             href={SERVICE_HREF[key]}
             className={cn(
               // Solid and lifted so the pills stand out over the busy water.
-              "flex items-center hover:border-[#3b82f6] focus-visible:outline-none focus-visible:ring-[#3b82f6]/40 gap-2 whitespace-nowrap rounded-full border bg-white py-1.5 pl-1.5 pr-4 font-geist text-base font-medium text-[#0b2f2c] shadow-[0_8px_24px_-10px_rgba(19,78,74,0.55)] ring-4 transition-[border-color,box-shadow] duration-300 sm:text-lg",
+              "relative flex items-center after:absolute after:-inset-1 lg:after:hidden hover:border-[#3b82f6] focus-visible:outline-none focus-visible:ring-[#3b82f6]/40 gap-2 whitespace-nowrap rounded-full border bg-white py-1.5 pl-1.5 pr-4 font-geist text-base font-medium text-[#0b2f2c] shadow-[0_8px_24px_-10px_rgba(19,78,74,0.55)] ring-4 transition-[border-color,box-shadow] duration-300 sm:text-lg",
               anchor === activeAnchor
                 ? "border-[#3b82f6] ring-[#3b82f6]/20 shadow-[0_8px_28px_-8px_rgba(59,130,246,0.7)]"
                 : "border-[#134e4a]/30 ring-white/70",
