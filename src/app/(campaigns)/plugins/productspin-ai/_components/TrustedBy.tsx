@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
+import { useTx } from "../_lib/locale";
 
 const stores = [
   {
@@ -38,6 +39,7 @@ const oneLap = [...stores, ...stores, ...stores];
 const loopStores = [...oneLap, ...oneLap];
 
 export default function ProdspinTrustedBy() {
+  const tx = useTx();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
@@ -79,7 +81,7 @@ export default function ProdspinTrustedBy() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            Trusted by growing Shopify stores
+            {tx({ en: "Trusted by growing Shopify stores", de: "Wachsende Shopify-Shops vertrauen uns" })}
           </h2>
         </div>
 

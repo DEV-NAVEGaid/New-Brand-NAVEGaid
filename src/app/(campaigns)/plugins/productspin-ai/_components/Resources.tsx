@@ -6,6 +6,7 @@ import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
 import { useInView } from "@/lib/hooks/useInView";
 import { useAccordion } from "@/lib/hooks/useAccordion";
+import { useTx } from "../_lib/locale";
 
 const sources = [
   {
@@ -51,6 +52,7 @@ const sources = [
 ];
 
 export default function ProdspinResources() {
+  const tx = useTx();
   const [open, setOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: inViewRef, inView } = useInView({ threshold: 0.15, triggerOnce: true });
@@ -81,22 +83,20 @@ export default function ProdspinResources() {
           className="text-sm text-gray-400 mb-2 font-geist"
           style={{ fontWeight: 600 }}
         >
-          Based on industry research
+          {tx({ en: "Based on industry research", de: "Auf Basis von Branchenstudien" })}
         </h2>
 
         <p
           className="text-gray-500 text-xs font-geist leading-relaxed"
           style={{ fontWeight: 400 }}
         >
-          Statistics cited on this page are sourced from independent research
-          by Baymard Institute, Google/Deloitte, 1WorldSync, PowerReviews,
-          Elastic Path, CXL, and others.{" "}
+          {tx({ en: "Statistics cited on this page are sourced from independent research by Baymard Institute, Google/Deloitte, 1WorldSync, PowerReviews, Elastic Path, CXL, and others.", de: "Die Zahlen auf dieser Seite stammen aus unabhängigen Studien, unter anderem von Baymard Institute, Google/Deloitte, 1WorldSync, PowerReviews, Elastic Path und CXL." })}{" "}
           <button
             {...accordion.buttonProps}
             className="text-teal-400 hover:text-teal-300 transition-colors inline-flex items-center gap-1 cursor-pointer font-geist"
             style={{ fontWeight: 600 }}
           >
-            {open ? "Hide sources" : "View all sources"}
+            {open ? tx({ en: "Hide sources", de: "Quellen ausblenden" }) : tx({ en: "View all sources", de: "Alle Quellen anzeigen" })}
             <ChevronRight
               className="w-3 h-3 transition-transform duration-300"
               style={{ transform: open ? "rotate(90deg)" : "rotate(0deg)" }}

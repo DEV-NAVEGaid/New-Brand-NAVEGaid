@@ -120,8 +120,9 @@ const teamMembers: TeamMember[] = [
   {
     id: "member-9",
     name: "Faiz",
-    role: "designerFrontend",
+    role: "frontendDeveloper",
     bio: "faiz",
+    image: "/Pictures/team-photos/navegaid-developer-faiz-profile.webp",
     socials: {},
   },
 ];

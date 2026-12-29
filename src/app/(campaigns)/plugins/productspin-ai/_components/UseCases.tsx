@@ -7,35 +7,37 @@ import { useGSAP } from "@gsap/react";
 import { useInView } from "@/lib/hooks/useInView";
 import TextHighlight from "@/components/ui/TextHighlight";
 import { useHighlightScrollTrigger } from "../_lib/useHighlightScrollTrigger";
+import { useTx } from "../_lib/locale";
 
 const useCases = [
   {
     icon: Shirt,
-    title: "Fashion & apparel",
-    description: "Let shoppers spin garments 360° to see fit and detail from every angle.",
+    title: { en: "Fashion & apparel", de: "Mode & Bekleidung" },
+    description: { en: "Let shoppers spin garments 360° to see fit and detail from every angle.", de: "Ihre Kunden drehen Kleidungsstücke um 360° und sehen Passform und Details aus jedem Winkel." },
     gradient: "linear-gradient(135deg, #10b981, #14b8a6)",
   },
   {
     icon: Sofa,
-    title: "Furniture & home goods",
-    description: "Show scale and craftsmanship with interactive spins instead of static photos.",
+    title: { en: "Furniture & home goods", de: "Möbel & Wohnen" },
+    description: { en: "Show scale and craftsmanship with interactive spins instead of static photos.", de: "Zeigen Sie Größe und Verarbeitung mit interaktiven Ansichten statt mit statischen Fotos." },
     gradient: "linear-gradient(135deg, #3b82f6, #06b6d4)",
   },
   {
     icon: Watch,
-    title: "Electronics & gadgets",
-    description: "Highlight ports, buttons, and design details customers care about.",
+    title: { en: "Electronics & gadgets", de: "Elektronik & Gadgets" },
+    description: { en: "Highlight ports, buttons, and design details customers care about.", de: "Zeigen Sie Anschlüsse, Tasten und Designdetails, auf die es Ihren Kunden ankommt." },
     gradient: "linear-gradient(135deg, #6366f1, #8b5cf6)",
   },
   {
     icon: Gem,
-    title: "Jewelry & accessories",
-    description: "Generate polished AI product shots without a professional photo studio.",
+    title: { en: "Jewelry & accessories", de: "Schmuck & Accessoires" },
+    description: { en: "Generate polished AI product shots without a professional photo studio.", de: "Erstellen Sie hochwertige KI-Produktbilder ohne professionelles Fotostudio." },
     gradient: "linear-gradient(135deg, #f97316, #ef4444)",
   },
 ];
 
 export default function ProdspinUseCases() {
+  const tx = useTx();
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: inViewRef, inView } = useInView({ threshold: 0.15, triggerOnce: true });
 
@@ -67,20 +69,19 @@ export default function ProdspinUseCases() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            Who is ProductSpin AI for?
+            {tx({ en: "Who is ProductSpin AI for?", de: "Für wen ist ProductSpin AI?" })}
           </h2>
           <p
             className="section-desc text-gray-600 max-w-2xl mx-auto font-geist"
             style={{ fontWeight: 400 }}
           >
-            Whether you sell fashion, furniture, electronics, or accessories
-            — product pages with multiple high-quality images generate up to{" "}
+            {tx({ en: "Whether you sell fashion, furniture, electronics, or accessories — product pages with multiple high-quality images generate up to", de: "Ob Mode, Möbel, Elektronik oder Accessoires: Produktseiten mit mehreren hochwertigen Bildern bringen bis zu" })}{" "}
             <TextHighlight color="#99f6e4" bold>
-              *95% more organic traffic
+              {tx({ en: "*95% more organic traffic", de: "*95 % mehr organische Besucher" })}
             </TextHighlight>{" "}
-            and{" "}
+            {tx({ en: "and", de: "und" })}{" "}
             <TextHighlight color="#99f6e4" bold>
-              9x more keyword visibility
+              {tx({ en: "9x more keyword visibility", de: "neunmal mehr Sichtbarkeit bei Keywords" })}
             </TextHighlight>
             .
           </p>
@@ -103,13 +104,13 @@ export default function ProdspinUseCases() {
                 className="text-lg text-bgDark mb-3 font-geist"
                 style={{ fontWeight: 600 }}
               >
-                {useCase.title}
+                {tx(useCase.title)}
               </h3>
               <p
                 className="text-gray-600 text-sm font-geist"
                 style={{ fontWeight: 400 }}
               >
-                {useCase.description}
+                {tx(useCase.description)}
               </p>
             </div>
           ))}

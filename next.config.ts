@@ -91,6 +91,12 @@ const nextConfig: NextConfig = {
         destination: "/plugins/productspin-ai",
         permanent: true,
       },
+      // English lives at the unprefixed address, German at /de/plugins/productspin-ai.
+      {
+        source: "/en/plugins/productspin-ai",
+        destination: "/plugins/productspin-ai",
+        permanent: true,
+      },
       {
         source: "/:locale(en|de)/prodspin/:path*",
         destination: "/:locale/productspin-ai/:path*",

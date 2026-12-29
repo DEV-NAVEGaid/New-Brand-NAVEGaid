@@ -6,16 +6,17 @@ import { HelpCircle, RefreshCw, Gift, ShieldCheck } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
 import { useInView } from "@/lib/hooks/useInView";
+import { useTx, type Copy } from "../_lib/locale";
 
 interface Preset {
   label: string;
   amount: number;
   pricePerToken: number;
   savePct: number;
-  bullet1: string;
-  bullet2: string;
-  tagline: string;
-  badge?: string;
+  bullet1: Copy;
+  bullet2: Copy;
+  tagline: Copy;
+  badge?: Copy;
 }
 
 const PRESETS: Preset[] = [
@@ -24,68 +25,69 @@ const PRESETS: Preset[] = [
     amount: 10,
     pricePerToken: 0.159,
     savePct: 0,
-    bullet1: "Generate 1 full 360° spin",
-    bullet2: "Or regenerate up to 10 individual frames",
-    tagline: "Perfect for trying ProductSpin AI on your bestseller",
+    bullet1: { en: "Generate 1 full 360° spin", de: "1 komplette 360°-Ansicht generieren" },
+    bullet2: { en: "Or regenerate up to 10 individual frames", de: "Oder bis zu 10 einzelne Bilder neu generieren" },
+    tagline: { en: "Perfect for trying ProductSpin AI on your bestseller", de: "Ideal, um ProductSpin AI an Ihrem Bestseller zu testen" },
   },
   {
     label: "Plus",
     amount: 50,
     pricePerToken: 0.149,
     savePct: 6,
-    bullet1: "Generate up to 5 full 360° spins",
-    bullet2: "Or regenerate up to 50 individual frames",
-    tagline: "Ideal for small catalogs and seasonal launches",
+    bullet1: { en: "Generate up to 5 full 360° spins", de: "Bis zu 5 komplette 360°-Ansichten generieren" },
+    bullet2: { en: "Or regenerate up to 50 individual frames", de: "Oder bis zu 50 einzelne Bilder neu generieren" },
+    tagline: { en: "Ideal for small catalogs and seasonal launches", de: "Ideal für kleine Sortimente und saisonale Produktstarts" },
   },
   {
     label: "Pro",
     amount: 100,
     pricePerToken: 0.133,
     savePct: 16,
-    bullet1: "Generate up to 10 full 360° spins",
-    bullet2: "Or regenerate up to 100 individual frames",
-    tagline: "Built for growing stores rolling out 360° across categories",
-    badge: "Most popular",
+    bullet1: { en: "Generate up to 10 full 360° spins", de: "Bis zu 10 komplette 360°-Ansichten generieren" },
+    bullet2: { en: "Or regenerate up to 100 individual frames", de: "Oder bis zu 100 einzelne Bilder neu generieren" },
+    tagline: { en: "Built for growing stores rolling out 360° across categories", de: "Für wachsende Shops, die 360° in mehreren Kategorien einführen" },
+    badge: { en: "Most popular", de: "Am beliebtesten" },
   },
   {
     label: "Max",
     amount: 150,
     pricePerToken: 0.12,
     savePct: 25,
-    bullet1: "Generate up to 15 full 360° spins",
-    bullet2: "Or regenerate up to 150 individual frames",
-    tagline: "Best for high-volume merchants and multi-store agencies",
+    bullet1: { en: "Generate up to 15 full 360° spins", de: "Bis zu 15 komplette 360°-Ansichten generieren" },
+    bullet2: { en: "Or regenerate up to 150 individual frames", de: "Oder bis zu 150 einzelne Bilder neu generieren" },
+    tagline: { en: "Best for high-volume merchants and multi-store agencies", de: "Für Händler mit großem Sortiment und Agenturen mit mehreren Shops" },
   },
 ];
 
 const FAQ_ITEMS = [
   {
     icon: HelpCircle,
-    question: "How many tokens do I need?",
+    question: { en: "How many tokens do I need?", de: "Wie viele Token brauche ich?" },
     answer:
-      "As a guide: generating one full 360° spin uses 10 tokens, and regenerating a single frame uses 1 token. Estimate based on how many products you plan to spin each month.",
+      { en: "As a guide: generating one full 360° spin uses 10 tokens, and regenerating a single frame uses 1 token. Estimate based on how many products you plan to spin each month.", de: "Als Richtwert: Eine komplette 360°-Ansicht kostet 10 Token, ein einzelnes neu generiertes Bild 1 Token. Rechnen Sie mit der Zahl der Produkte, die Sie pro Monat umsetzen möchten." },
   },
   {
     icon: Gift,
-    question: "Do I get free tokens?",
+    question: { en: "Do I get free tokens?", de: "Bekomme ich kostenlose Token?" },
     answer:
-      "Every store starts with 10 free tokens on install, no credit card required — enough to try your first 360° spin.",
+      { en: "Every store starts with 10 free tokens on install, no credit card required — enough to try your first 360° spin.", de: "Jeder Shop erhält bei der Installation 10 kostenlose Token, ohne Kreditkarte. Das reicht für Ihre erste 360°-Ansicht." },
   },
   {
     icon: RefreshCw,
-    question: "Do plan tokens carry over?",
+    question: { en: "Do plan tokens carry over?", de: "Werden Token aus dem Plan übertragen?" },
     answer:
-      "Monthly tokens included in the Starter (75) and Pro (200) plans reset each billing cycle and do not carry over.",
+      { en: "Monthly tokens included in the Starter (75) and Pro (200) plans reset each billing cycle and do not carry over.", de: "Die monatlichen Token der Pläne Starter (75) und Pro (200) werden mit jedem Abrechnungszeitraum zurückgesetzt und nicht übertragen." },
   },
   {
     icon: ShieldCheck,
-    question: "Do purchased token packs expire?",
+    question: { en: "Do purchased token packs expire?", de: "Verfallen gekaufte Token-Pakete?" },
     answer:
-      "No — token top-up packs never expire. They remain in your account until you use them, on top of any plan.",
+      { en: "No — token top-up packs never expire. They remain in your account until you use them, on top of any plan.", de: "Nein, gekaufte Token-Pakete verfallen nie. Sie bleiben zusätzlich zu Ihrem Plan im Konto, bis Sie sie nutzen." },
   },
 ];
 
 export default function ProdspinTokenPricing() {
+  const tx = useTx();
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: inViewRef, inView } = useInView({
     threshold: 0.15,
@@ -138,11 +140,10 @@ export default function ProdspinTokenPricing() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            Running low on tokens?
+            {tx({ en: "Running low on tokens?", de: "Gehen Ihnen die Token aus?" })}
           </h2>
           <p className="section-desc text-gray-600 font-geist" style={{ fontWeight: 400 }}>
-            Add tokens anytime to keep generating 360° spins without
-            interruption.
+            {tx({ en: "Add tokens anytime to keep generating 360° spins without interruption.", de: "Kaufen Sie jederzeit Token nach und erstellen Sie 360°-Ansichten ohne Unterbrechung." })}
           </p>
         </div>
 
@@ -174,7 +175,7 @@ export default function ProdspinTokenPricing() {
                       className="text-[10px] text-bgDark bg-teal-50 px-2 py-0.5 rounded-xs whitespace-nowrap font-geist"
                       style={{ fontWeight: 600 }}
                     >
-                      {preset.badge}
+                      {tx(preset.badge)}
                     </span>
                   )}
                 </div>
@@ -183,7 +184,7 @@ export default function ProdspinTokenPricing() {
                   className="text-3xl md:text-4xl text-bgDark mb-4 font-geist"
                   style={{ fontWeight: 800 }}
                 >
-                  ${totalPrice}
+                  {tx({ en: `$${totalPrice}`, de: `${totalPrice.replace(".", ",")} $` })}
                 </div>
 
                 <div className="inline-flex items-center justify-center gap-2 bg-gray-50 rounded-xs px-4 py-2.5">
@@ -192,14 +193,14 @@ export default function ProdspinTokenPricing() {
                     className="text-sm text-bgDark font-geist"
                     style={{ fontWeight: 600 }}
                   >
-                    {preset.amount} Tokens
+                    {preset.amount} {tx({ en: "Tokens", de: "Token" })}
                   </span>
                   {preset.savePct > 0 && (
                     <span
                       className="text-xs font-geist"
                       style={{ fontWeight: 600, color: "#059669" }}
                     >
-                      Save {preset.savePct}%
+                      {tx({ en: `Save ${preset.savePct}%`, de: `${preset.savePct} % sparen` })}
                     </span>
                   )}
                 </div>
@@ -213,7 +214,7 @@ export default function ProdspinTokenPricing() {
           className="bg-white rounded-xs border-2 border-gray-200 p-6"
         >
           {FAQ_ITEMS.map((item, i) => (
-            <div key={item.question}>
+            <div key={item.question.en}>
               <div className="flex items-start gap-4 py-4">
                 <div className="shrink-0 w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center">
                   <item.icon
@@ -226,13 +227,13 @@ export default function ProdspinTokenPricing() {
                     className="text-bgDark mb-1 font-geist"
                     style={{ fontWeight: 600 }}
                   >
-                    {item.question}
+                    {tx(item.question)}
                   </p>
                   <p
                     className="text-gray-500 text-sm font-geist"
                     style={{ fontWeight: 400 }}
                   >
-                    {item.answer}
+                    {tx(item.answer)}
                   </p>
                 </div>
               </div>
@@ -256,7 +257,7 @@ export default function ProdspinTokenPricing() {
               height={16}
               className="w-4 h-4 invert"
             />
-            Get started on Shopify
+            {tx({ en: "Get started on Shopify", de: "Jetzt bei Shopify starten" })}
           </a>
         </div>
       </div>

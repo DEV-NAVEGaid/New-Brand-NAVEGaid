@@ -7,12 +7,14 @@ import { useGSAP } from "@gsap/react";
 import { useInView } from "@/lib/hooks/useInView";
 import TextHighlight from "@/components/ui/TextHighlight";
 import { useHighlightScrollTrigger } from "../_lib/useHighlightScrollTrigger";
+import { useTx } from "../_lib/locale";
 
 const features = [
   {
     icon: ImageIcon,
-    title: "AI image generation",
-    description: (
+    title: { en: "AI image generation", de: "KI-Bildgenerierung" },
+    description: {
+      en: (
       <>
         AI-enhanced product images drive{" "}
         <TextHighlight color="#99f6e4" bold>
@@ -20,43 +22,64 @@ const features = [
         </TextHighlight>{" "}
         — and ProductSpin generates them in minutes. No photography needed.
       </>
-    ),
+      ),
+      de: (
+      <>
+        Mit KI verbesserte Produktbilder erzielen{" "}
+        <TextHighlight color="#99f6e4" bold>
+          *23 % höhere Conversion-Rates
+        </TextHighlight>{" "}
+        – und ProductSpin erstellt sie in wenigen Minuten. Kein Fotoshooting nötig.
+      </>
+      ),
+    },
   },
   {
     icon: RotateCw,
-    title: "360° product spin",
-    description: "Upload your product images and create interactive 360° spin views in minutes.",
+    title: { en: "360° product spin", de: "360°-Produktansicht" },
+    description: { en: "Upload your product images and create interactive 360° spin views in minutes.", de: "Laden Sie Ihre Produktbilder hoch und erstellen Sie in wenigen Minuten interaktive 360°-Ansichten." },
   },
   {
     icon: Layers,
-    title: "Unlimited products",
-    description: "Add 360° spins and AI-generated images to as many products as you need.",
+    title: { en: "Unlimited products", de: "Unbegrenzt viele Produkte" },
+    description: { en: "Add 360° spins and AI-generated images to as many products as you need.", de: "Fügen Sie beliebig vielen Produkten 360°-Ansichten und KI-Bilder hinzu." },
   },
   {
     icon: BarChart3,
-    title: "Analytics dashboard",
-    description: (
+    title: { en: "Analytics dashboard", de: "Analytics-Dashboard" },
+    description: {
+      en: (
       <>
         <TextHighlight color="#99f6e4" bold>
           *67% of shoppers
         </TextHighlight>{" "}
         look at product images first. Track spin views and engagement.
       </>
-    ),
+      ),
+      de: (
+      <>
+        <TextHighlight color="#99f6e4" bold>
+          *67 % der Käufer
+        </TextHighlight>{" "}
+        sehen sich zuerst die Produktbilder an. Verfolgen Sie Aufrufe und Interaktionen Ihrer 360°-Ansichten.
+      </>
+      ),
+    },
   },
   {
     icon: Puzzle,
-    title: "Easy theme integration",
-    description: "Enable ProductSpin AI as an app embed in your Online Store 2.0 theme — no code required.",
+    title: { en: "Easy theme integration", de: "Einfache Theme-Integration" },
+    description: { en: "Enable ProductSpin AI as an app embed in your Online Store 2.0 theme — no code required.", de: "Aktivieren Sie ProductSpin AI als App-Einbettung in Ihrem Online-Store-2.0-Theme, ganz ohne Code." },
   },
   {
     icon: Coins,
-    title: "Flexible tokens",
-    description: "Top up anytime with token add-on packs when you need more AI generations.",
+    title: { en: "Flexible tokens", de: "Flexible Token" },
+    description: { en: "Top up anytime with token add-on packs when you need more AI generations.", de: "Brauchen Sie mehr KI-Bilder, stocken Sie jederzeit mit Token-Paketen auf." },
   },
 ];
 
 export default function ProdspinFeatures() {
+  const tx = useTx();
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: inViewRef, inView } = useInView({ threshold: 0.15, triggerOnce: true });
 
@@ -89,7 +112,7 @@ export default function ProdspinFeatures() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            Everything you need to turn views into sales
+            {tx({ en: "Everything you need to turn views into sales", de: "Alles, was aus Aufrufen Verkäufe macht" })}
           </h2>
         </div>
 
@@ -107,13 +130,13 @@ export default function ProdspinFeatures() {
                 className="text-lg text-bgDark mb-3 font-geist"
                 style={{ fontWeight: 600 }}
               >
-                {feature.title}
+                {tx(feature.title)}
               </h3>
               <p
                 className="text-gray-600 text-sm font-geist"
                 style={{ fontWeight: 400 }}
               >
-                {feature.description}
+                {tx<React.ReactNode>(feature.description)}
               </p>
             </div>
           ))}

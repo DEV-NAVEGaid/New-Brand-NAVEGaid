@@ -4,51 +4,55 @@ import { useRef } from "react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
 import { useInView } from "@/lib/hooks/useInView";
+import { useProductSpinLocale, useTx, type ProductSpinLocale } from "../_lib/locale";
 
 const stats = [
   {
     numericValue: 47,
     prefix: "+",
     decimals: 0,
-    label: "Higher conversions with 360° views",
+    label: { en: "Higher conversions with 360° views", de: "Mehr Conversions mit 360°-Ansichten" },
     context:
-      "Brands implementing interactive 360° product tours see conversion increases of 30–47%.",
+      { en: "Brands implementing interactive 360° product tours see conversion increases of 30–47%.", de: "Marken mit interaktiven 360°-Produktansichten steigern ihre Conversions um 30–47 %." },
     source: "Business Dasher, 2025",
   },
   {
     numericValue: -25,
     prefix: "",
     decimals: 0,
-    label: "Fewer returns",
+    label: { en: "Fewer returns", de: "Weniger Retouren" },
     context:
-      "Customers who can inspect products from every angle return less — reducing return rates by 15–25%.",
+      { en: "Customers who can inspect products from every angle return less — reducing return rates by 15–25%.", de: "Wer Produkte aus jedem Winkel prüfen kann, schickt weniger zurück: Die Retourenquote sinkt um 15–25 %." },
     source: "Business Dasher, 2025",
   },
   {
     numericValue: 90,
     prefix: "",
     decimals: 0,
-    label: "Say image quality is their #1 purchase factor",
+    label: { en: "Say image quality is their #1 purchase factor", de: "Nennen die Bildqualität als wichtigsten Kaufgrund" },
     context:
-      "9 out of 10 online shoppers consider high-quality product photos the most important factor when buying.",
+      { en: "9 out of 10 online shoppers consider high-quality product photos the most important factor when buying.", de: "Für 9 von 10 Online-Käufern sind hochwertige Produktfotos der wichtigste Faktor beim Kauf." },
     source: "Etsy / Baymard Institute",
   },
   {
     numericValue: 8.4,
     prefix: "",
     decimals: 1,
-    label: "More conversions per 0.1s of speed gained",
+    label: { en: "More conversions per 0.1s of speed gained", de: "Mehr Conversions pro 0,1 Sekunden schnellerer Ladezeit" },
     context:
-      "Every tenth of a second faster your product page loads, retail conversions increase by 8.4%.",
+      { en: "Every tenth of a second faster your product page loads, retail conversions increase by 8.4%.", de: "Mit jeder Zehntelsekunde, die Ihre Produktseite schneller lädt, steigen die Conversions im Handel um 8,4 %." },
     source: "Google / Deloitte",
   },
 ];
 
-function formatStatValue(stat: (typeof stats)[number], val: number) {
-  return `${stat.prefix}${val.toFixed(stat.decimals)}%`;
+function formatStatValue(stat: (typeof stats)[number], val: number, locale: ProductSpinLocale) {
+  const number = `${stat.prefix}${val.toFixed(stat.decimals)}`;
+  return locale === "de" ? `${number.replace(".", ",")}\u00a0%` : `${number}%`;
 }
 
 export default function ProdspinResearchStatistics() {
+  const tx = useTx();
+  const locale = useProductSpinLocale();
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: inViewRef, inView } = useInView({ threshold: 0.15, triggerOnce: true });
 
@@ -85,7 +89,7 @@ export default function ProdspinResearchStatistics() {
           delay: 0.35 + i * 0.12,
           ease: "power2.out",
           onUpdate: () => {
-            el.textContent = formatStatValue(stat, counter.val);
+            el.textContent = formatStatValue(stat, counter.val, locale);
           },
         });
       });
@@ -133,14 +137,14 @@ export default function ProdspinResearchStatistics() {
               className="section-eyebrow text-teal-400 uppercase tracking-wider"
               style={{ fontWeight: 600 }}
             >
-              Backed by research
+              {tx({ en: "Backed by research", de: "Durch Studien belegt" })}
             </span>
           </div>
           <h2
             data-stats-heading
             className="section-title text-white"
           >
-            The numbers behind better product pages
+            {tx({ en: "The numbers behind better product pages", de: "Die Zahlen hinter besseren Produktseiten" })}
           </h2>
         </div>
 
@@ -157,21 +161,21 @@ export default function ProdspinResearchStatistics() {
                 style={{ fontWeight: 800 }}
               >
                 {/* Real value in the server HTML (crawlers, screenshots); the reveal counts up from 0 */}
-                {formatStatValue(stat, stat.numericValue)}
+                {formatStatValue(stat, stat.numericValue, locale)}
               </div>
 
               <h3
                 className="text-base text-white mb-3 font-geist"
                 style={{ fontWeight: 600 }}
               >
-                {stat.label}
+                {tx(stat.label)}
               </h3>
 
               <p
                 className="text-gray-400 text-sm font-geist mb-5"
                 style={{ fontWeight: 400 }}
               >
-                {stat.context}
+                {tx(stat.context)}
               </p>
 
               <p

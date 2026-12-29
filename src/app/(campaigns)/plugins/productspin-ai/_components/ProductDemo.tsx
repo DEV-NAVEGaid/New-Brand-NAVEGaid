@@ -4,8 +4,10 @@ import Image from "next/image";
 import { RotateCw } from "lucide-react";
 import { Video } from "@/components/Video";
 import { useIsDesktop } from "@/lib/hooks/useIsDesktop";
+import { useTx } from "../_lib/locale";
 
 export function ProductDemo() {
+  const tx = useTx();
   // Only the visible breakpoint's <video> stays mounted so we never decode
   // and autoplay two copies of the same clip at once.
   const isDesktop = useIsDesktop();
@@ -57,7 +59,7 @@ export function ProductDemo() {
             )}
             <Badge tone="accent" position="top-left" compact>
               <RotateCw size={9} />
-              After
+              {tx({ en: "After", de: "Nachher" })}
             </Badge>
           </DemoCard>
 
@@ -78,21 +80,21 @@ export function ProductDemo() {
               >
                 <Image
                   src="/prodspin-pictures/ProdSpin-Static.webp"
-                  alt="Before: static studio photo of a white running sneaker"
+                  alt={tx({ en: "Before: static studio photo of a white running sneaker", de: "Vorher: statisches Studiofoto eines weißen Sneakers" })}
                   width={1408}
                   height={768}
                   className="w-full h-auto"
                   sizes="45vw"
                 />
                 <Badge tone="neutral" position="top-left" compact>
-                  Before
+                  {tx({ en: "Before", de: "Vorher" })}
                 </Badge>
               </DemoCard>
               <span
                 className="block mt-1.5 text-left text-[10px] text-gray-400 font-geist"
                 style={{ fontWeight: 600 }}
               >
-                Static product photo
+                {tx({ en: "Static product photo", de: "Statisches Produktfoto" })}
               </span>
             </div>
           </div>
@@ -140,7 +142,7 @@ export function ProductDemo() {
               className="text-teal-300 font-geist text-xs"
               style={{ fontWeight: 600 }}
             >
-              Interactive 360° spin
+              {tx({ en: "Interactive 360° spin", de: "360°-Ansicht" })}
             </span>
           </div>
         </div>
@@ -188,7 +190,7 @@ export function ProductDemo() {
             )}
             <Badge tone="accent" position="top-left">
               <RotateCw size={11} />
-              After
+              {tx({ en: "After", de: "Nachher" })}
             </Badge>
           </DemoCard>
 
@@ -209,21 +211,21 @@ export function ProductDemo() {
               >
                 <Image
                   src="/prodspin-pictures/ProdSpin-Static.webp"
-                  alt="Static product photo of a white running sneaker, before the 360° spin"
+                  alt={tx({ en: "Static product photo of a white running sneaker, before the 360° spin", de: "Statisches Produktfoto eines weißen Sneakers, vor der 360°-Ansicht" })}
                   width={1408}
                   height={768}
                   className="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-110"
                   sizes="(min-width: 1024px) 220px, 40vw"
                 />
                 <Badge tone="neutral" position="top-left">
-                  Before
+                  {tx({ en: "Before", de: "Vorher" })}
                 </Badge>
               </DemoCard>
               <span
                 className="block mt-2 text-left text-xs sm:text-sm text-gray-400 font-geist"
                 style={{ fontWeight: 600 }}
               >
-                Static product photo
+                {tx({ en: "Static product photo", de: "Statisches Produktfoto" })}
               </span>
             </div>
           </div>
@@ -266,7 +268,7 @@ export function ProductDemo() {
           className="block mt-3 text-left text-xs sm:text-sm text-teal-300 font-geist"
           style={{ fontWeight: 600 }}
         >
-          Interactive 360° spin
+          {tx({ en: "Interactive 360° spin", de: "360°-Ansicht" })}
         </span>
       </div>
     </div>

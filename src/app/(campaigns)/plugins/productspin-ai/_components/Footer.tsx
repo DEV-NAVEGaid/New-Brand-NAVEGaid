@@ -2,25 +2,27 @@
 
 import Image from "next/image";
 import { Mail, ExternalLink } from "lucide-react";
+import { useProductSpinLocale, useTx, type Copy } from "../_lib/locale";
 
 const navigation = {
   product: [
-    { name: "Features", href: "#features" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Shopify App Store", href: "https://apps.shopify.com/prodspin", external: true },
+    { name: { en: "Features", de: "Funktionen" }, href: "#features" },
+    { name: { en: "Pricing", de: "Preise" }, href: "#pricing" },
+    { name: { en: "Shopify App Store", de: "Shopify App Store" }, href: "https://apps.shopify.com/prodspin", external: true },
   ],
   resources: [
-    { name: "Documentation", href: "https://doc.navegaid.com/productspin-ai-360", external: true },
-    { name: "Contact us", href: "https://www.navegaid.com/en/contact", external: true },
-    { name: "NAVEGaid", href: "https://www.navegaid.com/en", external: true },
+    { name: { en: "Documentation", de: "Dokumentation" }, href: "https://doc.navegaid.com/productspin-ai-360", external: true },
+    { name: { en: "Contact us", de: "Kontakt" }, href: "https://www.navegaid.com/{locale}/contact", external: true },
+    { name: { en: "NAVEGaid", de: "NAVEGaid" }, href: "https://www.navegaid.com/{locale}", external: true },
   ],
   legal: [
-    { name: "Privacy policy", href: "https://www.navegaid.com/en/productspin-ai/privacy-policy", external: true },
-    { name: "Terms of service", href: "https://www.navegaid.com/en/terms", external: true },
+    { name: { en: "Privacy policy", de: "Datenschutzerklärung" }, href: "https://www.navegaid.com/{locale}/productspin-ai/privacy-policy", external: true },
+    { name: { en: "Terms of service", de: "AGB" }, href: "https://www.navegaid.com/{locale}/terms", external: true },
   ],
 };
 
 export default function ProdspinFooter() {
+  const tx = useTx();
   return (
     <footer className="bg-bgDark text-white">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-16">
@@ -47,7 +49,7 @@ export default function ProdspinFooter() {
               className="text-gray-400 text-sm mb-4 font-geist"
               style={{ fontWeight: 400 }}
             >
-              AI product images & 360° spins for Shopify
+              {tx({ en: "AI product images & 360° spins for Shopify", de: "KI-Produktbilder & 360°-Ansichten für Shopify" })}
             </p>
             <a
               href="mailto:dev@navegaid.com"
@@ -59,9 +61,9 @@ export default function ProdspinFooter() {
           </div>
 
           {/* Navigation Links */}
-          <FooterColumn title="Product" links={navigation.product} />
-          <FooterColumn title="Resources" links={navigation.resources} />
-          <FooterColumn title="Legal" links={navigation.legal} />
+          <FooterColumn title={tx({ en: "Product", de: "Produkt" })} links={navigation.product} />
+          <FooterColumn title={tx({ en: "Resources", de: "Ressourcen" })} links={navigation.resources} />
+          <FooterColumn title={tx({ en: "Legal", de: "Rechtliches" })} links={navigation.legal} />
         </div>
 
         {/* Bottom Bar */}
@@ -70,7 +72,7 @@ export default function ProdspinFooter() {
             className="text-gray-400 text-sm font-geist"
             style={{ fontWeight: 400 }}
           >
-            &copy; {new Date().getFullYear()} NAVEGaid. All rights reserved.
+            &copy; {new Date().getFullYear()} NAVEGaid. {tx({ en: "All rights reserved.", de: "Alle Rechte vorbehalten." })}
           </p>
 
           <a
@@ -80,7 +82,7 @@ export default function ProdspinFooter() {
             className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm transition-colors font-geist"
             style={{ fontWeight: 500 }}
           >
-            View on Shopify App Store
+            {tx({ en: "View on Shopify App Store", de: "Im Shopify App Store ansehen" })}
             <ExternalLink className="w-4 h-4" />
           </a>
         </div>
@@ -94,8 +96,10 @@ function FooterColumn({
   links,
 }: {
   title: string;
-  links: { name: string; href: string; external?: boolean }[];
+  links: { name: Copy; href: string; external?: boolean }[];
 }) {
+  const tx = useTx();
+  const locale = useProductSpinLocale();
   return (
     <div>
       <h4
@@ -108,13 +112,13 @@ function FooterColumn({
         {links.map((link, index) => (
           <li key={index}>
             <a
-              href={link.href}
+              href={link.href.replace("{locale}", locale)}
               target={link.external ? "_blank" : undefined}
               rel={link.external ? "noopener noreferrer" : undefined}
               onClick={undefined}
               className="text-gray-400 hover:text-white transition-colors text-sm font-geist flex items-center gap-1"
             >
-              {link.name}
+              {tx(link.name)}
               {link.external && <ExternalLink className="w-3 h-3" />}
             </a>
           </li>

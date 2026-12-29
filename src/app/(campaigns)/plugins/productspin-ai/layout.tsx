@@ -1,25 +1,7 @@
-import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGE } from "@/lib/constants";
 import SmoothScroll from "@/components/layout/SmoothScroll";
+import { productSpinMetadata } from "./_lib/metadata";
 
-export const metadata: Metadata = {
-  title: "ProductSpin AI: 360° Product Spins for Shopify",
-  description:
-    "Turn product photos into AI product images and interactive 360° spin views that convert more visitors into buyers. Install free on Shopify.",
-  alternates: {
-    canonical: "/plugins/productspin-ai",
-  },
-  openGraph: {
-    url: "/plugins/productspin-ai",
-    locale: "en_US",
-    siteName: "NAVEGaid",
-    title: "ProductSpin AI: AI product images & 360° spins for Shopify",
-    description:
-      "Turn product photos into AI product images and interactive 360° spin views that convert more visitors into buyers.",
-    type: "website",
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+export const metadata = productSpinMetadata("en");
 
 export default function ProductSpinLayout({
   children,

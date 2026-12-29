@@ -6,52 +6,54 @@ import { CircleCheck } from "lucide-react";
 import { gsap, offscreen } from "@/lib/utils/animation";
 import { useGSAP } from "@gsap/react";
 import { useInView } from "@/lib/hooks/useInView";
+import { useTx } from "../_lib/locale";
 
 const plans = [
   {
     name: "Free",
-    price: "$0",
-    period: "per month",
+    price: { en: "$0", de: "0 $" },
+    period: { en: "per month", de: "pro Monat" },
     features: [
-      "10 tokens for first-time users",
-      "Generate one 360° spin with AI",
-      "Up to 3 products",
-      "Manual upload spins for up to 3 products",
-      "Top up anytime with token add-on packs",
+      { en: "10 tokens for first-time users", de: "10 Token für neue Nutzer" },
+      { en: "Generate one 360° spin with AI", de: "Eine 360°-Ansicht mit KI generieren" },
+      { en: "Up to 3 products", de: "Bis zu 3 Produkte" },
+      { en: "Manual upload spins for up to 3 products", de: "360°-Ansichten aus eigenen Fotos für bis zu 3 Produkte" },
+      { en: "Top up anytime with token add-on packs", de: "Jederzeit mit Token-Paketen aufstocken" },
     ],
-    cta: "Install free on Shopify",
+    cta: { en: "Install free on Shopify", de: "Kostenlos installieren" },
     featured: false,
   },
   {
     name: "Starter",
-    price: "$19.99",
-    period: "per month",
+    price: { en: "$19.99", de: "19,99 $" },
+    period: { en: "per month", de: "pro Monat" },
     features: [
-      "75 tokens/month",
-      "Generate up to 9 360° spins with AI",
-      "Unlimited products and manual spins",
-      "Top up anytime with token add-on packs",
+      { en: "75 tokens/month", de: "75 Token/Monat" },
+      { en: "Generate up to 9 360° spins with AI", de: "Bis zu neun 360°-Ansichten mit KI generieren" },
+      { en: "Unlimited products and manual spins", de: "Unbegrenzt viele Produkte und eigene 360°-Ansichten" },
+      { en: "Top up anytime with token add-on packs", de: "Jederzeit mit Token-Paketen aufstocken" },
     ],
-    cta: "Get started",
+    cta: { en: "Get started", de: "Jetzt starten" },
     featured: true,
   },
   {
     name: "Pro",
-    price: "$49.99",
-    period: "per month",
+    price: { en: "$49.99", de: "49,99 $" },
+    period: { en: "per month", de: "pro Monat" },
     features: [
-      "200 tokens/month",
-      "Generate up to 25 360° spins with AI",
-      "Analytics dashboard",
-      "Unlimited products and manual spins",
-      "Top up anytime with token add-on packs",
+      { en: "200 tokens/month", de: "200 Token/Monat" },
+      { en: "Generate up to 25 360° spins with AI", de: "Bis zu 25 360°-Ansichten mit KI generieren" },
+      { en: "Analytics dashboard", de: "Analytics-Dashboard" },
+      { en: "Unlimited products and manual spins", de: "Unbegrenzt viele Produkte und eigene 360°-Ansichten" },
+      { en: "Top up anytime with token add-on packs", de: "Jederzeit mit Token-Paketen aufstocken" },
     ],
-    cta: "Get started",
+    cta: { en: "Get started", de: "Jetzt starten" },
     featured: false,
   },
 ];
 
 export default function ProdspinPricing() {
+  const tx = useTx();
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: inViewRef, inView } = useInView({
     threshold: 0.15,
@@ -103,16 +105,16 @@ export default function ProdspinPricing() {
           <h2
             className="section-title mb-4 text-titleInk"
           >
-            ProductSpin AI starts free
+            {tx({ en: "ProductSpin AI starts free", de: "ProductSpin AI: kostenlos starten" })}
           </h2>
           <p
             className="section-desc text-gray-600 max-w-xl mx-auto font-geist"
             style={{ fontWeight: 400 }}
           >
-            Traditional product photography costs $150–500 per SKU.{" "}
+            {tx({ en: "Traditional product photography costs $150–500 per SKU.", de: "Klassische Produktfotografie kostet 150–500 $ pro Produkt." })}{" "}
             <span className="text-bgDark" style={{ fontWeight: 700 }}>
               <br />
-              Simple, transparent pricing.
+              {tx({ en: "Simple, transparent pricing.", de: "Einfache, transparente Preise." })}
             </span>
           </p>
         </div>
@@ -141,7 +143,7 @@ export default function ProdspinPricing() {
                     className="text-[10px] text-bgDark bg-teal-50 px-2 py-0.5 rounded-xs whitespace-nowrap font-geist border border-teal-100"
                     style={{ fontWeight: 600 }}
                   >
-                    Most popular
+                    {tx({ en: "Most popular", de: "Am beliebtesten" })}
                   </span>
                 )}
               </div>
@@ -151,13 +153,13 @@ export default function ProdspinPricing() {
                   className="text-4xl md:text-5xl text-bgDark font-geist"
                   style={{ fontWeight: 700 }}
                 >
-                  {plan.price}
+                  {tx(plan.price)}
                 </span>
                 <span
                   className="text-gray-600 ml-2 font-geist"
                   style={{ fontWeight: 400 }}
                 >
-                  {plan.period}
+                  {tx(plan.period)}
                 </span>
               </div>
 
@@ -173,7 +175,7 @@ export default function ProdspinPricing() {
                       className="text-gray-700 font-geist"
                       style={{ fontWeight: 400 }}
                     >
-                      {feature}
+                      {tx(feature)}
                     </span>
                   </li>
                 ))}
@@ -197,7 +199,7 @@ export default function ProdspinPricing() {
                   height={16}
                   className={`w-4 h-4 ${plan.featured ? "invert" : ""}`}
                 />
-                {plan.cta}
+                {tx(plan.cta)}
               </a>
             </div>
           ))}

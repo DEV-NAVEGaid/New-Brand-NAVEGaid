@@ -105,6 +105,7 @@ function MobileGroup({
 
 export function SeoComparison() {
   const t = useTranslations("SeoPackagePage.compare");
+  const tPlans = useTranslations("SeoPackagePage.plans");
   const locale = useLocale();
   const [tier, setTier] = useState<SeoTier>("professional");
   const sectionRef = useRef<HTMLElement>(null);
@@ -253,7 +254,7 @@ export function SeoComparison() {
                   {t(`contractSummaries.${minimum}`)}
                 </p>
                 <p className="font-geist text-[10.5px] font-medium text-mfGray">
-                  {t("perMonth", { hours: activePlan.hours })}
+                  {t("perMonth", { hours: tPlans(`${activePlan.id}.hours`) })}
                 </p>
               </div>
 
@@ -343,7 +344,7 @@ export function SeoComparison() {
                             plan.featured ? "text-[#C7D2FE]" : "text-textLight"
                           }`}
                         >
-                          {t("perMonth", { hours: plan.hours })}
+                          {t("perMonth", { hours: tPlans(`${plan.id}.hours`) })}
                         </span>
                       </span>
                     </th>

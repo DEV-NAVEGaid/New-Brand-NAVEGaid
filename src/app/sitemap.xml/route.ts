@@ -34,7 +34,7 @@ const routes = [
 
 // Campaign pages live outside the [locale] segment. /plugins/metaflow is served
 // with robots noindex, so only the indexable one belongs here.
-const campaignRoutes = ["/plugins/productspin-ai"];
+const campaignRoutes = ["/plugins/productspin-ai", "/de/plugins/productspin-ai"];
 
 
 function escapeXml(str: string): string {

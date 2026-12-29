@@ -166,7 +166,7 @@ export default async function ServicePage({ params }: Params) {
         <div className={cn(shell, "grid items-center gap-12 lg:grid-cols-2 lg:gap-16")}>
           <div className="flex flex-col items-start gap-6">
             <p
-              className="enter-up flex items-center gap-2 font-geist text-[11px] font-medium uppercase tracking-[1.2px] text-[#35333a]/60"
+              className="enter-up flex items-center gap-2 font-geist text-[11px] font-medium uppercase tracking-[1.2px] text-[#35333a]/75"
               style={enter(0)}
             >
               <span className="text-accentBlue">+</span>
