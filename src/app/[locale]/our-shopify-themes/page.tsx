@@ -5,6 +5,7 @@ import ThemesHero from "./_components/ThemesHero";
 import ThemeDirectory from "./_components/ThemeDirectory";
 import ThemeUpdatesSignup from "./_components/ThemeUpdatesSignup";
 import WhyOurThemes from "./_components/WhyOurThemes";
+import { catalogThemes } from "@/lib/themes/launch";
 import { getPublishedThemes, getThemeCategories } from "@/lib/themes/store";
 
 // Rendered per request: a build-time render would keep an empty catalog if Firestore failed.
@@ -54,7 +55,8 @@ export default async function OurShopifyThemesPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const [themes, categories] = await Promise.all([getPublishedThemes(), getThemeCategories()]);
+  const [published, categories] = await Promise.all([getPublishedThemes(), getThemeCategories()]);
+  const themes = catalogThemes(published);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -85,10 +87,11 @@ export default async function OurShopifyThemesPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ThemesHero themes={themes} />
-      {/* No filters or empty list until the first theme is published. */}
+      {/* No filters or empty list until the first theme is launched. */}
       {themes.length > 0 && <ThemeDirectory themes={themes} categories={categories} />}
       <ThemeUpdatesSignup />
-      <WhyOurThemes />
+      {/* Feature claims need a theme behind them, so they wait for the launch too. */}
+      {themes.length > 0 && <WhyOurThemes />}
     </main>
   );
 }

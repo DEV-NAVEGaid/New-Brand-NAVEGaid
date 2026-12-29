@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
+import { MessageCircleMore } from "lucide-react";
 import type { EstimateData, ChatMessage } from "@/lib/actions/estimatorChat";
 import type { ChatMessage as GeneralChatMessage } from "@/lib/data/generalChatLimits";
 import { hasChatwootSession, LIVE_CHAT_EVENT, loadChatwoot } from "./chatwoot";
@@ -157,14 +158,14 @@ export function ChatbotBubble() {
         aria-expanded={isOpen}
         aria-hidden={isLiveChatOpen}
         tabIndex={isLiveChatOpen ? -1 : 0}
-        className={`fixed bottom-6 right-6 z-overlay w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-200 ${
+        className={`fixed bottom-6 max-md:bottom-20 right-6 z-overlay w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-200 ${
           isLiveChatOpen
             ? "opacity-0 pointer-events-none scale-90"
             : "opacity-100 scale-100"
         } ${
           isOpen
             ? "bg-gray-800 hover:bg-gray-700"
-            : "hover:scale-105"
+            : "bg-bgDark ring-1 ring-white/20 hover:scale-105"
         }`}
       >
         {isOpen ? (
@@ -183,7 +184,7 @@ export function ChatbotBubble() {
             />
           </svg>
         ) : (
-          <NavebotMark className="w-full h-full" />
+          <MessageCircleMore aria-hidden className="size-7 text-white" strokeWidth={1.75} />
         )}
       </button>
 

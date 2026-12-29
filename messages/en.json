@@ -1865,6 +1865,7 @@
       }
     },
     "platforms": {
+      "customCode": "Custom code",
       "badge": "choose where to start",
       "title": "Book a free call",
       "description": "Pick AI Ops, or the platform you run (or plan to use), and book a free 30-minute call. No sales script — you talk directly with the team that builds the work.",
@@ -4421,6 +4422,7 @@
     "retry": "Try again"
   },
   "A11y": {
+    "skipToContent": "Skip to content",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "mainMenu": "Main menu",

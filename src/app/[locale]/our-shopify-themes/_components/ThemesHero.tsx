@@ -80,12 +80,14 @@ function CollageColumn({ tiles, className }: { tiles: Tile[]; className: string 
 export default function ThemesHero({ themes }: { themes: ShopifyTheme[] }) {
   const t = useTranslations("OurShopifyThemes.hero");
   const [left, right] = buildColumns(themes);
+  // Without themes there is no collage: the text takes the full width instead of leaving half the hero empty.
+  const hasCollage = left.length > 0;
 
   return (
     <section className="relative overflow-hidden bg-white px-3 sm:px-5 pb-12 pt-28 lg:px-0 lg:pb-0 lg:pt-24">
-      <div className="flex flex-col gap-7 lg:relative lg:mx-auto lg:block lg:h-[683px] lg:max-w-[1440px]">
+      <div className={`flex flex-col gap-7 lg:relative lg:mx-auto lg:block lg:max-w-[1440px] ${hasCollage ? "lg:h-[683px]" : "lg:px-16 lg:py-20"}`}>
         {/* Introduction */}
-        <div className="flex flex-col items-start gap-4 lg:absolute lg:left-16 lg:top-1/2 lg:z-10 lg:w-[calc(44.6%-88px)] lg:max-w-[541px] lg:-translate-y-1/2 lg:gap-3">
+        <div className={`flex flex-col items-start gap-4 lg:gap-3 ${hasCollage ? "lg:absolute lg:left-16 lg:top-1/2 lg:z-10 lg:w-[calc(44.6%-88px)] lg:max-w-[541px] lg:-translate-y-1/2" : "lg:max-w-3xl"}`}>
           <div className="flex items-center gap-1 rounded-xs bg-[#f4ffdf] px-3 py-1.5 font-geist text-[10px] font-bold text-[#5e8e3e] lg:tracking-[0.1px]">
             <span>{t("badgeBefore")}</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -104,7 +106,7 @@ export default function ThemesHero({ themes }: { themes: ShopifyTheme[] }) {
 
         {/* Theme collage — columns scroll forever in opposite directions; hover pauses them.
             Hidden until at least one theme is published. */}
-        {left.length > 0 && (
+        {hasCollage && (
         <div
           aria-hidden
           className="group relative flex h-[500px] gap-2 overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[55.4%] lg:gap-3"

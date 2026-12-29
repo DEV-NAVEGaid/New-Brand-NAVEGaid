@@ -45,7 +45,7 @@ export default function LanguageBanner() {
       lang="de"
       aria-label={t("label")}
       data-no-cascade
-      className="fixed inset-x-4 top-20 z-40 mx-auto flex max-w-xl items-center gap-3 border border-black/10 bg-white py-3 pr-2 pl-4 font-geist text-sm text-titleInk shadow-[0_24px_48px_-24px_rgba(13,31,31,0.35)] xl:top-28"
+      className="fixed inset-x-4 top-20 z-40 mx-auto flex max-w-xl items-center gap-3 border border-black/10 bg-white py-3 pr-2 pl-4 font-geist text-sm text-titleInk shadow-[0_24px_48px_-24px_rgba(13,31,31,0.35)] lg:top-28"
     >
       <p className="m-0 min-w-0 flex-1 leading-snug">{t("text")}</p>
       <button

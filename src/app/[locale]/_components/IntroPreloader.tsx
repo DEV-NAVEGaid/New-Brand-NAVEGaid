@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import styles from "./IntroPreloader.module.css";
 
 const BLINDS = 15;
@@ -40,9 +40,12 @@ export default function IntroPreloader() {
         </div>
         <p className="flex gap-[0.6em] font-geist-mono font-normal uppercase tracking-[-0.02em] text-[clamp(0.6rem,2.2vw,1.75rem)] leading-none text-bgDark whitespace-nowrap">
           {WORDS.map((word, i) => (
-            <span key={i} className={styles.word} style={{ "--w": i } as CSSProperties}>
-              {word}
-            </span>
+            // The space is for readers of the HTML; the flex gap sets the visible one.
+            <Fragment key={i}>
+              <span className={styles.word} style={{ "--w": i } as CSSProperties}>
+                {word}
+              </span>{" "}
+            </Fragment>
           ))}
         </p>
       </div>

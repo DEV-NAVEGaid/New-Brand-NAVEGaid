@@ -55,19 +55,6 @@ export default function PlatformCalendar({
   const cards = bento ? [AI_OPS, ...platforms] : platforms;
   const [hot, setHot] = useState<string | null>(null);
 
-  const handlePlatformClick = (platformId: string) => {
-    const url = getCalendlyUrl(locale, platformId);
-    trackCalendlyClick(platformId, locale, CALENDLY_SOURCES.PLATFORM_CARD);
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>, platformId: string) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      handlePlatformClick(platformId);
-    }
-  };
-
   // Without the BookingHero above it, this heading block is the page's hero and is set
   // light; below the (dark) BookingHero it stays dark to read as one continuous band.
   const isHero = headingLevel === 1;
@@ -117,19 +104,21 @@ export default function PlatformCalendar({
             {cards.map((platform, i) => {
               const featured = platform.id === "ai-ops";
               const active = hot === platform.id;
+              const name = platform.id === "custom" ? t("customCode") : platform.name;
               return (
-                <div
+                <a
                   key={platform.id}
+                  href={getCalendlyUrl(locale, platform.id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-no-cascade
                   style={enter(300 + i * 70)}
-                  onClick={() => handlePlatformClick(platform.id)}
-                  onKeyDown={(e) => handleKeyDown(e, platform.id)}
+                  onClick={() => trackCalendlyClick(platform.id, locale, CALENDLY_SOURCES.PLATFORM_CARD)}
                   onMouseEnter={() => setHot(platform.id)}
                   onMouseLeave={() => setHot(null)}
                   onFocus={() => setHot(platform.id)}
                   onBlur={() => setHot(null)}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={tA("scheduleCallFor", { name: platform.name })}
+                  aria-label={tA("scheduleCallFor", { name })}
                   className={cn(
                     "enter-up group relative flex min-h-[230px] cursor-pointer flex-col justify-between p-4 transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accentBlue sm:p-6",
                     bento ? "sm:min-h-[280px]" : "sm:min-h-[320px]",
@@ -175,7 +164,7 @@ export default function PlatformCalendar({
                         featured ? "text-3xl sm:text-4xl lg:text-5xl" : "text-xl sm:text-2xl lg:text-xl xl:text-2xl",
                       )}
                     >
-                      {platform.name}
+                      {name}
                     </CardHeading>
                     {featured && (
                       <p className={`mt-3 max-w-md font-geist text-base leading-relaxed ${muted}`}>{t("aiOps.description")}</p>
@@ -190,7 +179,7 @@ export default function PlatformCalendar({
                       {featured ? t("aiOps.cta") : t("card.cta")}
                     </span>
                   </div>
-                </div>
+                </a>
               );
             })}
           </div>

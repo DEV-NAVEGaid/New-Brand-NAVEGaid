@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { THEMES_LAUNCHED } from "./src/lib/themes/launch";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -75,8 +76,8 @@ const nextConfig: NextConfig = {
         destination: "/apps/shopify-qa-scanner",
         permanent: true,
       },
-      // No theme or theme category is published yet; remove an entry when its page exists.
-      ...["fluid-beauty", "category/luxury-beauty"].map((path) => ({
+      // Theme pages that were live on the old site have nothing to show before the launch.
+      ...(THEMES_LAUNCHED ? [] : ["fluid-beauty", "category/luxury-beauty"]).map((path) => ({
         source: `/:locale(en|de)/our-shopify-themes/${path}`,
         destination: "/:locale/our-shopify-themes",
         statusCode: 301 as const,
@@ -121,6 +122,12 @@ const nextConfig: NextConfig = {
       {
         source: "/how-it-works",
         destination: "/",
+        permanent: true,
+      },
+      // The social preview image under its old name; shared links still point at it.
+      {
+        source: "/navegaid-shopify-plus-team-og.jpg",
+        destination: "/navegaid-team-og.jpg",
         permanent: true,
       },
       // Pages from the old static site. Google still shows them (and they still

@@ -172,7 +172,7 @@ const navigationItems: NavItem[] = [
 ];
 
 const navLinkClass = (darkInk: boolean) =>
-  `text-sm font-normal font-geist whitespace-nowrap px-3 py-2 rounded-xs transition-colors duration-200 ${
+  `text-[13px] font-normal font-geist whitespace-nowrap px-1.5 py-2 min-[1400px]:px-3 min-[1400px]:text-sm rounded-xs transition-colors duration-200 ${
     darkInk ? "text-bgDark hover:bg-black/5" : "text-white hover:bg-black"
   }`;
 // Dropdown trigger: same look as the plain links, plus the open state (fill + flipped chevron).
@@ -468,7 +468,7 @@ function DesktopNav({
   return (
     <div
       ref={wrapRef}
-      className="relative flex items-center gap-4 h-full"
+      className="relative flex items-center h-full min-[1400px]:gap-4"
       onMouseLeave={scheduleClose}
       onMouseEnter={() => clearTimeout(closeTimer.current)}
       onKeyDown={(e) => {
@@ -728,7 +728,7 @@ export default function Header() {
   // 0. SAFETY: AUTO-CLOSE ON RESIZE & BODY SCROLL LOCK
   // ===========================================================================
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 1280px)");
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
 
     const handleChange = (e: MediaQueryListEvent | MediaQueryList) => {
       if (e.matches) setIsMobileMenuOpen(false);
@@ -772,7 +772,7 @@ export default function Header() {
         <header
           ref={desktopRef}
           onFocusCapture={() => setHidden(false)}
-          className={`hidden xl:block fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+          className={`hidden lg:block fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-out motion-reduce:transition-none ${
             hidden ? "-translate-y-full" : "translate-y-0"
           }`}
         >
@@ -799,7 +799,7 @@ export default function Header() {
             <Link href="/" className="shrink-0">
               <div className="header-enter inline-flex h-[52px] items-center justify-center">
                 <div
-                  className={`relative w-28 lg:w-32 h-10 ${darkLogo ? "invert" : ""}`}
+                  className={`relative w-28 min-[1400px]:w-32 h-10 ${darkLogo ? "invert" : ""}`}
                 >
                   <Image
                     src="/navegaid-ecommerce-agency-white-logo.svg"
@@ -813,10 +813,11 @@ export default function Header() {
               </div>
             </Link>
 
-            {/* Navigation Container with Language Switcher - Absolutely centered */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-3">
+            {/* Navigation Container with Language Switcher - Centred on the bar; below 1400px the
+                German labels need the room, so it is centred between logo and button instead. */}
+            <div className="mx-auto flex items-center gap-2 min-[1400px]:absolute min-[1400px]:left-1/2 min-[1400px]:top-1/2 min-[1400px]:-translate-x-1/2 min-[1400px]:-translate-y-1/2 min-[1400px]:gap-3">
               <nav
-                className="header-enter px-4 h-[52px]"
+                className="header-enter h-[52px] min-[1400px]:px-4"
                 style={{ "--d": "80ms" } as CSSProperties}
               >
                 <DesktopNav
@@ -833,12 +834,12 @@ export default function Header() {
             </div>
 
             {/* CTA Button */}
-            <div className="ml-auto flex items-center gap-3">
+            <div className="flex items-center gap-3 min-[1400px]:ml-auto">
               <div
                 className="header-enter"
                 style={{ "--d": "480ms" } as CSSProperties}
               >
-                <PillCta href={ctaHref} size="sm" inverse={!darkInk}>
+                <PillCta href={ctaHref} size="sm" inverse={!darkInk} className="max-[1399px]:[&>span:first-child]:rounded-xs max-[1399px]:[&>span:first-child]:px-4 max-[1399px]:[&>span:last-child]:hidden">
                   {t("letsTalk")}
                 </PillCta>
               </div>
@@ -854,7 +855,7 @@ export default function Header() {
       <header
         ref={mobileRef}
         onFocusCapture={() => setHidden(false)}
-        className={`xl:hidden fixed inset-x-0 top-0 z-9999 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        className={`lg:hidden fixed inset-x-0 top-0 z-9999 transition-transform duration-300 ease-out motion-reduce:transition-none ${
           hidden ? "-translate-y-full" : "translate-y-0"
         }`}
       >
@@ -917,7 +918,7 @@ export default function Header() {
       <div
         aria-hidden="true"
         onClick={() => setIsMobileMenuOpen(false)}
-        className={`xl:hidden fixed inset-0 z-9997 bg-black/25 transition-opacity duration-300 ease-out-strong ${
+        className={`lg:hidden fixed inset-0 z-9997 bg-black/25 transition-opacity duration-300 ease-out-strong ${
           isMobileMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -928,7 +929,7 @@ export default function Header() {
         aria-modal="true"
         aria-label={tA("mainMenu")}
         inert={!isMobileMenuOpen}
-        className={`xl:hidden fixed inset-x-0 top-16 z-9998 flex max-h-[calc(100dvh-4rem)] flex-col border-b border-black/10 bg-[#fbfaf7] shadow-[0_24px_48px_-24px_rgba(13,31,31,0.35)] transition-[opacity,translate,visibility] duration-300 ease-out-strong ${
+        className={`lg:hidden fixed inset-x-0 top-16 z-9998 flex max-h-[calc(100dvh-4rem)] flex-col border-b border-black/10 bg-[#fbfaf7] shadow-[0_24px_48px_-24px_rgba(13,31,31,0.35)] transition-[opacity,translate,visibility] duration-300 ease-out-strong ${
           isMobileMenuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
