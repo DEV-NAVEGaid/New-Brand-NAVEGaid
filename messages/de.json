@@ -1944,14 +1944,14 @@
   "LegalPage": {
     "hero": {
       "title": "Impressum",
-      "lastUpdated": "Zuletzt aktualisiert: 29. Dezember 2026"
+      "lastUpdated": "Zuletzt aktualisiert: 30. Dezember 2026"
     },
     "content": {
       "companyName": "Eingetragener Name",
       "legalForm": "Rechtsform",
-      "legalFormValue": "[Private oder Public Company limited by shares, noch zu bestätigen]",
+      "legalFormValue": "Private Company limited by shares (Gesellschaft mit beschränkter Haftung nach zyprischem Recht)",
       "registrationNumber": "Registernummer",
-      "registrationNumberValue": "[Registernummer]",
+      "registrationNumberValue": "HE487501",
       "register": "Register",
       "registerValue": "Department of Registrar of Companies and Intellectual Property, Republik Zypern",
       "vatId": "USt-IdNr.",
@@ -1963,7 +1963,7 @@
       "contact": {
         "title": "Kontakt",
         "phone": "Telefon",
-        "phoneValue": "[Telefonnummer]"
+        "phoneValue": "+49 175 1229990"
       },
       "responsible": {
         "title": "Verantwortlich für den Inhalt dieser Website"
@@ -1992,7 +1992,7 @@
   "PrivacyPage": {
     "hero": {
       "title": "Daten­schutz­erklärung",
-      "lastUpdated": "Zuletzt aktualisiert: 29. Dezember 2026"
+      "lastUpdated": "Zuletzt aktualisiert: 30. Dezember 2026"
     },
     "content": {
       "intro": "Diese Erklärung beschreibt, welche personenbezogenen Daten wir verwenden, wenn Sie diese Website besuchen, uns schreiben, ein Gespräch buchen oder mit uns arbeiten, wozu wir sie verwenden und welche Rechte Sie haben. Es gelten die Datenschutz-Grundverordnung (DSGVO) und das zyprische Gesetz 125(I)/2018.",
@@ -2052,17 +2052,17 @@
         },
         {
           "title": "5. Daten außerhalb der EU",
-          "text": "Einige dieser Dienste haben ihren Sitz oder Server in den USA. Einige unserer Teammitglieder arbeiten außerhalb der EU ([Länder]) und können die Daten sehen, die sie für ihre Arbeit brauchen. Wir übermitteln Daten nur, wenn die EU-Kommission ein angemessenes Schutzniveau festgestellt hat, etwa für Unternehmen mit Zertifizierung nach dem EU-US Data Privacy Framework, oder auf Grundlage der EU-Standardvertragsklauseln. Auf Wunsch schicken wir Ihnen eine Kopie."
+          "text": "Einige dieser Dienste haben ihren Sitz oder Server in den USA. Einige unserer Teammitglieder arbeiten außerhalb der EU, in Indonesien, und können die Daten sehen, die sie für ihre Arbeit brauchen. Wir übermitteln Daten nur, wenn die EU-Kommission ein angemessenes Schutzniveau festgestellt hat, etwa für Unternehmen mit Zertifizierung nach dem EU-US Data Privacy Framework, oder auf Grundlage der EU-Standardvertragsklauseln. Auf Wunsch schicken wir Ihnen eine Kopie."
         },
         {
           "title": "6. Wie lange wir Daten speichern",
           "items": [
-            "Anfragen: bis sie erledigt sind und danach, solange rechtliche Ansprüche möglich sind ([Speicherdauer])",
+            "Anfragen: 90 Tage",
             "Verträge, Rechnungen und Zahlungen: so lange, wie es das zyprische Steuer- und Gesellschaftsrecht verlangt",
             "Produktdateien im Product Optimizer: etwa 24 Stunden",
             "Berichte der Shop-Scans: 3 Tage, der technische Eintrag des Scans 30 Tage",
             "Benachrichtigungen: bis Sie sich abmelden",
-            "Statistik: für die Dauer, die im jeweiligen Dienst eingestellt ist ([Speicherdauer])"
+            "Statistik: 90 Tage"
           ]
         },
         {
