@@ -1943,14 +1943,14 @@
   "LegalPage": {
     "hero": {
       "title": "Legal Notice",
-      "lastUpdated": "Last updated: 29 December 2026"
+      "lastUpdated": "Last updated: 30 December 2026"
     },
     "content": {
       "companyName": "Registered name",
       "legalForm": "Company type",
-      "legalFormValue": "[private or public company limited by shares, to be confirmed]",
+      "legalFormValue": "Private company limited by shares",
       "registrationNumber": "Registration number",
-      "registrationNumberValue": "[registration number]",
+      "registrationNumberValue": "HE487501",
       "register": "Register",
       "registerValue": "Department of Registrar of Companies and Intellectual Property, Republic of Cyprus",
       "vatId": "VAT ID",
@@ -1962,7 +1962,7 @@
       "contact": {
         "title": "Contact",
         "phone": "Phone",
-        "phoneValue": "[phone number]"
+        "phoneValue": "+49 175 1229990"
       },
       "responsible": {
         "title": "Responsible for the content of this website"
@@ -1991,7 +1991,7 @@
   "PrivacyPage": {
     "hero": {
       "title": "Privacy Policy",
-      "lastUpdated": "Last updated: 29 December 2026"
+      "lastUpdated": "Last updated: 30 December 2026"
     },
     "content": {
       "intro": "This policy explains which personal data we use when you visit this website, write to us, book a call or work with us, why we use it and which rights you have. The EU General Data Protection Regulation (GDPR) and the Cyprus Law 125(I)/2018 apply.",
@@ -2051,17 +2051,17 @@
         },
         {
           "title": "5. Data outside the EU",
-          "text": "Some of these services are based in or use servers in the United States. Some of our team members work from outside the EU ([countries]) and can see data they need for their work. We transfer data only where the EU Commission has decided that protection is adequate, such as for companies certified under the EU-US Data Privacy Framework, or on the basis of the EU standard contractual clauses. Write to us if you want a copy."
+          "text": "Some of these services are based in or use servers in the United States. Some of our team members work from outside the EU, in Indonesia, and can see data they need for their work. We transfer data only where the EU Commission has decided that protection is adequate, such as for companies certified under the EU-US Data Privacy Framework, or on the basis of the EU standard contractual clauses. Write to us if you want a copy."
         },
         {
           "title": "6. How long we keep data",
           "items": [
-            "Enquiries: until they are settled, and after that for as long as legal claims are possible ([retention period])",
+            "Enquiries: 90 days",
             "Contracts, invoices and payments: for as long as Cyprus tax and company law requires",
             "Product files in the Product Optimizer: about 24 hours",
             "Store scan reports: 3 days, and the technical record of the scan 30 days",
             "Updates you signed up for: until you unsubscribe",
-            "Statistics: for the period set in each service ([retention period])"
+            "Statistics: 90 days"
           ]
         },
         {
